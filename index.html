@@ -11,15 +11,17 @@
 :root{color-scheme:light;--bg:#F5F3EE;--surf:#EAE6DD;--ink:#161616;--sec:#4A4843;--acc:#C84B31;--line:rgba(22,22,22,.12);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:1080px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.logo{font:600 27px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-decoration:none}.logo i{color:var(--acc)}
-nav a{color:var(--ink);text-decoration:none;font-size:15px;margin-left:22px}nav a:hover{color:var(--acc)}
-.eb{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:500;margin:34px 0 14px}
-h1{font:600 clamp(38px,6vw,66px)/1.04 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}h1 em{color:var(--acc)}
-h2{font:600 clamp(30px,4.4vw,42px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
-.lead{color:var(--sec);max-width:52ch;margin:0 0 30px;font-size:18px}
-section{margin-bottom:72px}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.logo{font:600 22px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}.logo i{color:var(--acc);font-style:normal}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:var(--sec);font-size:13.5px;font-weight:500;padding:6px 12px;cursor:pointer;border-radius:4px}
+nav button:hover{color:var(--ink);background:var(--surf)}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+nav a.play{color:var(--acc);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 12px;border:1px solid var(--acc);border-radius:4px;margin-left:6px}
+nav a.play:hover{background:var(--acc);color:#fff}
+.view{display:none}.view.active{display:block}
+section{margin-bottom:24px}
 button,select{font:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chips button{font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer}
@@ -115,14 +117,21 @@ ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;h
 </head>
 <body>
 <div class="w">
-<header><a class="logo" href="#top">Nüfus <i>Atlası</i></a><nav><a href="#gezgin">Gezgin</a><a href="#karne">Karne</a><a href="#iliski">İlişki</a><a href="#tahmin">Tahmin</a><a href="#harita">Harita</a><a href="#rehber">Rehber</a><a href="#sozluk">Sözlük</a><a href="oyun.html" style="color:#C84B31;font-weight:600">Oyun</a></nav></header>
-<p class="eb" id="top">TÜİK · ADNKS</p>
-<h1>Türkiye’nin nüfusu, <em>il il</em>.</h1>
-<p class="lead">Nüfus, hanehalkı, doğum, ölüm, evlilik, göç ve eğitim: TÜİK’in il bazlı verilerini seç, haritada gör, zaman içinde izle.</p>
-<p class="eb" id="ozet" style="margin:0 0 28px"></p>
+<header>
+  <a class="logo" href="#gezgin">Nüfus <i>Atlası</i></a>
+  <nav role="tablist" aria-label="Görünümler">
+    <button type="button" role="tab" aria-selected="true" data-tab="gezgin">Gezgin</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="il">İl Detayı</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="karne">Karne</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="iliski">İlişki</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="tahmin">Tahmin</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="harita">Harita</button>
+    <a class="play" href="oyun.html">Oyun</a>
+  </nav>
+</header>
+<p class="note" id="ozet" style="margin:0 0 14px"></p>
 
-
-<section id="gezgin">
+<section id="gezgin" class="view active">
 <h2>Veri gezgini</h2>
 <p class="sub">TÜİK’in il bazlı tablolarından istediğini seç. Harita, sıralama ve zaman grafiği otomatik hazırlanır.</p>
 <div class="chips" id="xk"></div>
@@ -137,14 +146,14 @@ ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;h
 <p class="src" id="xsrc"></p>
 </section>
 
-<section id="karne">
+<section id="karne" class="view">
 <h2>İl karnesi</h2>
 <p class="sub">Seçtiğin ilin bütün göstergeleri tek sayfada: değer, Türkiye ile karşılaştırma, 81 il içindeki sırası (en yüksek değer 1. sıradır) ve zaman içindeki seyri.</p>
 <div class="xf"><label>İl<select id="ks"></select></label></div>
 <p class="note" id="kst"></p><div id="kb"></div>
 </section>
 
-<section id="iliski">
+<section id="iliski" class="view">
 <h2>İki göstergeyi karşılaştır</h2>
 <p class="sub">Herhangi iki göstergeyi seç. 81 il nokta olarak çizilir, ilişkinin gücü hesaplanır. Bir noktaya tıklarsan o il seçilir.</p>
 <div class="xf" id="ax0"></div><div class="xf" id="ax1"></div>
@@ -152,7 +161,7 @@ ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;h
 <div class="two"><div><svg id="sc" viewBox="0 0 640 420" role="img" aria-label="İki gösterge arasındaki saçılım grafiği"></svg><p class="info" id="sinfo">Bir noktanın üzerine gel.</p></div><div class="rbox" id="rb"></div></div>
 </section>
 
-<section id="tahmin">
+<section id="tahmin" class="view">
 <h2>Gelecek tahmini</h2>
 <p class="sub">Seçili ilin 2035’e kadar nüfusu. Tahmin kesin değildir: yöntem, geçmiş yıllarda kendini sınayarak seçilir ve belirsizlik aralığıyla gösterilir. Başka bir il için haritadan ya da aşağıdan seç.</p>
 <div class="xf"><label>İl<select id="ts"></select></label></div>
@@ -164,7 +173,7 @@ ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;h
 <div class="quiz" id="tg" style="margin-top:22px"></div>
 </section>
 
-<section id="harita">
+<section id="harita" class="view">
 <h2 style="margin-bottom:18px">Nüfus yapısı: harita ve piramit</h2>
 <div class="chips" id="chips"></div>
 <div class="yr"><button class="btn" id="pl">Oynat</button><input type="range" id="sl" aria-label="Yıl"><b id="yy"></b></div>
@@ -173,7 +182,7 @@ ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;h
 <p class="info" id="info" aria-live="polite">Bir ile dokun ya da üzerine gel.</p>
 </section>
 
-<section id="il">
+<section id="il" class="view">
 <div class="ilh"><h2 id="ilad"></h2><label class="cb"><input type="checkbox" id="cmp"> Türkiye ile karşılaştır</label></div>
 <div class="two">
 <div>
@@ -185,53 +194,19 @@ ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;h
 </section>
 
 
-<section id="rehber">
-<h2>Piramit nasıl okunur?</h2>
-<p class="sub">Aynı grafik, üç farklı hikâye anlatabilir. Bir yapı seç, piramidin nasıl değiştiğine bak.</p>
-<div class="guide">
-<div class="panel"><div class="chips" id="gtb"></div><div class="leg"><span class="e">Erkek</span><span class="k">Kadın</span></div><div id="gp"></div><p class="note" style="margin:10px 0 0">Örnek şema, gerçek veri değildir.</p></div>
-<div class="read"><h3 id="rt"></h3><p id="rp"></p>
-<ol class="s"><li><b>Tabana bak.</b> Alt çubuklar çocukları gösterir. Geniş mi, dar mı?</li><li><b>Gövdeye bak.</b> Orta kısım çalışma çağındaki nüfustur (15–64).</li><li><b>Tepeye bak.</b> Üst çubuklar yaşlıları gösterir. Ne kadar kalın?</li></ol></div>
-</div>
-</section>
-
-<section id="oyun">
-<h2>Şehir Kurucu</h2>
-<p class="sub">Burada okuduğun piramidi şimdi yönet: gerçek il verisiyle şehrini kur, nüfusun yaşlanmasına, göçe ve depreme karşı hazırlan. Her yıl piramidi okuyup soruyu bil, seviye atla.</p>
-<p><a href="oyun.html" style="display:inline-block;background:#C84B31;color:#fff;padding:13px 26px;text-decoration:none;border-radius:6px;font-weight:600">🎮 Oyunu aç</a></p>
-</section>
-
-<section id="quiz">
-<h2>Sen yorumla</h2>
-<p class="sub">Okuduğunu test et. Yanlış cevaplar da açıklamasıyla gelir.</p>
-<div class="quiz" id="qz" aria-live="polite"></div>
-</section>
-
-<section id="hatalar">
-<h2>Sık yapılan okuma hataları</h2>
-<p class="sub">Grafik okurken dikkat edilecek üç şey.</p>
-<div class="g3">
-<div class="hk"><h3>Eksen nereden başlıyor?</h3><p>Çizgi grafikte eksen 0’dan başlamıyorsa küçük değişimler büyük görünür. Grafiğin yanındaki kutuyla ekseni sıfırdan başlatıp farkı kendin gör.</p></div>
-<div class="hk"><h3>Sayı mı, oran mı?</h3><p>Büyük illerin sayıları hep büyüktür. İlleri kıyaslarken nüfusa oranlanmış göstergelere (hız, pay, ortalama) bak.</p></div>
-<div class="hk"><h3>Birlikte değişmek, sebep olmak değildir</h3><p>İki gösterge aynı anda artıyorsa biri diğerinin sebebi olmak zorunda değildir. Önce başka açıklamaları düşün.</p></div>
-<div class="hk hi"><h3>Oyun: Şehrini yönet</h3><p>Yakında. Kararları sen ver, nüfusun yıllar içinde nasıl değiştiğini izle.</p></div>
-</div>
-</section>
-
-<section id="sozluk" class="gl">
-<h2>Sözlük</h2>
-<p class="sub">Grafiklerde karşına çıkacak kavramlar.</p>
-<details><summary>Ortanca yaş</summary><p>Nüfus yaşa göre sıralandığında tam ortadaki kişinin yaşı. Ortalamadan farkı: birkaç çok yaşlı ya da çok genç kişi ortanca yaşı fazla etkilemez.</p></details>
-<details><summary>Yaş bağımlılık oranı</summary><p>0–14 ve 65+ yaştakilerin toplamının, 15–64 yaştakilere bölünüp 100 ile çarpılmış hâli. Çalışma çağındaki her 100 kişiye kaç çocuk ve yaşlı düştüğünü gösterir.</p></details>
-<details><summary>Kaba hız (‰)</summary><p>Bir olayın (doğum, ölüm, evlenme, boşanma) yıl içindeki sayısının, o yılın ortası nüfusuna bölünüp 1000 ile çarpılmış hâli. Binde kaç olduğunu gösterir, büyük ve küçük illeri kıyaslamayı mümkün kılar.</p></details>
-<details><summary>Toplam doğurganlık hızı</summary><p>Bir kadının, o yılın yaşa özel doğurganlık düzeyi sabit kalırsa, doğurganlık çağı boyunca ortalama kaç çocuk doğuracağını gösteren ölçü.</p></details>
-<details><summary>Nüfus piramidi</summary><p>Nüfusun yaş grubu ve cinsiyete göre dağılımını gösteren yatay çubuk grafiği. Burada sol taraf erkek, sağ taraf kadındır.</p></details>
-<details><summary>ADNKS</summary><p>Adrese Dayalı Nüfus Kayıt Sistemi. TÜİK’in nüfusu adres kayıtlarından derlediği yıllık sistem. İl bazında veri 2007’den itibaren yayımlanır.</p></details>
-</section>
-<footer>Veri kaynağı: TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS). Ortanca yaş, 5’er yıllık gruplardan hesaplanmış yaklaşık değerdir.</footer>
+<footer>TÜİK ADNKS il verileri.</footer>
 </div>
 <script src="firebase-config.js"></script>
 <script src="baglan.js"></script>
+<script>
+document.querySelectorAll('nav button[data-tab]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const id=btn.dataset.tab;
+    document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===btn));
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  });
+});
+</script>
 <p id="yk" style="padding:20px;font:14px sans-serif;color:#666">Veriler yükleniyor…</p>
 <script type="text/plain" id="ana">
 var NS="http://www.w3.org/2000/svg",H=window.HARITA,D=window.VERI&&window.VERI.iller;
