@@ -1,0 +1,23 @@
+# İşletim Sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör / Ortam
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.log
+
+# Bağımlılıklar ve Yerel Ortam Dosyaları
+node_modules/
+.env
+.env.*
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Yerel geçici dosyalar
+tmp/
+dist/

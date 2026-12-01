@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nüfus Atlası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F3EE;--surf:#EAE6DD;--ink:#161616;--sec:#4A4843;--acc:#C84B31;--line:rgba(22,22,22,.12);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:600 27px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-decoration:none}.logo i{color:var(--acc)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;margin-left:22px}nav a:hover{color:var(--acc)}
+.eb{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:500;margin:34px 0 14px}
+h1{font:600 clamp(38px,6vw,66px)/1.04 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}h1 em{color:var(--acc)}
+h2{font:600 clamp(30px,4.4vw,42px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.lead{color:var(--sec);max-width:52ch;margin:0 0 30px;font-size:18px}
+section{margin-bottom:72px}
+button,select{font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.yr{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.yr b{font:600 36px/1 "Cormorant Garamond",Georgia,serif;min-width:70px}
+.yr input{flex:1;accent-color:var(--acc)}
+.btn{background:var(--surf);border:0;color:var(--ink);padding:10px 20px;cursor:pointer;font-weight:500;font-size:15px}.btn:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#map{width:100%;height:auto;display:block}
+#map path{fill:var(--surf);stroke:var(--bg);stroke-width:.9;cursor:pointer;fill-rule:evenodd;opacity:0;transform-box:fill-box;transform-origin:center;animation:pi .7s ease forwards;transition:fill .5s}
+#map path:hover,#map path:focus{stroke:var(--ink);stroke-width:1.6}
+#map #selp{fill:none;stroke:var(--ink);stroke-width:2.4;pointer-events:none;animation:none;opacity:1}
+@keyframes pi{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.lg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sec);margin-top:8px}
+.lg i{flex:1;max-width:260px;height:10px;background:linear-gradient(90deg,#EAE6DD,#DE9C85,#C84B31)}
+.info{margin:10px 0 0;min-height:28px;font-size:16px}.info b{font-weight:500}
+.ilh{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.cb{font-size:15px;color:var(--sec);display:flex;gap:8px;align-items:center;cursor:pointer}.cb input{accent-color:var(--acc);width:18px;height:18px}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.c{background:var(--surf);padding:16px 16px 14px}
+.ct{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sec);letter-spacing:.05em;text-transform:uppercase}
+.c b{display:block;font:600 34px/1.15 "Cormorant Garamond",Georgia,serif}.c small{color:var(--sec);font-size:13px}
+.q{width:24px;height:24px;border-radius:50%;border:1px solid var(--sec);background:transparent;color:var(--sec);cursor:pointer;font-size:13px;padding:0}
+.tip{margin:8px 0 0;font-size:14px;color:var(--sec);line-height:1.45}
+.panel{background:var(--surf);padding:20px 20px 16px}
+.chart{background:var(--surf);padding:16px 16px 12px}
+.ch{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;align-items:baseline}.ch b{font:600 22px/1 "Cormorant Garamond",Georgia,serif}
+.ch label{display:flex;gap:6px;align-items:center;color:var(--sec);cursor:pointer}.ch input{accent-color:var(--acc)}
+#ln{width:100%;height:auto;display:block;margin-top:6px}
+.note{font-size:12.5px;color:var(--sec);margin:8px 0 0}
+.pcap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.pcap b{font:600 22px/1 "Cormorant Garamond",Georgia,serif}.pcap span{font-size:13px;color:var(--sec)}
+.leg{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:4px}.leg .e{color:var(--sec)}.leg .k{color:var(--acc)}
+.rw{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;height:21px}
+.l,.r{position:relative;display:flex;height:15px}.l{justify-content:flex-end}
+.l i,.r i{display:block;height:100%;width:0;transition:width .7s cubic-bezier(.3,.7,.2,1)}
+.l i{background:var(--sec);border-radius:2px 0 0 2px}.r i{background:var(--acc);border-radius:0 2px 2px 0}
+.t{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);display:none}.l .t{right:0}.r .t{left:0}
+.lb{text-align:center;font-size:11px;color:var(--sec)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--sec)}
+@media (max-width:860px){.two{grid-template-columns:1fr}nav a{margin-left:14px}section{margin-bottom:52px}}
+@media (prefers-reduced-motion:reduce){#map path{animation:none;opacity:1}.l i,.r i{transition:none}}
+
+#xm path{fill:var(--surf);stroke:var(--bg);stroke-width:.9;cursor:pointer;fill-rule:evenodd;transition:fill .5s}
+#xm path:hover{stroke:var(--ink);stroke-width:1.6}#xm #xsp{fill:none;stroke:var(--ink);stroke-width:2.4;pointer-events:none}
+.two.one{grid-template-columns:1fr}
+.xf{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.xf label{display:flex;flex-direction:column;font-size:13px;color:var(--sec);gap:4px;min-width:140px}
+.xf select{font:inherit;font-size:15px;padding:9px 10px;background:var(--surf);border:0;color:var(--ink);max-width:100%}
+#xt{min-width:min(100%,460px)}
+.rk{display:grid;grid-template-columns:minmax(70px,110px) 1fr 64px;gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer}
+.rk i{display:block;height:12px;background:var(--sec);border-radius:0 2px 2px 0}
+.rk.on i{background:var(--acc)}.rk.on span:first-child{font-weight:500}.rk span:last-child{text-align:right}
+.rkh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sec);margin:10px 0 4px}.rkh:first-child{margin-top:0}
+.src{font-size:12.5px;color:var(--sec);margin:8px 0 0}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.read h3{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}.read p{margin:0 0 16px}
+ol.s{margin:0;padding:0;list-style:none;counter-reset:n}
+ol.s li{counter-increment:n;padding:12px 0 12px 44px;position:relative;border-top:1px solid var(--line)}
+ol.s li:before{content:counter(n);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--surf);color:var(--acc);font:600 18px/30px "Cormorant Garamond",Georgia,serif;text-align:center}
+.quiz{background:var(--surf);padding:26px}
+.qn{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:8px}
+.qq{font:600 25px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.opt,.nx{font:inherit;font-size:15px;border:1px solid transparent;color:var(--ink);padding:10px 16px;cursor:pointer;text-align:left}
+.opt{display:block;width:100%;margin-bottom:8px;background:var(--bg)}
+.opt:hover:not(:disabled){border-color:var(--acc)}.opt.ok{background:var(--ink);color:var(--bg)}.opt.no{opacity:.5}
+.nx{background:var(--acc);color:#fff;margin-top:12px}.fb{margin:12px 0 0;font-size:15.5px}
+.gl details{border-top:1px solid var(--line);padding:14px 0}.gl details:last-child{border-bottom:1px solid var(--line)}
+.gl summary{cursor:pointer;font:600 23px/1.2 "Cormorant Garamond",Georgia,serif;list-style:none;display:flex;justify-content:space-between}
+.gl summary:after{content:"+";color:var(--acc)}.gl details[open] summary:after{content:"–"}
+.gl p{margin:10px 0 0;color:var(--sec);max-width:70ch}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hk{background:var(--surf);padding:22px}.hk h3{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}.hk p{margin:0;color:var(--sec);font-size:15px}
+.hk.hi{background:var(--acc);color:#fff}.hk.hi p{color:#fff}
+@media (max-width:860px){.guide{grid-template-columns:1fr;gap:24px}}
+
+.kh{font:600 25px/1.1 "Cormorant Garamond",Georgia,serif;margin:22px 0 10px}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kc{background:var(--surf);padding:14px 16px 12px}
+.kt{font-size:12.5px;color:var(--sec);line-height:1.35;min-height:34px}
+.kv{font:600 32px/1.15 "Cormorant Garamond",Georgia,serif;margin:2px 0}
+.ks{font-size:12.5px;color:var(--sec)}
+.kc svg{width:100%;height:30px;display:block;margin:6px 0 2px}
+.kf{font-size:11.5px;color:var(--sec);opacity:.85}
+#sc{width:100%;height:auto;display:block;background:var(--surf)}
+#sc text{font-family:Outfit,system-ui,sans-serif}
+#sc circle{cursor:pointer}
+.rbox{background:var(--surf);padding:22px}
+.rbox .rv{font:600 46px/1 "Cormorant Garamond",Georgia,serif;color:var(--acc);display:block;margin:4px 0 8px}
+#tk{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#tk .c b{font-size:27px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="#top">Nüfus <i>Atlası</i></a><nav><a href="#gezgin">Gezgin</a><a href="#karne">Karne</a><a href="#iliski">İlişki</a><a href="#tahmin">Tahmin</a><a href="#harita">Harita</a><a href="#rehber">Rehber</a><a href="#sozluk">Sözlük</a><a href="oyun.html" style="color:#C84B31;font-weight:600">Oyun</a></nav></header>
+<p class="eb" id="top">TÜİK · ADNKS</p>
+<h1>Türkiye’nin nüfusu, <em>il il</em>.</h1>
+<p class="lead">Nüfus, hanehalkı, doğum, ölüm, evlilik, göç ve eğitim: TÜİK’in il bazlı verilerini seç, haritada gör, zaman içinde izle.</p>
+<p class="eb" id="ozet" style="margin:0 0 28px"></p>
+
+
+<section id="gezgin">
+<h2>Veri gezgini</h2>
+<p class="sub">TÜİK’in il bazlı tablolarından istediğini seç. Harita, sıralama ve zaman grafiği otomatik hazırlanır.</p>
+<div class="chips" id="xk"></div>
+<div class="xf"><label>Tablo<select id="xt"></select></label><div class="xf" id="xd" style="margin:0"></div></div>
+<div class="yr"><button class="btn" id="xpl">Oynat</button><input type="range" id="xs" aria-label="Dönem"><b id="xy"></b><button class="btn" id="xcsv" title="Seçili tabloyu CSV olarak indir">CSV indir</button></div>
+<div class="two">
+<div id="xmw"><svg id="xm" viewBox="0 0 1000 440" role="group" aria-label="Seçilen göstergenin il haritası" style="width:100%;height:auto;display:block"></svg><div class="lg"><span id="xmn"></span><i></i><span id="xmx"></span></div><p class="info" id="xi" aria-live="polite"></p></div>
+<div>
+<div class="panel"><div class="pcap"><b id="xl">Sıralama</b><span id="xp"></span></div><div id="xr"></div></div>
+<div class="chart" style="margin-top:12px"><div class="ch"><b id="xct">Zaman içinde</b><label><input type="checkbox" id="xz"> Ekseni sıfırdan başlat</label></div><svg id="xln" viewBox="0 0 600 240" style="width:100%;height:auto;display:block;margin-top:6px"></svg><p class="note" id="xn"></p></div>
+</div></div>
+<p class="src" id="xsrc"></p>
+</section>
+
+<section id="karne">
+<h2>İl karnesi</h2>
+<p class="sub">Seçtiğin ilin bütün göstergeleri tek sayfada: değer, Türkiye ile karşılaştırma, 81 il içindeki sırası (en yüksek değer 1. sıradır) ve zaman içindeki seyri.</p>
+<div class="xf"><label>İl<select id="ks"></select></label></div>
+<p class="note" id="kst"></p><div id="kb"></div>
+</section>
+
+<section id="iliski">
+<h2>İki göstergeyi karşılaştır</h2>
+<p class="sub">Herhangi iki göstergeyi seç. 81 il nokta olarak çizilir, ilişkinin gücü hesaplanır. Bir noktaya tıklarsan o il seçilir.</p>
+<div class="xf" id="ax0"></div><div class="xf" id="ax1"></div>
+<div class="xf"><label>Dönem<select id="sp"></select></label></div>
+<div class="two"><div><svg id="sc" viewBox="0 0 640 420" role="img" aria-label="İki gösterge arasındaki saçılım grafiği"></svg><p class="info" id="sinfo">Bir noktanın üzerine gel.</p></div><div class="rbox" id="rb"></div></div>
+</section>
+
+<section id="tahmin">
+<h2>Gelecek tahmini</h2>
+<p class="sub">Seçili ilin 2035’e kadar nüfusu. Tahmin kesin değildir: yöntem, geçmiş yıllarda kendini sınayarak seçilir ve belirsizlik aralığıyla gösterilir. Başka bir il için haritadan ya da aşağıdan seç.</p>
+<div class="xf"><label>İl<select id="ts"></select></label></div>
+<div class="two">
+<div><div class="chart"><div class="ch"><b id="tct">Nüfus</b><label><input type="checkbox" id="tz"> Ekseni sıfırdan başlat</label></div><svg id="tc" viewBox="0 0 600 260" role="img" aria-label="Geçmiş nüfus ve gelecek tahmini"></svg><p class="note" id="tn"></p></div>
+<div class="cards" id="tk" style="margin-top:12px"></div></div>
+<div class="panel"><div class="pcap"><b>Yaş yapısı</b><span id="tpy"></span></div><div class="chips" id="tyr"></div><div class="leg"><span class="e">Erkek</span><span class="k">Kadın</span></div><div id="tp"></div><p class="note" id="tpn"></p></div>
+</div>
+<div class="quiz" id="tg" style="margin-top:22px"></div>
+</section>
+
+<section id="harita">
+<h2 style="margin-bottom:18px">Nüfus yapısı: harita ve piramit</h2>
+<div class="chips" id="chips"></div>
+<div class="yr"><button class="btn" id="pl">Oynat</button><input type="range" id="sl" aria-label="Yıl"><b id="yy"></b></div>
+<svg id="map" role="group" aria-label="Türkiye il haritası"></svg>
+<div class="lg"><span id="mn"></span><i></i><span id="mx"></span></div>
+<p class="info" id="info" aria-live="polite">Bir ile dokun ya da üzerine gel.</p>
+</section>
+
+<section id="il">
+<div class="ilh"><h2 id="ilad"></h2><label class="cb"><input type="checkbox" id="cmp"> Türkiye ile karşılaştır</label></div>
+<div class="two">
+<div>
+<div class="cards" id="cards"></div>
+<div class="chart"><div class="ch"><b>Nüfus, yıllar içinde</b><label><input type="checkbox" id="z"> Ekseni sıfırdan başlat</label></div><svg id="ln" viewBox="0 0 600 240" role="img" aria-label="Yıllara göre nüfus çizgi grafiği"></svg><p class="note" id="lnn"></p></div>
+</div>
+<div class="panel"><div class="pcap"><b>Nüfus piramidi</b><span id="py"></span></div><div class="leg"><span class="e">Erkek</span><span class="k">Kadın</span></div><div id="pyr"></div><p class="note" id="pyn">Çubuklar, her yaş-cinsiyet grubunun toplam nüfus içindeki payıdır.</p></div>
+</div>
+</section>
+
+
+<section id="rehber">
+<h2>Piramit nasıl okunur?</h2>
+<p class="sub">Aynı grafik, üç farklı hikâye anlatabilir. Bir yapı seç, piramidin nasıl değiştiğine bak.</p>
+<div class="guide">
+<div class="panel"><div class="chips" id="gtb"></div><div class="leg"><span class="e">Erkek</span><span class="k">Kadın</span></div><div id="gp"></div><p class="note" style="margin:10px 0 0">Örnek şema, gerçek veri değildir.</p></div>
+<div class="read"><h3 id="rt"></h3><p id="rp"></p>
+<ol class="s"><li><b>Tabana bak.</b> Alt çubuklar çocukları gösterir. Geniş mi, dar mı?</li><li><b>Gövdeye bak.</b> Orta kısım çalışma çağındaki nüfustur (15–64).</li><li><b>Tepeye bak.</b> Üst çubuklar yaşlıları gösterir. Ne kadar kalın?</li></ol></div>
+</div>
+</section>
+
+<section id="oyun">
+<h2>Şehir Kurucu</h2>
+<p class="sub">Burada okuduğun piramidi şimdi yönet: gerçek il verisiyle şehrini kur, nüfusun yaşlanmasına, göçe ve depreme karşı hazırlan. Her yıl piramidi okuyup soruyu bil, seviye atla.</p>
+<p><a href="oyun.html" style="display:inline-block;background:#C84B31;color:#fff;padding:13px 26px;text-decoration:none;border-radius:6px;font-weight:600">🎮 Oyunu aç</a></p>
+</section>
+
+<section id="quiz">
+<h2>Sen yorumla</h2>
+<p class="sub">Okuduğunu test et. Yanlış cevaplar da açıklamasıyla gelir.</p>
+<div class="quiz" id="qz" aria-live="polite"></div>
+</section>
+
+<section id="hatalar">
+<h2>Sık yapılan okuma hataları</h2>
+<p class="sub">Grafik okurken dikkat edilecek üç şey.</p>
+<div class="g3">
+<div class="hk"><h3>Eksen nereden başlıyor?</h3><p>Çizgi grafikte eksen 0’dan başlamıyorsa küçük değişimler büyük görünür. Grafiğin yanındaki kutuyla ekseni sıfırdan başlatıp farkı kendin gör.</p></div>
+<div class="hk"><h3>Sayı mı, oran mı?</h3><p>Büyük illerin sayıları hep büyüktür. İlleri kıyaslarken nüfusa oranlanmış göstergelere (hız, pay, ortalama) bak.</p></div>
+<div class="hk"><h3>Birlikte değişmek, sebep olmak değildir</h3><p>İki gösterge aynı anda artıyorsa biri diğerinin sebebi olmak zorunda değildir. Önce başka açıklamaları düşün.</p></div>
+<div class="hk hi"><h3>Oyun: Şehrini yönet</h3><p>Yakında. Kararları sen ver, nüfusun yıllar içinde nasıl değiştiğini izle.</p></div>
+</div>
+</section>
+
+<section id="sozluk" class="gl">
+<h2>Sözlük</h2>
+<p class="sub">Grafiklerde karşına çıkacak kavramlar.</p>
+<details><summary>Ortanca yaş</summary><p>Nüfus yaşa göre sıralandığında tam ortadaki kişinin yaşı. Ortalamadan farkı: birkaç çok yaşlı ya da çok genç kişi ortanca yaşı fazla etkilemez.</p></details>
+<details><summary>Yaş bağımlılık oranı</summary><p>0–14 ve 65+ yaştakilerin toplamının, 15–64 yaştakilere bölünüp 100 ile çarpılmış hâli. Çalışma çağındaki her 100 kişiye kaç çocuk ve yaşlı düştüğünü gösterir.</p></details>
+<details><summary>Kaba hız (‰)</summary><p>Bir olayın (doğum, ölüm, evlenme, boşanma) yıl içindeki sayısının, o yılın ortası nüfusuna bölünüp 1000 ile çarpılmış hâli. Binde kaç olduğunu gösterir, büyük ve küçük illeri kıyaslamayı mümkün kılar.</p></details>
+<details><summary>Toplam doğurganlık hızı</summary><p>Bir kadının, o yılın yaşa özel doğurganlık düzeyi sabit kalırsa, doğurganlık çağı boyunca ortalama kaç çocuk doğuracağını gösteren ölçü.</p></details>
+<details><summary>Nüfus piramidi</summary><p>Nüfusun yaş grubu ve cinsiyete göre dağılımını gösteren yatay çubuk grafiği. Burada sol taraf erkek, sağ taraf kadındır.</p></details>
+<details><summary>ADNKS</summary><p>Adrese Dayalı Nüfus Kayıt Sistemi. TÜİK’in nüfusu adres kayıtlarından derlediği yıllık sistem. İl bazında veri 2007’den itibaren yayımlanır.</p></details>
+</section>
+<footer>Veri kaynağı: TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS). Ortanca yaş, 5’er yıllık gruplardan hesaplanmış yaklaşık değerdir.</footer>
+</div>
+<script src="firebase-config.js"></script>
+<script src="baglan.js"></script>
+<p id="yk" style="padding:20px;font:14px sans-serif;color:#666">Veriler yükleniyor…</p>
+<script type="text/plain" id="ana">
+var NS="http://www.w3.org/2000/svg",H=window.HARITA,D=window.VERI&&window.VERI.iller;
+function $(i){return document.getElementById(i)}
+if(!H||!D){document.body.innerHTML='<p style="padding:40px">harita.js ve veri.js bulunamadı. İkisi de index.html ile aynı klasörde olmalı.</p>';throw 0}
+function fm(v,d){return v==null?"–":v.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+var IND=[["ortanca_yas","Ortanca yaş",function(v){return fm(v,1)}],["bagimlilik_orani","Bağımlılık oranı",function(v){return fm(v,1)}],["yasli_payi","65+ payı",function(v){return "%"+fm(v,1)}],["cocuk_payi","0–14 payı",function(v){return "%"+fm(v,1)}],["nufus","Nüfus",function(v){return fm(v,0)}]];
+var YR=Object.keys(D.TR.gostergeler).map(Number).sort(function(a,b){return a-b});
+var cur=0,yil=YR[YR.length-1],sel="TR",cmp=false,RG={};
+var sl=$("sl");sl.min=YR[0];sl.max=YR[YR.length-1];sl.value=yil;
+var C=[[234,230,221],[222,156,133],[200,75,49]];
+function col(t){t=Math.max(0,Math.min(1,t));var s=t*2,i=s>=1?1:0,f=s-i,a=C[i],b=C[i+1];return "rgb("+[0,1,2].map(function(j){return Math.round(a[j]+(b[j]-a[j])*f)}).join(",")+")"}
+function range(k){if(RG[k])return RG[k];var a=[];H.iller.forEach(function(p){var g=D[p.kod];if(g)YR.forEach(function(y){var o=g.gostergeler[y];if(o&&o[k]!=null)a.push(o[k])})});return RG[k]=[Math.min.apply(null,a),Math.max.apply(null,a)]}
+var svg=$("map"),W=+H.viewBox.split(" ")[2],P={},NM={};
+svg.setAttribute("viewBox",H.viewBox);
+H.iller.forEach(function(p){NM[p.kod]=p.ad;var e=document.createElementNS(NS,"path");e.setAttribute("d",p.d);e.setAttribute("tabindex",0);e.setAttribute("role","button");e.setAttribute("aria-label",p.ad);
+e.onclick=function(){pick(p.kod,true)};e.onmouseenter=e.onfocus=function(){info(p.kod)};e.onkeydown=function(ev){if(ev.key=="Enter")pick(p.kod,true)};
+svg.appendChild(e);P[p.kod]=e;var b=e.getBBox();e.style.animationDelay=((b.x+b.width/2)/W*1.4)+"s"});
+var sp=document.createElementNS(NS,"path");sp.id="selp";svg.appendChild(sp);
+NM.TR="Türkiye";
+function val(kod,k){var o=D[kod]&&D[kod].gostergeler[yil];return o?o[k]:null}
+function info(kod){var v=val(kod,IND[cur][0]);$("info").innerHTML="<b>"+NM[kod]+"</b> · "+IND[cur][1]+" ("+yil+"): "+(v==null?"veri yok":IND[cur][2](v))}
+function paint(){var k=IND[cur][0],r=range(k),lg=k=="nufus";
+H.iller.forEach(function(p){var v=val(p.kod,k),e=P[p.kod];if(v==null){e.style.fill="var(--line)";return}
+var t=lg?(Math.log(v)-Math.log(r[0]))/(Math.log(r[1])-Math.log(r[0])):(v-r[0])/(r[1]-r[0]);e.style.fill=col(t)});
+$("mn").textContent=IND[cur][2](r[0]);$("mx").textContent=IND[cur][2](r[1]);$("yy").textContent=yil;$("py").textContent=yil}
+var ch=$("chips");IND.forEach(function(x,i){var b=document.createElement("button");b.textContent=x[1];b.onclick=function(){cur=i;chipsUp();paint();info(sel)};ch.appendChild(b)});
+function chipsUp(){[].forEach.call(ch.children,function(b,i){b.setAttribute("aria-pressed",i==cur)})}
+var T=[["nufus","Nüfus","Adrese dayalı kayıt sistemine göre o yıl kayıtlı toplam kişi sayısı."],["ortanca_yas","Ortanca yaş","Nüfusu yaşa göre sıraladığında ortadaki kişinin yaşı: yarısı bundan genç, yarısı yaşlıdır."],["bagimlilik_orani","Yaş bağımlılık oranı","Çalışma çağındaki (15–64) her 100 kişiye düşen çocuk (0–14) ve yaşlı (65+) sayısı."],["yasli_payi","65+ payı","65 yaş ve üzerindekilerin toplam nüfustaki yüzdesi."]];
+function fv(k,v){return k=="nufus"?fm(v,0):k=="yasli_payi"?"%"+fm(v,1):fm(v,1)}
+function cards(){var g=D[sel].gostergeler[yil]||{},t=D.TR.gostergeler[yil]||{};
+$("cards").innerHTML=T.map(function(x){return '<div class="c"><div class="ct"><span>'+x[1]+'</span><button class="q" aria-expanded="false" aria-label="'+x[1]+' nedir?">?</button></div><b>'+fv(x[0],g[x[0]])+'</b>'+(cmp&&sel!="TR"?'<small>Türkiye: '+fv(x[0],t[x[0]])+'</small>':'')+'<p class="tip" hidden>'+x[2]+'</p></div>'}).join("");
+[].forEach.call(document.querySelectorAll(".q"),function(b){b.onclick=function(){var p=b.parentNode.parentNode.querySelector(".tip"),o=p.hidden;p.hidden=!o;b.setAttribute("aria-expanded",o)}})}
+var N=D.TR.yas_gruplari.length,B=[];
+(function(){var h="";for(var i=N-1;i>=0;i--)h+='<div class="rw"><div class="l"><i></i><b class="t"></b></div><div class="lb">'+D.TR.yas_gruplari[i]+'</div><div class="r"><i></i><b class="t"></b></div></div>';
+$("pyr").innerHTML=h;var rows=$("pyr").children;for(i=0;i<N;i++){var r=rows[N-1-i];B[i]={le:r.querySelector(".l i"),re:r.querySelector(".r i"),lt:r.querySelector(".l .t"),rt:r.querySelector(".r .t")}}})();
+function sh(o,y,s,i){var a=o.piramit[y],t=o.gostergeler[y];return a&&t?a[s][i]/t.nufus*100:0}
+function pyr(){var o=D[sel],tr=D.TR,two=cmp&&sel!="TR",mx=0,i;
+[o].concat(two?[tr]:[]).forEach(function(d){YR.forEach(function(y){for(i=0;i<N;i++)mx=Math.max(mx,sh(d,y,"erkek",i),sh(d,y,"kadin",i))})});
+for(i=0;i<N;i++){B[i].le.style.width=sh(o,yil,"erkek",i)/mx*100+"%";B[i].re.style.width=sh(o,yil,"kadin",i)/mx*100+"%";
+[["lt","erkek"],["rt","kadin"]].forEach(function(z){var t=B[i][z[0]];t.style.display=two?"block":"none";if(two)t.style[z[0]=="lt"?"right":"left"]=sh(tr,yil,z[1],i)/mx*100+"%"})}
+$("pyn").textContent=two?"Çubuklar: "+NM[sel]+". Siyah çizgiler: Türkiye. İkisi de toplam nüfus içindeki pay olduğu için kıyaslanabilir.":"Çubuklar, her yaş-cinsiyet grubunun toplam nüfus içindeki payıdır."}
+function line(){var o=D[sel],g=o.nufus_gozlem,e=o.nufus_tahmini,ys=Object.keys(e).concat(Object.keys(g)).map(Number).sort(function(a,b){return a-b}).filter(function(v,i,a){return a.indexOf(v)==i});
+var v=function(y){return g[y]!=null?g[y]:e[y]},z=$("z").checked,all=ys.map(v),lo=z?0:Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*.08;if(!z)lo-=pad;hi+=pad;
+var x0=62,x1=585,y0=205,y1=18,X=function(y){return x0+(y-ys[0])/(ys[ys.length-1]-ys[0]||1)*(x1-x0)},Y=function(n){return y0-(n-lo)/(hi-lo||1)*(y0-y1)};
+var fy=function(n){return n>=1e6?fm(n/1e6,1)+" mn":fm(Math.round(n/1000),0)+" bin"},s="";
+for(var k=0;k<=3;k++){var n=lo+(hi-lo)*k/3,yy=Y(n);s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(22,22,22,.12)"/><text x="'+(x0-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#4A4843">'+fy(n)+'</text>'}
+var est=ys.filter(function(y){return g[y]==null}),ob=ys.filter(function(y){return g[y]!=null});
+var pa=function(a){return a.map(function(y,i){return(i?"L":"M")+X(y).toFixed(1)+" "+Y(v(y)).toFixed(1)}).join("")};
+if(est.length){var d=est.concat(ob.slice(0,1));s+='<path d="'+pa(d)+'" fill="none" stroke="#C84B31" stroke-width="2.2" stroke-dasharray="5 4"/>'}
+if(ob.length)s+='<path d="'+pa(ob)+'" fill="none" stroke="#C84B31" stroke-width="2.6"/>';
+if(ys.indexOf(yil)>-1)s+='<line x1="'+X(yil)+'" x2="'+X(yil)+'" y1="'+y1+'" y2="'+y0+'" stroke="#161616" stroke-dasharray="2 3"/><circle cx="'+X(yil)+'" cy="'+Y(v(yil))+'" r="4.5" fill="#161616"/>';
+[ys[0],ys[ys.length-1]].forEach(function(y){s+='<text x="'+X(y)+'" y="228" text-anchor="'+(y==ys[0]?"start":"end")+'" font-size="11" fill="#4A4843">'+y+'</text>'});
+$("ln").innerHTML=s;
+$("lnn").textContent=(est.length?est[0]+"–"+est[est.length-1]+": TÜİK tahmini (kesikli çizgi). ":"")+(z?"Eksen 0’dan başlıyor.":"Dikkat: eksen 0’dan başlamıyor, değişim olduğundan büyük görünebilir.")}
+function pick(kod,sc){sel=kod;$("ilad").textContent=NM[kod];sp.setAttribute("d",P[kod]?P[kod].getAttribute("d"):"");
+info(kod);renderIl();if(sc&&window.matchMedia("(max-width:860px)").matches)$("il").scrollIntoView()}
+function renderIl(){cards();pyr();line();if(window.xsync)xsync();if(window.ksync)ksync();if(window.isync)isync();if(window.tsync)tsync()}
+$("cmp").onchange=function(){cmp=this.checked;renderIl()};$("z").onchange=line;
+function setYear(y){yil=y;sl.value=y;paint();info(sel);renderIl()}
+sl.oninput=function(){setYear(+sl.value)};
+var tm=null,pl=$("pl");pl.onclick=function(){if(tm){clearInterval(tm);tm=null;pl.textContent="Oynat";return}
+if(yil>=YR[YR.length-1])setYear(YR[0]);pl.textContent="Durdur";
+tm=setInterval(function(){if(yil>=YR[YR.length-1]){clearInterval(tm);tm=null;pl.textContent="Oynat";return}setYear(yil+1)},700)};
+(function(){
+var K=window.KATALOG;
+if(!K||!K.length){$("gezgin").innerHTML='<h2>Veri gezgini</h2><div class="hk" style="margin-top:14px"><h3>Veri dosyaları bulunamadı</h3><p>index.html ile <b>aynı klasörde</b> şunlar olmalı: <b>katalog.js</b>, <b>data</b> klasörü, <b>harita.js</b>, <b>veri.js</b>. Hepsi <code>python katalog_hazirla.py</code> ve diğer scriptlerle <code>site</code> klasöründe üretilir. Sayfayı başka bir klasöre kopyaladıysan bu dosyaları da kopyala.</p></div>';return}
+var TB={},X={t:null,tb:null,f:[],ent:-1,e:-1,p:0,M:{},nm:[],rg:[0,1]},XP={},ix={},KG=[],kg=0,xk=$("xk"),xt=$("xt"),xd=$("xd"),xs=$("xs"),xm=$("xm");
+K.forEach(function(t){if(KG.indexOf(t.g)<0)KG.push(t.g)});
+$("ozet").textContent=K.length+" tablo · "+KG.length+" konu · 81 il";
+var DN={DUZEY_SEVIYE:"Düzey",EGITIM_SEVIYESI:"Eğitim seviyesi",CINSIYET:"Cinsiyet",YAS_GRUP:"Yaş grubu",OKUMA_YAZMA_DURUM:"Okuma yazma durumu",INDICATOR:"Gösterge",GOC_ETME_NEDEN:"Göç etme nedeni",MEZUNIYET_GRUP:"Mezuniyet grubu",VATANDASLIK_ULKESI:"Vatandaşlık ülkesi"};
+KG.forEach(function(g,i){var b=document.createElement("button");b.textContent=g;b.onclick=function(){kg=i;kUp();fillT()};xk.appendChild(b)});
+function kUp(){[].forEach.call(xk.children,function(b,i){b.setAttribute("aria-pressed",i==kg)})}
+function fx(v){var a=Math.abs(v);return fm(v,(a>=100||v%1==0)?0:a>=10?1:2)}
+H.iller.forEach(function(p){var e=document.createElementNS(NS,"path");e.setAttribute("d",p.d);e.setAttribute("tabindex",0);e.setAttribute("role","button");e.setAttribute("aria-label",p.ad);
+e.onclick=function(){pick(p.kod)};e.onmouseenter=e.onfocus=function(){xinfo(p.kod)};e.onkeydown=function(ev){if(ev.key=="Enter")pick(p.kod)};xm.appendChild(e);XP[p.kod]=e});
+var xsp=document.createElementNS(NS,"path");xsp.id="xsp";xm.appendChild(xsp);
+function fillT(){xt.innerHTML="";var L2=[];K.forEach(function(t,i){if(t.g==KG[kg])L2.push([i,t])});
+L2.sort(function(a,b){return (b[1].il?1:0)-(a[1].il?1:0)});
+L2.forEach(function(a){var o=document.createElement("option");o.value=a[0];o.textContent=a[1].ad+(a[1].il?"":" (Türkiye geneli)");xt.appendChild(o)});
+xt.value=L2.length?L2[0][0]:"";setT(+xt.value)}
+xt.onchange=function(){setT(+xt.value)};
+function bestF(t,tb){var n=t.dims.length,f=[],rows=tb.r;
+for(var i=0;i<n;i++){var cnt={};rows.forEach(function(r){for(var j=0;j<i;j++)if(r[2+j]!=f[j])return;cnt[r[2+i]]=(cnt[r[2+i]]||0)+1});
+var mx=0,k,tI=-1;for(k in cnt)mx=Math.max(mx,cnt[k]);t.dims[i].k.forEach(function(x,m){if(x[0]=="_T")tI=m});
+f[i]=(tI>-1&&cnt[tI]>=mx*.5)?tI:(+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0]||0)}
+return f}
+var LQ=Promise.resolve();
+function load(t,ok,err){if(TB[t.id])return ok(TB[t.id]);
+LQ=LQ.then(function(){return new Promise(function(res){
+if(TB[t.id]){try{ok(TB[t.id])}catch(e){console.error(e)}return res()}
+BAGLAN.tablo(t.id).then(function(v){TB[t.id]=v;try{ok(v)}catch(e){console.error(e)}res()},function(){try{err&&err()}catch(e){}res()})})})}
+function setT(i){var t=K[i];$("xi").textContent="Yükleniyor…";
+load(t,function(tb){X.t=t;X.tb=tb;X.ent=t.il?-1:t.ent;X.f=bestF(t,tb);X.e=-1;X.p=-1;ix={};tb.il.forEach(function(c,j){ix[c]=j});
+dimUi();$("xmw").style.display=t.il?"":"none";document.querySelector("#gezgin .two").className=t.il?"two":"two one";
+$("xsrc").textContent="Kaynak tablo: "+t.id+" (TÜİK Veri Portalı)";xs.min=0;xs.max=tb.p.length-1;xdraw()},
+function(){$("xi").textContent="Tablo yüklenemedi: "+t.id+" (yukle_paketler.py çalıştırıldı mı?)"})}
+function mkSel(lb,opts,v,fn){var l=document.createElement("label");l.textContent=lb;var s=document.createElement("select");opts.forEach(function(o,i){var op=document.createElement("option");op.value=i;op.textContent=o;s.appendChild(op)});s.value=v;s.onchange=function(){fn(+s.value)};l.appendChild(s);xd.appendChild(l)}
+function dimUi(){var t=X.t;xd.innerHTML="";
+if(!t.il&&t.dims.length>1)mkSel("Karşılaştırılan",t.dims.map(function(d){return DN[d.id]||d.ad}),X.ent,function(v){X.ent=v;X.e=-1;X.p=-1;dimUi();xdraw()});
+t.dims.forEach(function(d,i){if(i==X.ent)return;mkSel(DN[d.id]||d.ad,d.k.map(function(k){return k[1]}),X.f[i],function(v){X.f[i]=v;xdraw()})})}
+function xslice(){var t=X.t,n=t.dims.length,M={};X.tb.r.forEach(function(r){for(var i=0;i<n;i++)if(i!=X.ent&&r[2+i]!=X.f[i])return;var e=t.il?r[0]:r[2+X.ent];if(e<0)return;(M[e]=M[e]||{})[r[1]]=r[2+n]});X.M=M}
+function lastP(){var lp=-1;for(var e in X.M)for(var p in X.M[e])lp=Math.max(lp,+p);return lp}
+function hasP(p){for(var e in X.M)if(X.M[e][p]!=null)return true;return false}
+function syncE(){if(X.t.il){var i=ix[sel];X.e=i==null?-1:i}}
+function ent(){if(X.e>=0&&X.M[X.e])return X.e;var b=-1,bv=-1/0;for(var e in X.M){var v=X.M[e][X.p];if(v!=null&&v>bv){bv=v;b=+e}}return b}
+function xdraw(){var t=X.t,tb=X.tb;xslice();X.nm=t.il?tb.il.map(function(c){return NM[c]||c}):t.dims[X.ent].k.map(function(k){return k[1]});
+var lp=lastP();if(lp<0){$("xi").textContent="Bu seçim için veri yok. Filtreleri değiştir.";$("xr").innerHTML="";$("xln").innerHTML="";H.iller.forEach(function(p){XP[p.kod].style.fill="var(--line)"});return}
+if(X.p<0||!hasP(X.p))X.p=lp;xs.value=X.p;$("xy").textContent=tb.p[X.p];$("xp").textContent=tb.p[X.p];
+var mn=1/0,mx=-1/0;for(var e in X.M){if(t.il&&tb.il[e]=="TR")continue;for(var p in X.M[e]){var v=X.M[e][p];if(v<mn)mn=v;if(v>mx)mx=v}}X.rg=[mn,mx];
+$("xi").textContent=t.il?"Bir ile dokun ya da üzerine gel.":"";if(t.il)xmap();syncE();xrank();xline()}
+function xmap(){var r=X.rg;H.iller.forEach(function(p){var e=ix[p.kod],v=e!=null&&X.M[e]?X.M[e][X.p]:null,el=XP[p.kod];if(v==null){el.style.fill="var(--line)";return}el.style.fill=col(r[1]>r[0]?(v-r[0])/(r[1]-r[0]):.5)});
+$("xmn").textContent=fx(r[0]);$("xmx").textContent=fx(r[1]);xsel()}
+function xsel(){xsp.setAttribute("d",XP[sel]?XP[sel].getAttribute("d"):"")}
+function xinfo(kod){var e=ix[kod],v=e!=null&&X.M[e]?X.M[e][X.p]:null;$("xi").innerHTML="<b>"+(NM[kod]||kod)+"</b> · "+X.tb.p[X.p]+": "+(v==null?"veri yok":fx(v))}
+function xrank(){var arr=[],t=X.t,tb=X.tb,sE=ent();for(var e in X.M){if(t.il&&tb.il[e]=="TR")continue;var v=X.M[e][X.p];if(v!=null)arr.push([+e,v])}
+arr.sort(function(a,b){return b[1]-a[1]});var mx=0;arr.forEach(function(a){mx=Math.max(mx,Math.abs(a[1]))});
+function row(a){return '<div class="rk'+(a[0]==sE?" on":"")+'" data-e="'+a[0]+'"><span>'+X.nm[a[0]]+'</span><i style="width:'+(mx?Math.abs(a[1])/mx*100:0)+'%"></i><span>'+fx(a[1])+'</span></div>'}
+var h;if(arr.length>14){var tp=arr.slice(0,5),bt=arr.slice(-5);h='<div class="rkh">En yüksek</div>'+tp.map(row).join("")+'<div class="rkh">En düşük</div>'+bt.map(row).join("");
+var o=arr.filter(function(a){return a[0]==sE});if(o.length&&tp.indexOf(o[0])<0&&bt.indexOf(o[0])<0)h+='<div class="rkh">Seçili</div>'+row(o[0])}else h=arr.map(row).join("");
+$("xl").textContent=t.il?"İl sıralaması":"Kategoriler";$("xr").innerHTML=h;
+[].forEach.call($("xr").querySelectorAll(".rk"),function(r){r.onclick=function(){var e=+r.dataset.e;if(t.il)pick(tb.il[e]);else{X.e=e;xrank();xline()}}})}
+function ln2(el,lab,vals,z,cp){var ok=vals.filter(function(v){return v!=null});if(!ok.length){el.innerHTML="";return}
+var lo=z?Math.min(0,Math.min.apply(null,ok)):Math.min.apply(null,ok),hi=Math.max.apply(null,ok),pad=(hi-lo)*.08||1;if(!z)lo-=pad;hi+=pad;
+var n=lab.length,x0=56,x1=585,y0=205,y1=18,A=function(i){return x0+(n>1?i/(n-1):.5)*(x1-x0)},B=function(v){return y0-(v-lo)/(hi-lo)*(y0-y1)},s="";
+for(var k=0;k<=3;k++){var v=lo+(hi-lo)*k/3,yy=B(v);s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(22,22,22,.12)"/><text x="'+(x0-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#4A4843">'+fx(v)+'</text>'}
+var d="",pen=0;vals.forEach(function(v,i){if(v==null){pen=0;return}d+=(pen?"L":"M")+A(i).toFixed(1)+" "+B(v).toFixed(1);pen=1});
+s+='<path d="'+d+'" fill="none" stroke="#C84B31" stroke-width="2.6"/>';
+if(vals[cp]!=null)s+='<line x1="'+A(cp)+'" x2="'+A(cp)+'" y1="'+y1+'" y2="'+y0+'" stroke="#161616" stroke-dasharray="2 3"/><circle cx="'+A(cp)+'" cy="'+B(vals[cp])+'" r="4.5" fill="#161616"/>';
+s+='<text x="'+A(0)+'" y="228" font-size="11" fill="#4A4843">'+lab[0]+'</text><text x="'+A(n-1)+'" y="228" text-anchor="end" font-size="11" fill="#4A4843">'+lab[n-1]+'</text>';
+el.innerHTML=s}
+function xline(){var e=ent(),M=X.M[e]||{},tb=X.tb,z=$("xz").checked,vals=tb.p.map(function(p,i){return M[i]!=null?M[i]:null});
+$("xct").textContent=X.nm[e]||"Zaman içinde";ln2($("xln"),tb.p,vals,z,X.p);
+$("xn").textContent=z?"Eksen 0’dan başlıyor.":"Dikkat: eksen 0’dan başlamıyor, değişim olduğundan büyük görünebilir."}
+$("xz").onchange=xline;
+xs.oninput=function(){X.p=+xs.value;$("xy").textContent=X.tb.p[X.p];$("xp").textContent=X.tb.p[X.p];if(X.t.il)xmap();xrank();xline()};
+var xtm=null,xpl=$("xpl");xpl.onclick=function(){if(xtm){clearInterval(xtm);xtm=null;xpl.textContent="Oynat";return}
+if(X.p>=X.tb.p.length-1)X.p=-1;xpl.textContent="Durdur";
+xtm=setInterval(function(){var q=X.p+1;while(q<X.tb.p.length&&!hasP(q))q++;if(q>=X.tb.p.length){clearInterval(xtm);xtm=null;xpl.textContent="Oynat";return}X.p=q;xs.value=q;xs.oninput()},800)};
+window.xsync=function(){if(!X.t||!X.tb)return;if(X.t.il){syncE();xsel();xrank();xline()}};
+$("xcsv").onclick=function(){if(!X.t||!X.tb)return;var t=X.t,tb=X.tb,rows=[["varlik","donem","deger"]];
+for(var e in X.M)for(var p in X.M[e]){var nm=t.il?(NM[tb.il[e]]||tb.il[e]):X.nm[e];rows.push([nm,tb.p[p],String(X.M[e][p]).replace(".",",")])}
+var f=t.dims.map(function(d,i){return i==X.ent?null:(DN[d.id]||d.ad)+": "+d.k[X.f[i]][1]}).filter(Boolean).join(" | ");
+var txt="\ufeff# "+t.ad+" ("+t.id+") "+f+"\n"+rows.map(function(r){return r.join(";")}).join("\n");
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));a.download=t.id+".csv";a.click()};
+window.XAPI={K:K,load:load,fx:fx,DN:DN,bestF:bestF};
+kUp();fillT();
+})();
+(function(){
+var A=window.XAPI;if(!A){$("karne").style.display="none";return}
+var K=A.K.filter(function(t){return t.il}),CM={},fx=A.fx,ks=$("ks"),go=false;
+var nm=H.iller.map(function(p){return[p.kod,p.ad]}).sort(function(a,b){return a[1].localeCompare(b[1],"tr")});
+ks.innerHTML='<option value="TR">Türkiye</option>'+nm.map(function(n){return'<option value="'+n[0]+'">'+n[1]+'</option>'}).join("");
+ks.onchange=function(){pick(ks.value)};
+function cm(t,tb){var n=t.dims.length,f=A.bestF(t,tb),M={};
+tb.r.forEach(function(r){for(var i=0;i<n;i++)if(r[2+i]!=f[i])return;if(r[0]<0)return;var c=tb.il[r[0]];(M[c]=M[c]||{})[r[1]]=r[2+n]});
+return{M:M,p:tb.p,f:f}}
+function spark(m,np){var mn=1/0,mx=-1/0,i,pts=[];for(i=0;i<np;i++)if(m[i]!=null){mn=Math.min(mn,m[i]);mx=Math.max(mx,m[i])}
+if(mx==-1/0)return"";for(i=0;i<np;i++)if(m[i]!=null)pts.push((i/(np-1||1)*100).toFixed(1)+","+(26-(mx>mn?(m[i]-mn)/(mx-mn):.5)*22).toFixed(1));
+return'<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#C84B31" stroke-width="1.8" vector-effect="non-scaling-stroke" points="'+pts.join(" ")+'"/></svg>'}
+function render(){var h="",g="";
+K.forEach(function(t){var c=CM[t.id];if(!c)return;var m=c.M[sel];if(!m)return;var lp=-1,p;for(p in m)lp=Math.max(lp,+p);if(lp<0)return;
+var v=m[lp],tr=c.M.TR?c.M.TR[lp]:null,arr=[];for(var k in c.M){if(k=="TR")continue;var x=c.M[k][lp];if(x!=null)arr.push(x)}
+var rk=arr.filter(function(x){return x>v}).length+1;
+if(t.g!=g){if(g)h+="</div>";h+='<h3 class="kh">'+t.g+'</h3><div class="kg">';g=t.g}
+var fl=t.dims.map(function(d,i){return d.k[c.f[i]][1]}).join(" · ");
+h+='<div class="kc"><div class="kt">'+t.ad+'</div><div class="kv">'+fx(v)+'</div><div class="ks">'+c.p[lp]+(sel!="TR"&&tr!=null?" · Türkiye: "+fx(tr):"")+(sel!="TR"&&arr.length>5?" · "+rk+". / "+arr.length:"")+'</div>'+spark(m,c.p.length)+(fl?'<div class="kf">'+fl+'</div>':"")+'</div>'});
+if(g)h+="</div>";$("kb").innerHTML=h||'<p class="note">Veriler yükleniyor…</p>'}
+function next(i){if(i>=K.length){$("kst").textContent="";return}$("kst").textContent="Veriler yükleniyor "+(i+1)+"/"+K.length+"…";
+A.load(K[i],function(tb){CM[K[i].id]=cm(K[i],tb);render();next(i+1)},function(){next(i+1)})}
+new IntersectionObserver(function(e){if(e[0].isIntersecting&&!go){go=true;next(0)}},{rootMargin:"400px"}).observe($("karne"));
+window.ksync=function(){ks.value=sel;render()};ks.value=sel;
+})();
+(function(){
+var A=window.XAPI;if(!A){$("iliski").style.display="none";return}
+var K=A.K.filter(function(t){return t.il}),AX=[{},{}],DN=A.DN,fx=A.fx;
+if(K.length<2){$("iliski").style.display="none";return}
+function ix(id,alt){for(var i=0;i<K.length;i++)if(K[i].id==id)return i;return alt}
+function fl(a){return a.t.dims.map(function(d,i){return d.k[a.f[i]][1]}).join(" · ")}
+function axUi(i){var h=$("ax"+i),a=AX[i];h.innerHTML="";var l=document.createElement("label");l.textContent=i?"Dikey eksen":"Yatay eksen";
+var s=document.createElement("select");s.style.minWidth="min(100%,400px)";K.forEach(function(t,j){var o=document.createElement("option");o.value=j;o.textContent=t.ad;s.appendChild(o)});
+s.value=a.j;s.onchange=function(){setAx(i,+s.value)};l.appendChild(s);h.appendChild(l);
+a.t.dims.forEach(function(d,k){var l2=document.createElement("label");l2.textContent=DN[d.id]||d.ad;var s2=document.createElement("select");
+d.k.forEach(function(kk,m){var o=document.createElement("option");o.value=m;o.textContent=kk[1];s2.appendChild(o)});s2.value=a.f[k];s2.onchange=function(){a.f[k]=+s2.value;draw()};l2.appendChild(s2);h.appendChild(l2)})}
+function setAx(i,j){var t=K[j];A.load(t,function(tb){var a=AX[i];a.j=j;a.t=t;a.tb=tb;a.f=A.bestF(t,tb);axUi(i);draw()})}
+function vals(a,pl){var p=a.tb.p.indexOf(pl),n=a.t.dims.length,M={};if(p<0)return M;
+a.tb.r.forEach(function(r){if(r[1]!=p||r[0]<0)return;for(var i=0;i<n;i++)if(r[2+i]!=a.f[i])return;M[a.tb.il[r[0]]]=r[2+n]});return M}
+function yorum(r){var a=Math.abs(r);return(a<.2?"Çok zayıf":a<.4?"Zayıf":a<.6?"Orta düzeyde":a<.8?"Güçlü":"Çok güçlü")+(r>=0?" pozitif":" negatif")+" ilişki"}
+function cut(x){return x.length>56?x.slice(0,55)+"…":x}
+function draw(){var a=AX[0],b=AX[1];if(!a.tb||!b.tb)return;
+var pls=a.tb.p.filter(function(x){return b.tb.p.indexOf(x)>-1}),sp=$("sp"),key=a.j+"|"+b.j;
+if(!pls.length){$("rb").innerHTML="<p>Bu iki tablonun ortak dönemi yok.</p>";$("sc").innerHTML="";return}
+if(sp.dataset.k!=key){sp.innerHTML=pls.map(function(x){return"<option>"+x+"</option>"}).join("");sp.dataset.k=key;
+var best=pls[pls.length-1];for(var q=pls.length-1;q>=0;q--){if(Object.keys(vals(a,pls[q])).length>20&&Object.keys(vals(b,pls[q])).length>20){best=pls[q];break}}sp.value=best}
+var pl=sp.value,V0=vals(a,pl),V1=vals(b,pl),ks=[],xs=[],ys=[];
+for(var k in V0){if(k=="TR"||V1[k]==null)continue;ks.push(k);xs.push(V0[k]);ys.push(V1[k])}
+var n=ks.length;if(n<3){$("rb").innerHTML="<p>Bu seçim için yeterli ortak il verisi yok.</p>";$("sc").innerHTML="";return}
+var mx=xs.reduce(function(p,c){return p+c},0)/n,my=ys.reduce(function(p,c){return p+c},0)/n,sxx=0,syy=0,sxy=0,i;
+for(i=0;i<n;i++){sxx+=(xs[i]-mx)*(xs[i]-mx);syy+=(ys[i]-my)*(ys[i]-my);sxy+=(xs[i]-mx)*(ys[i]-my)}
+var r=sxy/(Math.sqrt(sxx*syy)||1),sl=sxx?sxy/sxx:0;
+var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),px=(x1-x0)*.06||1,py=(y1-y0)*.06||1;x0-=px;x1+=px;y0-=py;y1+=py;
+var W=640,Hh=420,L=70,R=20,T=16,B=58,X=function(v){return L+(v-x0)/(x1-x0)*(W-L-R)},Y=function(v){return Hh-B-(v-y0)/(y1-y0)*(Hh-T-B)},s='<clipPath id="cp"><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(Hh-T-B)+'"/></clipPath>';
+for(i=0;i<=4;i++){var gx=x0+(x1-x0)*i/4,gy=y0+(y1-y0)*i/4;
+s+='<line x1="'+X(gx)+'" x2="'+X(gx)+'" y1="'+T+'" y2="'+(Hh-B)+'" stroke="rgba(22,22,22,.08)"/><text x="'+X(gx)+'" y="'+(Hh-B+16)+'" text-anchor="middle" font-size="11" fill="#4A4843">'+fx(gx)+'</text>';
+s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(gy)+'" y2="'+Y(gy)+'" stroke="rgba(22,22,22,.08)"/><text x="'+(L-8)+'" y="'+(Y(gy)+4)+'" text-anchor="end" font-size="11" fill="#4A4843">'+fx(gy)+'</text>'}
+s+='<line clip-path="url(#cp)" x1="'+X(x0)+'" y1="'+Y(my+sl*(x0-mx))+'" x2="'+X(x1)+'" y2="'+Y(my+sl*(x1-mx))+'" stroke="#C84B31" stroke-width="1.6" stroke-dasharray="6 4"/>';
+for(i=0;i<n;i++)if(ks[i]!=sel)s+='<circle data-k="'+ks[i]+'" cx="'+X(xs[i]).toFixed(1)+'" cy="'+Y(ys[i]).toFixed(1)+'" r="5" fill="#4A4843" fill-opacity=".6"/>';
+var si=ks.indexOf(sel);if(si>-1)s+='<circle data-k="'+sel+'" cx="'+X(xs[si]).toFixed(1)+'" cy="'+Y(ys[si]).toFixed(1)+'" r="8" fill="#C84B31" stroke="#161616" stroke-width="2"/>';
+s+='<text x="'+((L+W-R)/2)+'" y="'+(Hh-10)+'" text-anchor="middle" font-size="12" fill="#161616">'+cut(a.t.ad+(fl(a)?" ("+fl(a)+")":""))+'</text><text transform="translate(16,'+((T+Hh-B)/2)+') rotate(-90)" text-anchor="middle" font-size="12" fill="#161616">'+cut(b.t.ad+(fl(b)?" ("+fl(b)+")":""))+'</text>';
+$("sc").innerHTML=s;
+[].forEach.call($("sc").querySelectorAll("circle[data-k]"),function(c){c.onclick=function(){pick(c.dataset.k)};c.onmouseenter=function(){var k=c.dataset.k;$("sinfo").innerHTML="<b>"+(NM[k]||k)+"</b> · "+fx(V0[k])+" ve "+fx(V1[k])}});
+$("rb").innerHTML='<div class="note" style="margin:0">'+pl+' · '+n+' il</div><span class="rv">r = '+fm(r,2)+'</span><p style="margin:0 0 8px"><b>'+yorum(r)+'.</b></p><p style="margin:0 0 12px;color:var(--sec);font-size:15px">Yatay eksendeki gösterge yüksek olan illerde dikey eksendeki gösterge '+(r>=0?"yüksek":"düşük")+' olma eğilimindedir.</p><p class="note" style="margin:0">İlişki, birinin diğerinin sebebi olduğu anlamına gelmez. Üçüncü bir etken ikisini birden etkiliyor olabilir.</p>'}
+$("sp").onchange=draw;window.isync=draw;
+setAx(0,ix("DF_ADNKS_T23",0));setAx(1,ix("DF_DOGUM_IL_TDH_C",1));
+})();
+
+(function(){
+var T=window.TAHMIN;
+if(!T){$("tahmin").innerHTML='<h2>Gelecek tahmini</h2><div class="hk" style="margin-top:14px"><h3>tahmin.js bulunamadı</h3><p>Terminalde <code>python tahmin_hazirla.py</code> çalıştır. Çıkan <b>tahmin.js</b> dosyası index.html ile aynı klasörde olmalı.</p></div>';return}
+var ts=$("ts"),N=D.TR.yas_gruplari.length,yy=2035,R=[];
+var nm=H.iller.map(function(p){return[p.kod,p.ad]}).sort(function(a,b){return a[1].localeCompare(b[1],"tr")});
+ts.innerHTML='<option value="TR">Türkiye</option>'+nm.map(function(n){return'<option value="'+n[0]+'">'+n[1]+'</option>'}).join("");
+ts.onchange=function(){pick(ts.value)};
+function mn(v){return v>=1e6?fm(v/1e6,2)+" mn":v>=1e3?fm(Math.round(v/1000),0)+" bin":fm(v,0)}
+var h="";for(var i=N-1;i>=0;i--)h+='<div class="rw"><div class="l"><i></i><b class="t"></b></div><div class="lb">'+D.TR.yas_gruplari[i]+'</div><div class="r"><i></i><b class="t"></b></div></div>';
+$("tp").innerHTML=h;var rows=$("tp").children;for(i=0;i<N;i++){var r=rows[N-1-i];R[i]={le:r.querySelector(".l i"),re:r.querySelector(".r i"),lt:r.querySelector(".l .t"),rt:r.querySelector(".r .t")}}
+var tyr=$("tyr");[2025,2030,2035].forEach(function(y){var b=document.createElement("button");b.textContent=y;b.onclick=function(){yy=y;tpyr()};tyr.appendChild(b)});
+function pyd(kod,y){if(y==2025){var a=D[kod].piramit["2025"],t=D[kod].gostergeler["2025"];return a&&t?{E:a.erkek,K:a.kadin,T:t.nufus}:null}
+var m=T.iller[kod];if(!m||!m.piramit[y])return null;var E=m.piramit[y].erkek,K=m.piramit[y].kadin;return{E:E,K:K,T:E.concat(K).reduce(function(p,c){return p+c},0)}}
+function tpyr(){var kod=sel,a=pyd(kod,yy),b=pyd(kod,2025),mx=0;[2025,2030,2035].forEach(function(y){var d=pyd(kod,y);if(d)for(var i=0;i<N;i++)mx=Math.max(mx,d.E[i]/d.T*100,d.K[i]/d.T*100)});
+[].forEach.call(tyr.children,function(x,j){x.setAttribute("aria-pressed",[2025,2030,2035][j]==yy)});$("tpy").textContent=yy;
+if(!a||!b){$("tpn").textContent="Bu il için yaş yapısı tahmini yok.";return}
+for(var i=0;i<N;i++){R[i].le.style.width=a.E[i]/a.T*100/mx*100+"%";R[i].re.style.width=a.K[i]/a.T*100/mx*100+"%";
+[["lt",b.E[i]],["rt",b.K[i]]].forEach(function(z,j){var t=R[i][z[0]];t.style.display=yy>2025?"block":"none";if(yy>2025)t.style[j?"left":"right"]=z[1]/b.T*100/mx*100+"%"})}
+$("tpn").textContent=yy>2025?"Çubuklar "+yy+" tahmini, siyah çizgiler 2025. Şekil kohort yöntemiyle, toplam seçilen modelle hesaplandı. Çubuklar toplam nüfus içindeki paydır.":"2025 gözlenen değerler. Çubuklar toplam nüfus içindeki paydır."}
+function chart(){var d=D[sel],m=T.iller[sel],z=$("tz").checked;if(!m){$("tc").innerHTML="";return}
+var pts=[],Y;for(Y in d.nufus_tahmini)pts.push([+Y,d.nufus_tahmini[Y],0]);for(Y in d.nufus_gozlem)pts.push([+Y,d.nufus_gozlem[Y],1]);pts.sort(function(a,b){return a[0]-b[0]});
+var fc=[];for(Y in m.t)fc.push([+Y,m.t[Y][0],m.t[Y][1],m.t[Y][2]]);fc.sort(function(a,b){return a[0]-b[0]});
+var all=pts.map(function(p){return p[1]}).concat(fc.map(function(f){return f[2]}),fc.map(function(f){return f[3]})),lo=z?0:Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*.06;if(!z)lo-=pad;hi+=pad;
+var x0=62,x1=588,y0=222,y1=16,x_0=pts[0][0],x_1=fc[fc.length-1][0],A=function(y){return x0+(y-x_0)/(x_1-x_0)*(x1-x0)},B=function(v){return y0-(v-lo)/(hi-lo)*(y0-y1)},s="";
+for(var k=0;k<=3;k++){var v=lo+(hi-lo)*k/3,yv=B(v);s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+yv+'" y2="'+yv+'" stroke="rgba(22,22,22,.1)"/><text x="'+(x0-8)+'" y="'+(yv+4)+'" text-anchor="end" font-size="11" fill="#4A4843">'+mn(v)+'</text>'}
+var up=fc.map(function(f){return A(f[0]).toFixed(1)+","+B(f[3]).toFixed(1)}),dn=fc.slice().reverse().map(function(f){return A(f[0]).toFixed(1)+","+B(f[2]).toFixed(1)});
+var last=pts[pts.length-1];
+s+='<polygon points="'+A(last[0]).toFixed(1)+","+B(last[1]).toFixed(1)+" "+up.join(" ")+" "+dn.join(" ")+" "+A(last[0]).toFixed(1)+","+B(last[1]).toFixed(1)+'" fill="rgba(200,75,49,.16)"/>';
+var obs=pts.filter(function(p){return p[2]}),est=pts.filter(function(p){return !p[2]});
+function pa(a){return a.map(function(p,i){return(i?"L":"M")+A(p[0]).toFixed(1)+" "+B(p[1]).toFixed(1)}).join("")}
+if(est.length)s+='<path d="'+pa(est.concat(obs.slice(0,1)))+'" fill="none" stroke="#4A4843" stroke-width="2" stroke-dasharray="2 3"/>';
+s+='<path d="'+pa(obs)+'" fill="none" stroke="#161616" stroke-width="2.4"/>';
+s+='<path d="'+pa([last].concat(fc.map(function(f){return[f[0],f[1]]})))+'" fill="none" stroke="#C84B31" stroke-width="2.6" stroke-dasharray="6 4"/>';
+s+='<line x1="'+A(last[0])+'" x2="'+A(last[0])+'" y1="'+y1+'" y2="'+y0+'" stroke="#161616" stroke-dasharray="2 3"/><text x="'+(A(last[0])-6)+'" y="'+(y1+10)+'" text-anchor="end" font-size="11" fill="#4A4843">Gözlem</text><text x="'+(A(last[0])+6)+'" y="'+(y1+10)+'" font-size="11" fill="#C84B31">Tahmin</text>';
+[x_0,last[0],x_1].forEach(function(y,i){s+='<text x="'+A(y)+'" y="246" text-anchor="'+(i==0?"start":i==2?"end":"middle")+'" font-size="11" fill="#4A4843">'+y+'</text>'});
+$("tc").innerHTML=s;$("tct").textContent=NM[sel]||sel;
+var f35=m.t["2035"],now=d.nufus_gozlem["2025"],dg=(f35[0]/now-1)*100;
+$("tn").innerHTML="<b>Yöntem: "+m.model+".</b> Geçmişte bu yöntem, 2015–2020 çıkışlı 1–5 yıllık tahminlerde ortalama %"+fm(m.hata,1)+" hata yaptı. 2035 tahmini: <b>"+fm(f35[0],0)+"</b> (olası aralık "+mn(f35[1])+" – "+mn(f35[2])+"), 2025’e göre %"+(dg>=0?"+":"")+fm(dg,1)+". Kesikli çizgi (siyah noktalı) 2000–2006 TÜİK tahminidir."+(m.hata>3?" <b>Dikkat:</b> bu il için geçmiş tahmin hatası yüksek (%"+fm(m.hata,1)+"). Deprem ya da göç gibi ani nüfus değişimleri olmuş olabilir, tahmini ihtiyatla yorumla.":"")}
+function kart(){var m=T.iller[sel],g25=D[sel].gostergeler["2025"],g=m&&m.g?m.g[String(yy>2025?yy:2035)]:null,Y=yy>2025?yy:2035;
+if(!g||!g25){$("tk").innerHTML="";return}
+var it=[["ortanca_yas","Ortanca yaş",1,""],["yasli_payi","65+ payı",1,"%"],["bagimlilik_orani","Bağımlılık oranı",1,""]];
+$("tk").innerHTML=it.map(function(x){return'<div class="c"><div class="ct"><span>'+x[1]+'</span></div><b>'+x[3]+fm(g25[x[0]],1)+" → "+x[3]+fm(g[x[0]],1)+'</b><small>2025 → '+Y+'</small></div>'}).join("")}
+function guess(){var m=T.iller[sel],q=$("tg");if(!m){q.innerHTML="";return}
+var kod=sel;q.innerHTML='<div class="qn">Önce sen tahmin et</div><p class="qq">'+(NM[sel]||sel)+' nüfusu 2025’ten 2035’e kaç yüzde değişir?</p><div class="yr" style="margin-bottom:6px"><input type="range" id="gs" min="-30" max="40" value="0" aria-label="Tahmininiz"><b id="gv" style="min-width:88px;font-size:30px">%0</b></div><button class="nx" id="gb" style="margin-top:6px">Tahminimi göster</button><p class="fb" id="gf"></p>';
+$("gs").oninput=function(){var v=+$("gs").value;$("gv").textContent="%"+(v>0?"+":"")+v};
+$("gb").onclick=function(){var v=+$("gs").value,d=D[kod].nufus_gozlem["2025"],r=(m.t["2035"][0]/d-1)*100,lo=(m.t["2035"][1]/d-1)*100,hi=(m.t["2035"][2]/d-1)*100,ok=v>=lo&&v<=hi;
+$("gf").innerHTML="<b>Senin tahminin: %"+(v>0?"+":"")+v+". Model: %"+(r>=0?"+":"")+fm(r,1)+"</b> (aralık %"+fm(lo,1)+" ile %"+fm(hi,1)+"). "+(ok?"Tahminin modelin belirsizlik aralığının içinde.":"Tahminin model aralığının dışında. Model geçmiş eğilimin süreceğini varsayar, sen başka bir şey bekliyorsan nedenini düşün.")}}
+function yor(){var e=$("ty");if(!e){e=document.createElement("p");e.id="ty";e.style.cssText="margin:12px 0 0;padding:14px 16px;background:var(--surf);font-size:15.5px";$("tn").after(e)}
+var y=window.YORUM&&window.YORUM[sel];e.style.display=y?"block":"none";if(y)e.innerHTML="<b>Yorum:</b> "+y.replace(/</g,"&lt;")+'<br><span class="note">Bu metin yapay zekâ (Gemini) tarafından, yukarıdaki hesaplanmış sayılara dayanarak yazıldı. Sayıları model üretmedi.</span>'}
+function tsync(){ts.value=sel;chart();tpyr();kart();guess();yor()}
+$("tz").onchange=chart;window.tsync=tsync;tsync();
+})();
+(function(){
+var LAB=["80+","70–79","60–69","50–59","40–49","30–39","20–29","10–19","0–9"];
+var SH=[{n:"Genç nüfus",v:[3,6,11,18,28,42,60,80,100],t:"Taban geniş, yukarı doğru hızla daralır. Çok çocuk, az yaşlı vardır. Ortanca yaş düşüktür ve nüfus genellikle hızlı büyür."},
+{n:"Dengeli nüfus",v:[8,16,30,48,64,74,76,74,72],t:"Yaş grupları birbirine yakın genişliktedir. Doğum ve ölümler dengeye yaklaşmıştır, nüfus yavaş büyür ya da sabit kalır."},
+{n:"Yaşlanan nüfus",v:[24,38,56,72,88,96,86,74,62],t:"Taban gövdeden dardır. Az çocuk, çok orta yaşlı ve yaşlı vardır. Ortanca yaş yüksektir, bağımlılık oranı yaşlı nüfus yüzünden artar."}];
+var gp=$("gp"),tb=$("gtb");gp.innerHTML=LAB.map(function(l){return '<div class="rw"><div class="l"><i></i></div><div class="lb">'+l+'</div><div class="r"><i></i></div></div>'}).join("");
+var b=gp.querySelectorAll("i");
+function gsel(k){var v=SH[k].v;for(var j=0;j<9;j++){b[j*2].style.width=v[j]+"%";b[j*2+1].style.width=Math.min(100,v[j]*(j<4?1.12:1))+"%"}
+$("rt").textContent=SH[k].n;$("rp").textContent=SH[k].t;[].forEach.call(tb.children,function(x,j){x.setAttribute("aria-pressed",j==k)})}
+SH.forEach(function(s,i){var x=document.createElement("button");x.textContent=s.n;x.onclick=function(){gsel(i)};tb.appendChild(x)});
+setTimeout(function(){gsel(0)},200);
+var Q=[{q:"Tabanı çok geniş, tepesi çok dar bir piramit neyi gösterir?",o:["Nüfusun genç olduğunu","Nüfusun yaşlandığını","Kadın sayısının erkekten fazla olduğunu"],a:0,e:"Taban çocukları gösterir. Geniş taban, çok sayıda çocuk doğduğu anlamına gelir."},
+{q:"Bir ilde piramidin tabanı yıllar içinde daralıyor. Ortanca yaştan ne beklersin?",o:["Artar","Azalır","Değişmez"],a:0,e:"Çocuk payı azalınca nüfusun tam ortasındaki kişi giderek yaşlanır, yani ortanca yaş yükselir."},
+{q:"Yaş bağımlılık oranı 50 ise ne anlama gelir?",o:["Nüfusun yarısı yaşlıdır","Çalışma çağındaki her 100 kişiye 50 çocuk ve yaşlı düşer","Her 100 kişiden 50’si çalışmaktadır"],a:1,e:"Oran, 0–14 ve 65+ yaştakilerin 15–64 yaştakilere oranıdır, 100 ile çarpılır."},
+{q:"A ilinde 5.000, B ilinde 2.000 kişi doğum yaptı. A ilinde doğum hızı kesin olarak daha yüksek midir?",o:["Evet, sayı daha büyük","Hayır, nüfuslara oranlamak gerekir","Evet, çünkü A daha büyük bir il"],a:1,e:"Sayılar nüfusa bağlıdır. İlleri kıyaslamak için nüfusa oranlanmış hıza (‰) bakılır."}];
+var qi=0,sc=0,qz=$("qz");
+function sq(){if(qi>=Q.length){qz.innerHTML='<div class="qn">Bitti</div><p class="qq">'+Q.length+' sorudan '+sc+' tanesini doğru yaptın.</p><button class="nx" id="rs">Tekrar dene</button>';
+$("rs").onclick=function(){qi=0;sc=0;sq()};return}
+var q=Q[qi];qz.innerHTML='<div class="qn">Soru '+(qi+1)+' / '+Q.length+'</div><p class="qq">'+q.q+'</p>'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>'}).join("")+'<p class="fb" id="fb"></p>';
+[].forEach.call(qz.querySelectorAll(".opt"),function(bt){bt.onclick=function(){var i=+bt.dataset.i;if(i==q.a)sc++;
+[].forEach.call(qz.querySelectorAll(".opt"),function(x,j){x.disabled=true;x.classList.add(j==q.a?"ok":"no")});
+$("fb").innerHTML=(i==q.a?"<b>Doğru.</b> ":"<b>Tam değil.</b> ")+q.e+'<br><button class="nx" id="nx">'+(qi==Q.length-1?"Sonucu gör":"Sonraki soru")+'</button>';
+$("nx").onclick=function(){qi++;sq()}}})}
+sq();
+})();
+chipsUp();paint();pick("TR");
+</script>
+<script>BAGLAN.baslat("ana",["harita","veri","katalog","tahmin"],["yorum"])</script>
+</body>
+</html>
