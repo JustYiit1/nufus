@@ -32,8 +32,8 @@ button,select{font:inherit}
 .btn{background:var(--surf);border:0;color:var(--ink);padding:10px 20px;cursor:pointer;font-weight:500;font-size:15px}.btn:hover{filter:brightness(.95)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #map{width:100%;height:auto;display:block}
-#map path{fill:var(--surf);stroke:var(--bg);stroke-width:.9;cursor:pointer;fill-rule:evenodd;opacity:0;transform-box:fill-box;transform-origin:center;animation:pi .7s ease forwards;transition:fill .5s}
-#map path:hover,#map path:focus{stroke:var(--ink);stroke-width:1.6}
+#map path{fill:var(--surf);stroke:var(--bg);stroke-width:.9;cursor:pointer;fill-rule:evenodd;outline:none;opacity:0;transform-box:fill-box;transform-origin:center;animation:pi .7s ease forwards;transition:fill .5s}
+#map path:hover,#map path:focus{stroke:#554640;stroke-width:1.6;outline:none}
 #map #selp{fill:none;stroke:var(--ink);stroke-width:2.4;pointer-events:none;animation:none;opacity:1}
 @keyframes pi{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 .lg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sec);margin-top:8px}
@@ -66,8 +66,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 @media (max-width:860px){.two{grid-template-columns:1fr}nav a{margin-left:14px}section{margin-bottom:52px}}
 @media (prefers-reduced-motion:reduce){#map path{animation:none;opacity:1}.l i,.r i{transition:none}}
 
-#xm path{fill:var(--surf);stroke:var(--bg);stroke-width:.9;cursor:pointer;fill-rule:evenodd;transition:fill .5s}
-#xm path:hover{stroke:var(--ink);stroke-width:1.6}#xm #xsp{fill:none;stroke:var(--ink);stroke-width:2.4;pointer-events:none}
+#xm path{fill:var(--surf);stroke:var(--bg);stroke-width:.9;cursor:pointer;fill-rule:evenodd;outline:none;transition:fill .5s}
+#xm path:hover,#xm path:focus{stroke:#554640;stroke-width:1.6;outline:none}#xm #xsp{fill:none;stroke:#554640;stroke-width:2.4;pointer-events:none}
 .two.one{grid-template-columns:1fr}
 .xf{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
 .xf label{display:flex;flex-direction:column;font-size:13px;color:var(--sec);gap:4px;min-width:140px}
@@ -222,7 +222,7 @@ var IND=[["ortanca_yas","Ortanca yaş",function(v){return fm(v,1)}],["bagimlilik
 var YR=Object.keys(D.TR.gostergeler).map(Number).sort(function(a,b){return a-b});
 var cur=0,yil=YR[YR.length-1],sel="TR",cmp=false,RG={};
 var sl=$("sl");sl.min=YR[0];sl.max=YR[YR.length-1];sl.value=yil;
-var C=[[224,242,254],[125,211,252],[2,132,199]];
+var C=[[205,230,245],[141,167,190],[85,70,64]];
 function col(t){t=Math.max(0,Math.min(1,t));var s=t*2,i=s>=1?1:0,f=s-i,a=C[i],b=C[i+1];return "rgb("+[0,1,2].map(function(j){return Math.round(a[j]+(b[j]-a[j])*f)}).join(",")+")"}
 function range(k){if(RG[k])return RG[k];var a=[];H.iller.forEach(function(p){var g=D[p.kod];if(g)YR.forEach(function(y){var o=g.gostergeler[y];if(o&&o[k]!=null)a.push(o[k])})});return RG[k]=[Math.min.apply(null,a),Math.max.apply(null,a)]}
 var svg=$("map"),W=+H.viewBox.split(" ")[2],P={},NM={};
