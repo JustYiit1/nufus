@@ -306,7 +306,7 @@ BAGLAN.tablo(t.id).then(function(v){TB[t.id]=v;try{ok(v)}catch(e){console.error(
 function setT(i){var t=K[i];$("xi").textContent="Yükleniyor…";
 load(t,function(tb){X.t=t;X.tb=tb;X.ent=t.il?-1:t.ent;X.f=bestF(t,tb);X.e=-1;X.p=-1;ix={};tb.il.forEach(function(c,j){ix[c]=j});
 dimUi();$("xmw").style.display=t.il?"":"none";document.querySelector("#gezgin .two").className=t.il?"two":"two one";
-$("xsrc").textContent="Kaynak tablo: "+t.id+" (TÜİK Veri Portalı)";xs.min=0;xs.max=tb.p.length-1;xdraw()},
+$("xsrc").textContent="Kaynak tablo: "+t.id+" ("+(t.id.indexOf("NIP_")===0||t.id==="DF_ADNKS_T06"?"TÜİK Nüfus İstatistikleri Portalı":"TÜİK Veri Portalı")+")";xs.min=0;xs.max=tb.p.length-1;xdraw()},
 function(){$("xi").textContent="Tablo yüklenemedi: "+t.id+" (yukle_paketler.py çalıştırıldı mı?)"})}
 function mkSel(lb,opts,v,fn){var l=document.createElement("label");l.textContent=lb;var s=document.createElement("select");opts.forEach(function(o,i){var op=document.createElement("option");op.value=i;op.textContent=o;s.appendChild(op)});s.value=v;s.onchange=function(){fn(+s.value)};l.appendChild(s);xd.appendChild(l)}
 function dimUi(){var t=X.t;xd.innerHTML="";
@@ -340,7 +340,7 @@ for(var k=0;k<=3;k++){var v=lo+(hi-lo)*k/3,yy=B(v);s+='<line x1="'+x0+'" x2="'+x
 var d="",pen=0;vals.forEach(function(v,i){if(v==null){pen=0;return}d+=(pen?"L":"M")+A(i).toFixed(1)+" "+B(v).toFixed(1);pen=1});
 s+='<path d="'+d+'" fill="none" stroke="#0284C7" stroke-width="2.6"/>';
 if(vals[cp]!=null)s+='<line x1="'+A(cp)+'" x2="'+A(cp)+'" y1="'+y1+'" y2="'+y0+'" stroke="#161616" stroke-dasharray="2 3"/><circle cx="'+A(cp)+'" cy="'+B(vals[cp])+'" r="4.5" fill="#161616"/>';
-s+='<text x="'+A(0)+'" y="228" font-size="11" fill="#4A4843">'+lab[0]+'</text><text x="'+A(n-1)+'" y="228" text-anchor="end" font-size="11" fill="#4A4843">'+lab[n-1]+'</text>';
+s+=(n>1?'<text x="'+A(0)+'" y="228" font-size="11" fill="#4A4843">'+lab[0]+'</text><text x="'+A(n-1)+'" y="228" text-anchor="end" font-size="11" fill="#4A4843">'+lab[n-1]+'</text>':'<text x="'+A(0)+'" y="228" text-anchor="middle" font-size="11" fill="#4A4843">'+lab[0]+'</text>');
 el.innerHTML=s}
 function xline(){var e=ent(),M=X.M[e]||{},tb=X.tb,z=$("xz").checked,vals=tb.p.map(function(p,i){return M[i]!=null?M[i]:null});
 $("xct").textContent=X.nm[e]||"Zaman içinde";ln2($("xln"),tb.p,vals,z,X.p);
@@ -484,18 +484,18 @@ var LAB=["80+","70–79","60–69","50–59","40–49","30–39","20–29","10�
 var SH=[{n:"Genç nüfus",v:[3,6,11,18,28,42,60,80,100],t:"Taban geniş, yukarı doğru hızla daralır. Çok çocuk, az yaşlı vardır. Ortanca yaş düşüktür ve nüfus genellikle hızlı büyür."},
 {n:"Dengeli nüfus",v:[8,16,30,48,64,74,76,74,72],t:"Yaş grupları birbirine yakın genişliktedir. Doğum ve ölümler dengeye yaklaşmıştır, nüfus yavaş büyür ya da sabit kalır."},
 {n:"Yaşlanan nüfus",v:[24,38,56,72,88,96,86,74,62],t:"Taban gövdeden dardır. Az çocuk, çok orta yaşlı ve yaşlı vardır. Ortanca yaş yüksektir, bağımlılık oranı yaşlı nüfus yüzünden artar."}];
-var gp=$("gp"),tb=$("gtb");gp.innerHTML=LAB.map(function(l){return '<div class="rw"><div class="l"><i></i></div><div class="lb">'+l+'</div><div class="r"><i></i></div></div>'}).join("");
+var gp=$("gp"),tb=$("gtb");if(gp&&tb){gp.innerHTML=LAB.map(function(l){return '<div class="rw"><div class="l"><i></i></div><div class="lb">'+l+'</div><div class="r"><i></i></div></div>'}).join("");
 var b=gp.querySelectorAll("i");
 function gsel(k){var v=SH[k].v;for(var j=0;j<9;j++){b[j*2].style.width=v[j]+"%";b[j*2+1].style.width=Math.min(100,v[j]*(j<4?1.12:1))+"%"}
 $("rt").textContent=SH[k].n;$("rp").textContent=SH[k].t;[].forEach.call(tb.children,function(x,j){x.setAttribute("aria-pressed",j==k)})}
 SH.forEach(function(s,i){var x=document.createElement("button");x.textContent=s.n;x.onclick=function(){gsel(i)};tb.appendChild(x)});
-setTimeout(function(){gsel(0)},200);
+setTimeout(function(){gsel(0)},200);}
 var Q=[{q:"Tabanı çok geniş, tepesi çok dar bir piramit neyi gösterir?",o:["Nüfusun genç olduğunu","Nüfusun yaşlandığını","Kadın sayısının erkekten fazla olduğunu"],a:0,e:"Taban çocukları gösterir. Geniş taban, çok sayıda çocuk doğduğu anlamına gelir."},
 {q:"Bir ilde piramidin tabanı yıllar içinde daralıyor. Ortanca yaştan ne beklersin?",o:["Artar","Azalır","Değişmez"],a:0,e:"Çocuk payı azalınca nüfusun tam ortasındaki kişi giderek yaşlanır, yani ortanca yaş yükselir."},
 {q:"Yaş bağımlılık oranı 50 ise ne anlama gelir?",o:["Nüfusun yarısı yaşlıdır","Çalışma çağındaki her 100 kişiye 50 çocuk ve yaşlı düşer","Her 100 kişiden 50’si çalışmaktadır"],a:1,e:"Oran, 0–14 ve 65+ yaştakilerin 15–64 yaştakilere oranıdır, 100 ile çarpılır."},
 {q:"A ilinde 5.000, B ilinde 2.000 kişi doğum yaptı. A ilinde doğum hızı kesin olarak daha yüksek midir?",o:["Evet, sayı daha büyük","Hayır, nüfuslara oranlamak gerekir","Evet, çünkü A daha büyük bir il"],a:1,e:"Sayılar nüfusa bağlıdır. İlleri kıyaslamak için nüfusa oranlanmış hıza (‰) bakılır."}];
 var qi=0,sc=0,qz=$("qz");
-function sq(){if(qi>=Q.length){qz.innerHTML='<div class="qn">Bitti</div><p class="qq">'+Q.length+' sorudan '+sc+' tanesini doğru yaptın.</p><button class="nx" id="rs">Tekrar dene</button>';
+function sq(){if(!qz)return;if(qi>=Q.length){qz.innerHTML='<div class="qn">Bitti</div><p class="qq">'+Q.length+' sorudan '+sc+' tanesini doğru yaptın.</p><button class="nx" id="rs">Tekrar dene</button>';
 $("rs").onclick=function(){qi=0;sc=0;sq()};return}
 var q=Q[qi];qz.innerHTML='<div class="qn">Soru '+(qi+1)+' / '+Q.length+'</div><p class="qq">'+q.q+'</p>'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>'}).join("")+'<p class="fb" id="fb"></p>';
 [].forEach.call(qz.querySelectorAll(".opt"),function(bt){bt.onclick=function(){var i=+bt.dataset.i;if(i==q.a)sc++;

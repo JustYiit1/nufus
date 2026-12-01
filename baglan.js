@@ -16,9 +16,11 @@ function bulut(key){return dizin().then(function(dz){var m=dz[key];if(!m)throw n
 return oku(key).then(function(c){if(c&&c.sv===sv)return{ad:ad,v:c.v};var ps=[];for(var i=0;i<n;i++)ps.push(belge("/paketler/"+key+"__"+i).then(function(d){return d.fields.json.stringValue}));
 return Promise.all(ps).then(function(a){var v=JSON.parse(a.join(""));yaz(key,{sv:sv,v:v});return{ad:ad,v:v}})})})}
 function yerel(key){var t=key.indexOf("t_")==0,ad=t?"TABLO":YEREL[key],src=t?"data/"+key.slice(2)+".js":key+".js";if(!ad)return Promise.reject(new Error("bilinmeyen paket: "+key));return js(src).then(function(){return{ad:ad,v:window[ad]}})}
+var EK={},ekP=null;function ekYukle(){return ekP||(ekP=js("data/katalog_ek.js").then(function(){var ek=window.KATALOG_EK||{};(ek.guncelle||[]).concat(ek.ekle||[]).forEach(function(t){EK[t.id]=1});return ek}).catch(function(){return null}))}
+function katalogBirlestir(base,ek){if(!ek||!Array.isArray(base))return base;var out=base.slice(),gMap={};(ek.guncelle||[]).forEach(function(t){gMap[t.id]=t});for(var i=0;i<out.length;i++)if(gMap[out[i].id])out[i]=gMap[out[i].id];(ek.ekle||[]).forEach(function(t){var idx=-1;for(var j=0;j<out.length;j++)if(out[j].g===t.g)idx=j;if(idx>=0)out.splice(idx+1,0,t);else out.push(t)});return out}
 function getir(key){return BULUT?bulut(key).catch(function(e){console.warn("Bulut okunamadı, yerel dosya denenecek:",e.message);return yerel(key)}):yerel(key)}
-function ver(key){return getir(key).then(function(r){window[r.ad]=r.v;return r.v})}
-function tablo(id){return getir("t_"+id).then(function(r){window.TABLO=r.v;return r.v})}
+function ver(key){if(key==="katalog")return Promise.all([getir(key),ekYukle()]).then(function(a){var v=katalogBirlestir(a[0].v,a[1]);window[a[0].ad]=v;return v});return getir(key).then(function(r){window[r.ad]=r.v;return r.v})}
+function tablo(id){return ekYukle().then(function(){return EK[id]?yerel("t_"+id):getir("t_"+id)}).then(function(r){window.TABLO=r.v;return r.v})}
 function baslat(id,zor,ops){var y=document.getElementById("yk");
 var hata=function(e){console.error(e);document.body.innerHTML='<div style="padding:40px;font:15px sans-serif;max-width:640px"><h2>Veriler yüklenemedi</h2><p>'+(BULUT?"Firestore okunamadı ve yerel dosyalar da bulunamadı.":"firebase-config.js doldurulmamış ve yerel veri dosyaları (harita.js, veri.js ...) bulunamadı.")+'</p><p style="color:#666">'+String(e.message||e).replace(/</g,"&lt;")+"</p></div>"};
 Promise.all([Promise.all(zor.map(ver)),Promise.all((ops||[]).map(function(k){return ver(k).catch(function(){})}))]).then(function(){if(y)y.remove();var s=document.createElement("script");s.text=document.getElementById(id).text;document.body.appendChild(s)}).catch(hata)}
