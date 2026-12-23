@@ -247,6 +247,19 @@ header.site-hd{
 }
 .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 #rk{font-size:12.5px;color:var(--sec);margin:8px 0 0;min-height:18px}
+#pmeta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px 10px;
+  font-size:11.5px;
+  color:var(--sec);
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:6px 9px;
+  margin:0 0 10px;
+}
+#pmeta b{color:var(--ink);font-weight:600}
 .meth{
   margin-top:12px;
   padding-top:10px;
@@ -275,7 +288,7 @@ header.site-hd{
   border-bottom:1px solid var(--line);
   z-index:4;
 }
-.tl-l,.tl-r{display:flex;align-items:center;gap:8px}
+.tl-l,.tl-r{display:flex;align-items:center;gap:8px;flex:none}
 .tl-btn{
   padding:5px 10px;
   font-size:12.5px;
@@ -284,16 +297,55 @@ header.site-hd{
   background:var(--card);
   color:var(--ink);
   border-radius:4px;
+  white-space:nowrap;
+  flex:none;
 }
 .tl-btn:hover{background:var(--surf)}
 #tl-title{
-  font-size:13.5px;
+  font-size:13px;
   font-weight:600;
   color:var(--ink);
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
+  max-width:250px;
 }
+#gis-bar{
+  display:inline-flex;
+  border:1px solid var(--line);
+  border-radius:4px;
+  overflow:hidden;
+  background:var(--surf);
+  flex:none;
+}
+#gis-bar button{
+  padding:4px 9px;
+  font-size:11.5px;
+  font-weight:500;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--sec);
+  border-right:1px solid var(--line);
+}
+#gis-bar button:last-child{border-right:0}
+#gis-bar button:hover{color:var(--ink);background:#E7E4DC}
+#gis-bar button.on{background:var(--acc);color:#fff;font-weight:600}
+#gis-leg{
+  position:absolute;
+  left:50%;
+  top:116px;
+  transform:translateX(-50%);
+  padding:4px 10px;
+  font-size:11.5px;
+  color:var(--ink);
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+}
+#gis-leg span i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(24,24,27,.15)}
 #qol-wrap{
   display:flex;
   align-items:center;
@@ -550,7 +602,7 @@ header.site-hd{
 }
 #ts{
   position:absolute;
-  top:116px;
+  top:150px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
@@ -677,15 +729,77 @@ table.cmp th{
 }
 .chart-box svg{width:100%;height:auto;display:block}
 .son-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.son-geo{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:12px 14px;
+  margin-bottom:16px;
+}
+.sil-box{
+  flex:none;
+  width:110px;
+  height:78px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.sil-box svg{width:100%;height:100%;display:block}
+.geo-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;flex:1;font-size:12.5px}
+.geo-meta span{display:block;font-size:11px;color:var(--muted)}
+.geo-meta b{color:var(--ink);font-weight:600}
+.inv-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin:6px 0 14px;
+}
+.inv-it{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:6px 9px;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
+.inv-it b{color:var(--ink)}
+.dec-list{
+  margin:6px 0 14px;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px 14px;
+  font-size:12px;
+  color:var(--sec);
+}
+.dec-list li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.dec-list b{color:var(--ink)}
 
 @media(max-width:1100px){
   #hud{grid-template-columns:repeat(4,minmax(0,1fr))}
   #tb,#adv{top:164px;max-height:calc(100% - 224px)}
+  #gis-leg{top:162px}
+  #ts{top:196px}
 }
 @media(max-width:860px){
   #scn-grid{grid-template-columns:1fr 1fr}
-  .gr,.charts2{grid-template-columns:1fr}
-  .k4{grid-template-columns:1fr 1fr}
+  .gr,.charts2,.dec-list{grid-template-columns:1fr}
+  .k4,.geo-meta,.inv-grid{grid-template-columns:1fr 1fr}
+  .son-geo{flex-direction:column;align-items:flex-start}
+  #gis-bar button{padding:4px 6px;font-size:10.5px}
+  #tl-title{display:none}
+  #gis-leg{display:none!important}
   #tb{
     top:auto;bottom:60px;left:8px;right:8px;
     width:auto;max-height:74px;
@@ -709,8 +823,35 @@ table.cmp th{
   .ch{padding:4px 6px}
   .ch b{font-size:12px}
   .ch span{font-size:10px}
+  .tl-l a.tl-btn{display:none}
+  #tl{padding:0 6px;gap:6px}
+  #gis-bar button{padding:4px 5px;font-size:10px}
   #adv{max-height:30%}
   #minfo{margin-left:0;width:100%}
+}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  html,body,#son{
+    height:auto!important;
+    overflow:visible!important;
+    background:#fff!important;
+    padding:0!important;
+    color:#18181B!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  #bas,#oyn,#dc,#intro,.son-acts{display:none!important}
+  .son-wrap{max-width:100%!important}
+  .card{border:0!important;padding:0!important;box-shadow:none!important}
+  h3{break-after:avoid}
+  table.cmp,.dec-list,.chart-box,.son-geo,.k4 div,.inv-it{break-inside:avoid;box-shadow:none!important}
+  .charts2{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .k4{grid-template-columns:repeat(4,1fr)!important}
+  .geo-meta{grid-template-columns:repeat(4,1fr)!important}
+  .inv-grid{grid-template-columns:repeat(4,1fr)!important}
+  table.cmp{font-size:11px!important;min-width:0!important}
+  table.cmp th,table.cmp td{padding:5px 7px!important}
+  .sil-box{width:92px!important;height:66px!important}
 }
 </style>
 </head>
@@ -781,6 +922,7 @@ table.cmp th{
         <select id="il" aria-label="İl seç"></select>
         <div id="tani"></div>
         <div id="pkpi"></div>
+        <div id="pmeta"></div>
         <svg id="mpir" viewBox="0 0 320 155" aria-label="2025 nüfus piramidi"></svg>
         <div class="pir-leg">
           <span><span class="sw" style="background:#8A9B9E"></span>Erkek <span class="sw" style="background:#1D4E56;margin-left:8px"></span>Kadın</span>
@@ -789,7 +931,7 @@ table.cmp th{
         <button id="go" class="pr" style="width:100%"><svg class="ic"><use href="#i-play"/></svg>Simülasyonu Başlat (2025 → 2045)</button>
         <div id="rk"></div>
         <div class="meth">
-          <b>Veri:</b> 2024–2025 TÜİK ADNKS il nüfus piramitleri (19 yaş grubu). <b>Model varsayımları:</b> yaşa özgü ölüm hızları, doğurganlık dağılımı, iş gücü katılımı, vergi/bakım katsayıları, bağımlılık bütçe yükü ve dış şok olasılıkları sabit fiyatlı göreli birimlerdedir.
+          <b>Veri:</b> 2024–2025 TÜİK ADNKS il nüfus piramitleri (19 yaş grubu), 2025 hanehalkı büyüklüğü, 2021 bina kat ve inşa yılı verileri; harita sınırları gerçek NUTS-3 poligonlarından türetilir. <b>Model varsayımları:</b> ölüm hızları, doğurganlık dağılımı, vergi/bakım katsayıları, il sismik kuşak katsayıları ve eğimli parsel dağılımı sabit fiyatlı göreli model birimlerindedir.
         </div>
       </div>
     </div>
@@ -807,6 +949,11 @@ table.cmp th{
       <a href="index.html" class="tl-btn">Nüfus Atlası</a>
     </div>
     <div id="tl-title">–</div>
+    <div id="gis-bar" role="group" aria-label="CBS Katmanı">
+      <button data-l="mimari" class="on">Mimari</button>
+      <button data-l="cevre">Çevre Etkisi</button>
+      <button data-l="erisim">Hizmet Erişimi</button>
+    </div>
     <div class="tl-r">
       <div id="qol-wrap" title="Eğitim, sağlık ve bakım, konut, istihdam ve yeşil alan dengesinden hesaplanan yaşam kalitesi endeksi">
         <span>Yaşam Kalitesi</span>
@@ -816,6 +963,7 @@ table.cmp th{
       <button id="mu" class="tl-btn" title="Ses efektlerini aç/kapat" aria-label="Ses"></button>
     </div>
   </div>
+  <div id="gis-leg" class="surf hid"></div>
 
   <div id="hud"></div>
   <div id="ts"></div>
@@ -884,7 +1032,8 @@ table.cmp th{
   <div class="son-wrap">
     <div class="card" id="sr"></div>
     <div class="son-acts">
-      <button id="gn" class="pr hid" title="Yalnızca anonim simülasyon göstergeleri kaydedilir">Sonucu Veritabanına Kaydet</button>
+      <button id="prt" class="pr"><svg class="ic"><use href="#i-dl"/></svg>Jüri Raporu Yazdır / PDF</button>
+      <button id="gn" class="sc hid" title="Yalnızca anonim simülasyon göstergeleri kaydedilir">Sonucu Veritabanına Kaydet</button>
       <button id="csv" class="sc"><svg class="ic"><use href="#i-dl"/></svg>Simülasyon Kaydını İndir (CSV)</button>
       <button class="sc" onclick="location.reload()"><svg class="ic"><use href="#i-ccw"/></svg>Yeni İl / Senaryo Seç</button>
       <a href="index.html" class="back-link"><svg class="ic"><use href="#i-back"/></svg>Nüfus Atlası'na Dön</a>
@@ -925,15 +1074,173 @@ function rampCol(t){
 /* Sabitler ve global durum */
 var FW = [0, 0, 0, 0.03, 0.12, 0.17, 0.17, 0.10, 0.03, 0.005];
 var END = 2045;
-var G = 30, OF = 14.5;
+var G = 42, OF = 20.5;
 var S = null, sel = "TR100", cur = "h", hs = 0;
 var scnKey = "serbest", mapMetric = "ortanca_yas";
 var R3 = null, SC = null, CM = null, OC = {}, BL = [], SM = [], RG = [], CARS = [], CL = [];
+var PROV_GRP = null, GROUND_MAT = null, GROUND_TEX = null, BR_GRP = null;
+var TILE = {}, ROAD_SEGS = [], PROV = null;
 var PP = null, PPD = [], ang = Math.PI / 4, tang = ang, shake = 0, ty = 0;
 var TG = {x: 0, z: 0}, zm = 1, rafId = 0, sceneReady = false;
 var hov = null, clk = null, RC = null, MS = null, PLN = null, MC = {}, dr = null, mv = 0;
 var LP = null, utm = null, tpt = null, tpi = 0, pend = null, lk = "", tipTimer = null, decTimer = null;
 var COARSE = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches);
+
+/* 81 İl TÜİK + AFAD + Coğrafya Tablosu (data/NIP_HANEHALKI_BUYUKLUK, NIP_BINA_KAT_SAYISI, NIP_BINA_INSA_YILI, harita.js) */
+var TR_HH = 3.07;
+var IL_VERI = {"TR621":{"hh":3.24,"kat":5.4,"eski":55.3,"sis":0.9,"eng":0,"kiyi":1},"TRC12":{"hh":3.58,"kat":3.5,"eski":38.2,"sis":1.4,"eng":0.12,"kiyi":0},"TR332":{"hh":3.1,"kat":2.9,"eski":52.7,"sis":0.9,"eng":0.12,"kiyi":0},"TRA21":{"hh":4.21,"kat":2.4,"eski":35.4,"sis":0.9,"eng":0.12,"kiyi":0},"TR712":{"hh":3.19,"kat":3.6,"eski":46.5,"sis":0.5,"eng":0,"kiyi":0},"TR834":{"hh":2.79,"kat":3.6,"eski":52.4,"sis":1.4,"eng":0.12,"kiyi":0},"TR510":{"hh":2.86,"kat":7.1,"eski":40.7,"sis":0.9,"eng":0,"kiyi":0},"TR611":{"hh":2.89,"kat":4.7,"eski":39.2,"sis":0.5,"eng":0.12,"kiyi":1},"TRA24":{"hh":2.96,"kat":2.1,"eski":45.1,"sis":0.9,"eng":0.12,"kiyi":0},"TR905":{"hh":2.63,"kat":4.1,"eski":55.5,"sis":0.9,"eng":0.28,"kiyi":1},"TR321":{"hh":2.71,"kat":3.8,"eski":56.2,"sis":1.4,"eng":0.12,"kiyi":1},"TR221":{"hh":2.58,"kat":3.4,"eski":58.7,"sis":1.4,"eng":0.12,"kiyi":1},"TR813":{"hh":2.73,"kat":3.4,"eski":63.7,"sis":0.9,"eng":0.28,"kiyi":1},"TRC32":{"hh":4.39,"kat":4.5,"eski":32.7,"sis":0.9,"eng":0.12,"kiyi":0},"TRA13":{"hh":2.98,"kat":3.4,"eski":50.1,"sis":0.9,"eng":0.28,"kiyi":0},"TR413":{"hh":2.8,"kat":4,"eski":47.4,"sis":0.9,"eng":0.12,"kiyi":0},"TRB13":{"hh":3.28,"kat":3.5,"eski":26.1,"sis":1.4,"eng":0.28,"kiyi":0},"TRB23":{"hh":3.93,"kat":3.3,"eski":34.2,"sis":0.9,"eng":0.28,"kiyi":0},"TR424":{"hh":2.77,"kat":3.8,"eski":50.5,"sis":1.4,"eng":0.12,"kiyi":0},"TR613":{"hh":2.64,"kat":2.9,"eski":58.1,"sis":0.9,"eng":0.12,"kiyi":0},"TR411":{"hh":3.06,"kat":4.4,"eski":49.7,"sis":1.4,"eng":0.12,"kiyi":1},"TR222":{"hh":2.51,"kat":3.4,"eski":52.5,"sis":1.4,"eng":0.12,"kiyi":1},"TR822":{"hh":2.67,"kat":3.8,"eski":50,"sis":1.4,"eng":0.12,"kiyi":0},"TR833":{"hh":2.71,"kat":3.9,"eski":50,"sis":0.9,"eng":0.12,"kiyi":0},"TR322":{"hh":2.79,"kat":3.8,"eski":51.9,"sis":1.4,"eng":0.12,"kiyi":0},"TRC22":{"hh":4.07,"kat":5.8,"eski":36.3,"sis":0.9,"eng":0.12,"kiyi":0},"TR423":{"hh":3.02,"kat":2.8,"eski":46.8,"sis":1.4,"eng":0.12,"kiyi":1},"TR212":{"hh":2.6,"kat":3.7,"eski":59.3,"sis":0.9,"eng":0,"kiyi":1},"TRB12":{"hh":3.01,"kat":4.3,"eski":38.9,"sis":1.4,"eng":0.12,"kiyi":0},"TRA12":{"hh":2.73,"kat":2.7,"eski":49.8,"sis":1.4,"eng":0.12,"kiyi":0},"TRA11":{"hh":3.35,"kat":4,"eski":46.6,"sis":0.9,"eng":0.12,"kiyi":0},"TR412":{"hh":2.55,"kat":4.3,"eski":37,"sis":0.9,"eng":0,"kiyi":0},"TRC11":{"hh":3.66,"kat":4.9,"eski":38.6,"sis":0.9,"eng":0.12,"kiyi":0},"TR903":{"hh":2.5,"kat":4.3,"eski":52.5,"sis":0.5,"eng":0.28,"kiyi":1},"TR906":{"hh":2.64,"kat":3.6,"eski":48.7,"sis":0.9,"eng":0.28,"kiyi":0},"TRB24":{"hh":4.27,"kat":2.9,"eski":27.3,"sis":1.4,"eng":0.28,"kiyi":0},"TR631":{"hh":3.31,"kat":3.5,"eski":48,"sis":1.4,"eng":0.12,"kiyi":1},"TRA23":{"hh":3.7,"kat":2.6,"eski":31.7,"sis":0.9,"eng":0,"kiyi":0},"TR612":{"hh":2.7,"kat":3.8,"eski":56.3,"sis":0.9,"eng":0.12,"kiyi":0},"TR100":{"hh":3.09,"kat":6.8,"eski":50.8,"sis":1.4,"eng":0.12,"kiyi":1},"TR310":{"hh":2.75,"kat":4.7,"eski":55.8,"sis":1.4,"eng":0.12,"kiyi":1},"TR632":{"hh":3.35,"kat":4.3,"eski":39.9,"sis":1.4,"eng":0.12,"kiyi":0},"TR812":{"hh":2.57,"kat":4.2,"eski":55.9,"sis":0.9,"eng":0.12,"kiyi":0},"TR522":{"hh":2.88,"kat":3.9,"eski":55.6,"sis":0.5,"eng":0,"kiyi":0},"TRA22":{"hh":3.48,"kat":2.7,"eski":42.3,"sis":0.9,"eng":0.12,"kiyi":0},"TR821":{"hh":2.62,"kat":4.2,"eski":54.9,"sis":0.9,"eng":0.28,"kiyi":1},"TR721":{"hh":3.11,"kat":8.1,"eski":38.9,"sis":0.9,"eng":0.12,"kiyi":0},"TR711":{"hh":2.75,"kat":4.5,"eski":53.1,"sis":0.9,"eng":0.12,"kiyi":0},"TR213":{"hh":2.65,"kat":3.6,"eski":51.4,"sis":0.9,"eng":0,"kiyi":1},"TR715":{"hh":2.8,"kat":4.1,"eski":51.4,"sis":0.5,"eng":0.12,"kiyi":0},"TRC13":{"hh":3.25,"kat":3.6,"eski":38.6,"sis":0.5,"eng":0,"kiyi":0},"TR421":{"hh":3.16,"kat":4.1,"eski":47.5,"sis":1.4,"eng":0.12,"kiyi":1},"TR521":{"hh":3.17,"kat":4.2,"eski":47.8,"sis":0.5,"eng":0,"kiyi":0},"TR333":{"hh":2.71,"kat":3.5,"eski":56.9,"sis":0.9,"eng":0.12,"kiyi":0},"TRB11":{"hh":3.08,"kat":4.9,"eski":46.5,"sis":1.4,"eng":0.12,"kiyi":0},"TR331":{"hh":2.9,"kat":3.4,"eski":53.8,"sis":1.4,"eng":0.12,"kiyi":0},"TRC31":{"hh":4.22,"kat":4.1,"eski":28.1,"sis":0.5,"eng":0.12,"kiyi":0},"TR622":{"hh":3.05,"kat":5.2,"eski":51.1,"sis":0.5,"eng":0.12,"kiyi":1},"TR323":{"hh":2.7,"kat":2.5,"eski":52.6,"sis":1.4,"eng":0.28,"kiyi":1},"TRB22":{"hh":4.08,"kat":3,"eski":34.3,"sis":1.4,"eng":0.12,"kiyi":0},"TR714":{"hh":2.93,"kat":3.8,"eski":57.4,"sis":0.5,"eng":0.12,"kiyi":0},"TR713":{"hh":3,"kat":4.6,"eski":46,"sis":0.5,"eng":0.12,"kiyi":0},"TR902":{"hh":2.68,"kat":3.8,"eski":51.8,"sis":0.9,"eng":0.28,"kiyi":1},"TR633":{"hh":3.22,"kat":3.2,"eski":43.8,"sis":1.4,"eng":0.12,"kiyi":0},"TR904":{"hh":2.81,"kat":5.6,"eski":58.6,"sis":0.5,"eng":0.28,"kiyi":1},"TR422":{"hh":3.14,"kat":2.8,"eski":49.6,"sis":1.4,"eng":0.12,"kiyi":1},"TR831":{"hh":2.94,"kat":4.9,"eski":49.6,"sis":0.9,"eng":0.12,"kiyi":1},"TRC34":{"hh":4.27,"kat":4.4,"eski":30.7,"sis":0.9,"eng":0.28,"kiyi":0},"TR823":{"hh":2.56,"kat":3.8,"eski":57,"sis":0.5,"eng":0.12,"kiyi":1},"TR722":{"hh":3,"kat":4.3,"eski":46.8,"sis":0.9,"eng":0.12,"kiyi":0},"TRC21":{"hh":4.56,"kat":3.7,"eski":28.3,"sis":0.5,"eng":0,"kiyi":0},"TRC33":{"hh":4.77,"kat":3.4,"eski":20.3,"sis":0.9,"eng":0.28,"kiyi":0},"TR211":{"hh":2.99,"kat":5,"eski":38.9,"sis":0.9,"eng":0,"kiyi":1},"TR832":{"hh":2.89,"kat":3.4,"eski":53.7,"sis":1.4,"eng":0.12,"kiyi":0},"TR901":{"hh":2.83,"kat":5.3,"eski":52,"sis":0.5,"eng":0.28,"kiyi":1},"TRB14":{"hh":2.49,"kat":3.3,"eski":45,"sis":1.4,"eng":0.28,"kiyi":0},"TR334":{"hh":2.75,"kat":3.9,"eski":54.3,"sis":0.9,"eng":0.12,"kiyi":0},"TRB21":{"hh":4.16,"kat":3,"eski":23.6,"sis":1.4,"eng":0.12,"kiyi":0},"TR425":{"hh":2.86,"kat":3.8,"eski":50.8,"sis":1.4,"eng":0.12,"kiyi":1},"TR723":{"hh":2.83,"kat":3.4,"eski":55,"sis":0.5,"eng":0.12,"kiyi":0},"TR811":{"hh":2.71,"kat":3.9,"eski":67.4,"sis":0.9,"eng":0.28,"kiyi":1}};
+var FOREIGN_SEA = {TR631: [-1, 0], TR905: [0, -1], TR213: [1, 0], TR212: [0, 1]};
+
+/* SVG poligon ayrıştırma ve önbellek (81 il) */
+function parsePolys(d){
+  return d.split(/(?=M)/).map(function(part){
+    var nums = (part.match(/-?\d+(?:\.\d+)?/g) || []).map(Number), pts = [];
+    for (var i = 0; i + 1 < nums.length; i += 2) {
+      var p = [nums[i], nums[i + 1]];
+      if (!pts.length || Math.hypot(p[0] - pts[pts.length - 1][0], p[1] - pts[pts.length - 1][1]) > 0.01) pts.push(p);
+    }
+    if (pts.length > 2 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 0.01) pts.pop();
+    return pts;
+  }).filter(function(p){ return p.length >= 3; });
+}
+function polyBBox(polys){
+  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  polys.forEach(function(pts){
+    pts.forEach(function(p){
+      if (p[0] < minX) minX = p[0];
+      if (p[0] > maxX) maxX = p[0];
+      if (p[1] < minY) minY = p[1];
+      if (p[1] > maxY) maxY = p[1];
+    });
+  });
+  return {minX: minX, maxX: maxX, minY: minY, maxY: maxY};
+}
+function pipPoly(pts, x, y){
+  var inside = false;
+  for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    var xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+var H_GEO = {};
+H.iller.forEach(function(p){
+  var polys = parsePolys(p.d);
+  H_GEO[p.kod] = {kod: p.kod, ad: p.ad, d: p.d, polys: polys, bb: polyBBox(polys)};
+});
+function inOtherProv(selfKod, sx, sy){
+  for (var ok in H_GEO) {
+    if (ok === selfKod) continue;
+    var o = H_GEO[ok], b = o.bb;
+    if (sx < b.minX || sx > b.maxX || sy < b.minY || sy > b.maxY) continue;
+    for (var zi = 0; zi < o.polys.length; zi++) {
+      if (pipPoly(o.polys[zi], sx, sy)) return true;
+    }
+  }
+  return false;
+}
+function buildProvData(kod){
+  var geo = H_GEO[kod], meta = IL_VERI[kod] || {hh: TR_HH, kat: 4.4, eski: 45, sis: 0.9, eng: 0.12, kiyi: 0};
+  var b = geo.bb, cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+  var span = Math.max(b.maxX - b.minX, b.maxY - b.minY) || 1;
+  var scale = (G - 4) / span;
+  var toW = function(sx, sy){ return {x: (sx - cx) * scale, z: (sy - cy) * scale}; };
+  var toS = function(wx, wz){ return {x: cx + wx / scale, y: cy + wz / scale}; };
+  var tiles = {}, zoneCnt = {}, buildable = [];
+  var i, j, zi;
+  for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
+    var wx = i - OF, wz = j - OF, sv = toS(wx, wz), zone = -1;
+    for (zi = 0; zi < geo.polys.length; zi++) {
+      if (pipPoly(geo.polys[zi], sv.x, sv.y)) { zone = zi; break; }
+    }
+    var inP = zone >= 0, rd = inP && (i % 5 === 4 || j % 5 === 4);
+    tiles[i + "_" + j] = {i: i, j: j, zone: zone, inProv: inP, road: rd, coast: false, steep: false};
+    if (inP && !rd) {
+      zoneCnt[zone] = (zoneCnt[zone] || 0) + 1;
+      buildable.push(tiles[i + "_" + j]);
+    }
+  }
+  /* Kıyı ve eğimli arazi tespiti */
+  var dirs = [[-1,0],[1,0],[0,-1],[0,1]], fs = FOREIGN_SEA[kod];
+  for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
+    var tl = tiles[i + "_" + j];
+    if (!tl.inProv || tl.road) continue;
+    if (meta.kiyi === 1) {
+      for (var di = 0; di < dirs.length; di++) {
+        var ni = i + dirs[di][0], nj = j + dirs[di][1];
+        var nb = tiles[ni + "_" + nj];
+        if (!nb || !nb.inProv) {
+          var nsv = toS(ni - OF, nj - OF);
+          if (!inOtherProv(kod, nsv.x, nsv.y)) {
+            if (!fs || (dirs[di][0] === fs[0] && dirs[di][1] === fs[1])) { tl.coast = true; break; }
+          }
+        }
+      }
+    }
+    if (!tl.coast && meta.eng > 0) {
+      if (((i * 17 + j * 31) % 100) < Math.round(meta.eng * 75)) tl.steep = true;
+    }
+  }
+  /* Çok yakalı (boğazlı) iller: >=25 inşa edilebilir parselli en büyük 2 parça */
+  var majorZones = Object.keys(zoneCnt).map(function(z){ return {z: +z, n: zoneCnt[z]}; }).sort(function(a, b){ return b.n - a.n; });
+  var mainZ = majorZones.length ? majorZones[0].z : 0;
+  var altZ = (majorZones.length > 1 && majorZones[1].n >= 25) ? majorZones[1].z : -1;
+  var multiZone = altZ >= 0;
+  /* Köprü bağlantı noktaları (iki yaka arası en yakın parsel çifti) */
+  var bridgePair = null;
+  if (multiZone) {
+    var zA = [], zB = [], bestD = Infinity;
+    for (var k in tiles) {
+      var tt = tiles[k];
+      if (!tt.inProv) continue;
+      if (tt.zone === mainZ) zA.push(tt);
+      else if (tt.zone === altZ) zB.push(tt);
+    }
+    zA.forEach(function(a){
+      zB.forEach(function(b){
+        var dd = Math.hypot(a.i - b.i, a.j - b.j);
+        if (dd < bestD) { bestD = dd; bridgePair = [a, b]; }
+      });
+    });
+    if (bridgePair) {
+      bridgePair[0].bridge = true;
+      bridgePair[1].bridge = true;
+    }
+  }
+  /* İl sınırı içindeki kesintisiz yol segmentleri */
+  var segs = [];
+  for (j = 0; j < G; j++) if (j % 5 === 4) {
+    var st = -1;
+    for (i = 0; i <= G; i++) {
+      var rOk = i < G && tiles[i + "_" + j].road;
+      if (rOk && st < 0) st = i;
+      if (!rOk && st >= 0) { if (i - st >= 2) segs.push({ax: 1, fixed: j, start: st, end: i - 1}); st = -1; }
+    }
+  }
+  for (i = 0; i < G; i++) if (i % 5 === 4) {
+    var st2 = -1;
+    for (j = 0; j <= G; j++) {
+      var rOk2 = j < G && tiles[i + "_" + j].road;
+      if (rOk2 && st2 < 0) st2 = j;
+      if (!rOk2 && st2 >= 0) { if (j - st2 >= 2) segs.push({ax: 0, fixed: i, start: st2, end: j - 1}); st2 = -1; }
+    }
+  }
+  /* Ana yaka ağırlık merkezi */
+  var mcx = 0, mcz = 0, mcnt = 0;
+  buildable.forEach(function(tt){ if (tt.zone === mainZ) { mcx += tt.i; mcz += tt.j; mcnt++; } });
+  if (mcnt > 0) { mcx /= mcnt; mcz /= mcnt; } else { mcx = OF; mcz = OF; }
+  return {
+    kod: kod, geo: geo, meta: meta, cx: cx, cy: cy, span: span, scale: scale,
+    toW: toW, toS: toS, tiles: tiles, roadSegs: segs,
+    mainZ: mainZ, altZ: altZ, multiZone: multiZone, bridgePair: bridgePair,
+    mainCenter: {i: mcx, j: mcz}, buildableCount: buildable.length
+  };
+}
+function sisLabel(s){ return s >= 1.2 ? "Yüksek" : s <= 0.65 ? "Düşük" : "Orta"; }
+function engLabel(e){ return e >= 0.22 ? "Engebeli" : e === 0 ? "Düz/Ova" : "Orta"; }
+function tileCost(k, tl){
+  return TY[k].c * S.R0 * S.infl * (k === "h" ? S.hhCostMul : 1) * (tl && tl.steep ? (1 + S.meta.eng) : 1);
+}
 var LS = {
   g: function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
   s: function(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
@@ -1217,6 +1524,12 @@ function pick(k){
     '<div class="pk"><b>' + F(g.ortanca_yas, 1) + '</b><span>Ortanca yaş</span></div>' +
     '<div class="pk"><b>' + F(g.bagimlilik_orani, 1) + '</b><span>Yaş bağımlılık oranı</span></div>' +
     '<div class="pk"><b>%' + F(g.yasli_payi, 1) + ' / %' + F(g.cocuk_payi, 1) + '</b><span>65+ yaşlı / 0–14 çocuk</span></div>';
+  var mv = IL_VERI[k];
+  $("pmeta").innerHTML = mv ?
+    '<span>Ort. Hanehalkı (2025): <b>' + F(mv.hh, 2) + '</b></span>' +
+    '<span>Ort. Kat (2021): <b>' + F(mv.kat, 1) + '</b></span>' +
+    '<span>2001 Öncesi (2021): <b>%' + F(mv.eski, 1) + '</b></span>' +
+    '<span>' + (mv.kiyi ? "Kıyı ili" : "İç kesim") + (k === "TR100" || k === "TR222" ? " · İki yakalı" : "") + ' · Deprem: <b>' + sisLabel(mv.sis) + '</b> · Arazi: <b>' + engLabel(mv.eng) + '</b></span>' : "";
   drawMiniPir(k);
   var r = getScores()[k];
   $("rk").innerHTML = r ? "Bu ilde kayıtlı en yüksek politika puanı: <b>" + F(r) + "</b>" : "";
@@ -1345,7 +1658,32 @@ function qual(t, i, j, self){
     q -= 0.28;
     if (Math.abs(best) < 0.28) why = "Yakında konut alanı bulunmuyor: hizmete erişim düşük kalır.";
   }
+  var tl = TILE[i + "_" + j];
+  if (tl && tl.coast) {
+    if (t === "j") {
+      q -= 0.55;
+      why = "Kıyı şeridinde sanayi tesisi deniz ekosistemini ve yaşam kalitesini düşürür.";
+    } else if (t === "p" || t === "u") {
+      q += 0.35;
+      if (Math.abs(best) < 0.35) why = "Kıyı şeridinde kamusal yeşil alan / kampüs kullanımı kent cazibesini yükseltir.";
+    } else if (t === "h" || t === "b") {
+      q += 0.15;
+    }
+  }
   return {q: cl(q, -1, 1), why: why};
+}
+function shoreBalance(){
+  if (!S || !PROV || !PROV.multiZone || S.transitUp) return 0;
+  var h0 = 0, hT = 0, j0 = 0, jT = 0;
+  BL.forEach(function(g){
+    var u = g.userData, tl = TILE[u.i + "_" + u.j];
+    if (!tl) return;
+    if (u.t === "h") { hT++; if (tl.zone === PROV.mainZ) h0++; }
+    if (u.t === "j" || u.t === "u") { jT++; if (tl.zone === PROV.mainZ) j0++; }
+  });
+  if (!hT || !jT) return 0;
+  var diff = Math.abs(h0 / hT - j0 / jT);
+  return diff > 0.22 ? Math.round(cl((diff - 0.22) * 18, 1, 6)) : 0;
 }
 function pillOf(q){
   return q >= 0.25 ? ["Uygun", "#1E6B4B"] : q > -0.25 ? ["Normal", "#1D4E56"] : ["Uyumsuz", "#991B1B"];
@@ -1393,15 +1731,24 @@ function cn(r, h, seg, mt, x, y, z, g, ry){
 function mkB(t){
   var g = new THREE.Group();
   if (t === "h") {
-    if (Math.random() < 0.28) {
-      bx(0.62, 0.36, 0.58, M(rnd([0xEAE5DC, 0xDFDBD3, 0xE6DED2])), 0, 0.18, 0, g);
-      cn(0.54, 0.26, 4, M(rnd([0x8C5A2B, 0x6F675E, 0x526068])), 0, 0.49, 0, g, Math.PI / 4);
+    var kat = (S && S.meta) ? S.meta.kat : 4.4;
+    var lowP = kat < 3.6 ? 0.60 : (kat < 5.2 ? 0.30 : 0.10);
+    if (Math.random() < lowP) {
+      bx(0.62, 0.34, 0.58, M(rnd([0xEAE5DC, 0xDFDBD3, 0xE6DED2])), 0, 0.17, 0, g);
+      cn(0.54, 0.25, 4, M(rnd([0x8C5A2B, 0x6F675E, 0x526068])), 0, 0.46, 0, g, Math.PI / 4);
     } else {
-      var h = 0.72 + Math.random() * 1.05, tx = wtex();
-      tx.repeat.set(1, Math.ceil(h * 1.5)); tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
-      bx(0.68, h, 0.68, M(0xffffff, tx), 0, h / 2, 0, g);
-      bx(0.73, 0.05, 0.73, M(0x525B60), 0, h, 0, g);
-      bx(0.18, 0.08, 0.18, M(0x788287), 0.18, h + 0.06, 0.18, g);
+      var hLo = kat < 3.6 ? 0.45 : (kat < 5.2 ? 0.70 : 1.05);
+      var hHi = kat < 3.6 ? 0.85 : (kat < 5.2 ? 1.25 : 1.85);
+      var grMul = (S && S.p0pop) ? cl(S.cur.T / S.p0pop, 0.92, 1.22) : 1;
+      var h = (hLo + Math.random() * (hHi - hLo)) * grMul, tx = wtex();
+      tx.repeat.set(1, Math.max(1, Math.ceil(h * 1.5))); tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+      bx(0.66, h, 0.66, M(0xffffff, tx), 0, h / 2, 0, g);
+      bx(0.71, 0.05, 0.71, M(0x525B60), 0, h, 0, g);
+      if (kat >= 5.2) {
+        bx(0.32, h * 0.68, 0.32, M(0xD8DDD9), -0.18, h * 0.34, 0.18, g);
+      } else {
+        bx(0.18, 0.08, 0.18, M(0x788287), 0.18, h + 0.06, 0.18, g);
+      }
     }
   }
   if (t === "e") {
@@ -1456,6 +1803,11 @@ function mkB(t){
   var mk = new THREE.Mesh(new THREE.RingGeometry(0.43, 0.49, 28), new THREE.MeshBasicMaterial({color: 0x1E6B4B, side: 2}));
   mk.rotation.x = -Math.PI / 2; mk.position.y = 0.028; mk.visible = false;
   g.add(mk); g.userData.mk = mk;
+  if (t !== "p") {
+    var rf = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.045, 0.78), M(0x1D4E56));
+    rf.position.y = 0.032; rf.visible = !!(S && S.retro);
+    g.add(rf); g.userData.rf = rf;
+  }
   return g;
 }
 
@@ -1477,6 +1829,7 @@ function place(t, i, j, delay){
     }
   }
   if (!delay) ring(x, z, 0x1D4E56);
+  if (S.layer && S.layer !== "mimari") updateGroundTex();
   return g;
 }
 function kill(g){
@@ -1494,35 +1847,197 @@ function kill(g){
   disposeObj(g);
   ring(u.i - OF, u.j - OF, 0x52525B);
   refresh();
+  if (S.layer && S.layer !== "mimari") updateGroundTex();
 }
-function gtex(){
-  var c = document.createElement("canvas"), px = 40;
+function updateGroundTex(){
+  if (!PROV || !GROUND_MAT) return;
+  var px = 20, c = document.createElement("canvas");
   c.width = c.height = G * px;
   var x = c.getContext("2d");
+  x.clearRect(0, 0, c.width, c.height);
+  x.save();
+  x.beginPath();
+  PROV.geo.polys.forEach(function(pts){
+    pts.forEach(function(pt, idx){
+      var w = PROV.toW(pt[0], pt[1]);
+      var cxp = (w.x + G / 2) * px, cyp = (w.z + G / 2) * px;
+      if (idx === 0) x.moveTo(cxp, cyp); else x.lineTo(cxp, cyp);
+    });
+    x.closePath();
+  });
+  x.clip();
+  var layer = (S && S.layer) || "mimari";
   for (var i = 0; i < G; i++) for (var j = 0; j < G; j++) {
+    var tl = TILE[i + "_" + j];
+    if (!tl) continue;
     var rd = i % 5 === 4 || j % 5 === 4;
-    x.fillStyle = rd ? "#474D54" : ((i + j) % 2 ? "#EAECE6" : "#E3E6DF");
+    var fill = rd ? "#474D54" : ((i + j) % 2 ? "#EAECE6" : "#E3E6DF");
+    if (!rd && layer === "mimari") {
+      if (tl.coast) fill = "#D4E2DF";
+      else if (tl.steep) fill = "#D9DCD2";
+    } else if (!rd && layer === "cevre") {
+      var env = 0;
+      BL.forEach(function(g){
+        var u = g.userData, d = Math.max(Math.abs(u.i - i), Math.abs(u.j - j));
+        if (d > 3) return;
+        if (u.t === "j") env -= (4 - d) * 0.45;
+        if (u.t === "p") env += (4 - d) * 0.35;
+        if (u.t === "u") env += (4 - d) * 0.15;
+      });
+      fill = env < -0.35 ? "#DF8A84" : env > 0.35 ? "#78B894" : "#E7E8E2";
+    } else if (!rd && layer === "erisim") {
+      var hasE = false, hasH = false;
+      BL.forEach(function(g){
+        var u = g.userData, d = Math.max(Math.abs(u.i - i), Math.abs(u.j - j));
+        if (d > 5) return;
+        if (u.t === "e") hasE = true;
+        if (u.t === "s" || u.t === "b") hasH = true;
+      });
+      fill = (hasE && hasH) ? "#7BB4B8" : (hasE || hasH) ? "#E2BE78" : "#DC8B84";
+    }
+    x.fillStyle = fill;
     x.fillRect(i * px, j * px, px, px);
+    if (!rd && tl.steep && layer === "mimari") {
+      x.strokeStyle = "rgba(82,82,91,.18)";
+      x.lineWidth = 1;
+      x.beginPath();
+      x.moveTo(i * px + 4, j * px + px - 6); x.lineTo(i * px + px - 4, j * px + 6);
+      x.stroke();
+    }
     if (rd) {
       x.fillStyle = "#D8DCE0";
-      if (i % 5 === 4 && j % 5 !== 4) x.fillRect(i * px + px / 2 - 1, j * px + 8, 2, px - 16);
-      if (j % 5 === 4 && i % 5 !== 4) x.fillRect(i * px + 8, j * px + px / 2 - 1, px - 16, 2);
+      if (i % 5 === 4 && j % 5 !== 4) x.fillRect(i * px + px / 2 - 1, j * px + 6, 2, px - 12);
+      if (j % 5 === 4 && i % 5 !== 4) x.fillRect(i * px + 6, j * px + px / 2 - 1, px - 12, 2);
       x.fillStyle = "#6B7280";
       if (i % 5 === 4 && j % 5 !== 4) { x.fillRect(i * px + 2, j * px, 2, px); x.fillRect(i * px + px - 4, j * px, 2, px); }
       if (j % 5 === 4 && i % 5 !== 4) { x.fillRect(i * px, j * px + 2, px, 2); x.fillRect(i * px, j * px + px - 4, px, 2); }
     }
   }
-  var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  x.restore();
+  var nt = new THREE.CanvasTexture(c);
+  nt.anisotropy = 4;
+  if (GROUND_TEX && GROUND_TEX.dispose) GROUND_TEX.dispose();
+  GROUND_TEX = nt;
+  GROUND_MAT.map = nt;
+  GROUND_MAT.needsUpdate = true;
+}
+function setLayer(mode){
+  if (!S) return;
+  S.layer = mode;
+  document.querySelectorAll("#gis-bar button").forEach(function(b){ b.classList.toggle("on", b.dataset.l === mode); });
+  var leg = $("gis-leg");
+  if (mode === "mimari") { leg.classList.add("hid"); }
+  else if (mode === "cevre") {
+    leg.innerHTML = '<span><i style="background:#DF8A84"></i>Sanayi baskısı</span><span><i style="background:#E7E8E2"></i>Nötr</span><span><i style="background:#78B894"></i>Yeşil/kampüs etkisi</span>';
+    leg.classList.remove("hid");
+  } else {
+    leg.innerHTML = '<span><i style="background:#7BB4B8"></i>Okul + Sağlık erişimli</span><span><i style="background:#E2BE78"></i>Kısmi erişim</span><span><i style="background:#DC8B84"></i>Hizmet açığı</span>';
+    leg.classList.remove("hid");
+  }
+  updateGroundTex();
+}
+[].forEach.call(document.querySelectorAll("#gis-bar button"), function(b){
+  b.onclick = function(){ setLayer(b.dataset.l); };
+});
+function buildBridge(pair, offset, isRail){
+  if (!pair || !BR_GRP) return;
+  var x1 = pair[0].i - OF, z1 = pair[0].j - OF, x2 = pair[1].i - OF, z2 = pair[1].j - OF;
+  var len = Math.hypot(x2 - x1, z2 - z1) + 0.6;
+  var mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, angB = Math.atan2(z2 - z1, x2 - x1);
+  var bg = new THREE.Group();
+  var deck = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, isRail ? 0.24 : 0.36), M(isRail ? 0x1D4E56 : 0x64748B));
+  deck.position.y = isRail ? 0.22 : 0.16; deck.castShadow = deck.receiveShadow = true; bg.add(deck);
+  [-0.32, 0.32].forEach(function(f){
+    var pyl = new THREE.Mesh(new THREE.BoxGeometry(0.10, isRail ? 0.78 : 0.92, 0.10), M(isRail ? 0x153A40 : 0x94A3B8));
+    pyl.position.set(len * f, isRail ? 0.38 : 0.45, 0); pyl.castShadow = true; bg.add(pyl);
+  });
+  var nx = -Math.sin(angB) * offset, nz = Math.cos(angB) * offset;
+  bg.position.set(mx + nx, 0, mz + nz);
+  bg.rotation.y = -angB;
+  BR_GRP.add(bg);
+}
+function buildProvince3D(kod){
+  if (PROV_GRP) { SC.remove(PROV_GRP); disposeObj(PROV_GRP); PROV_GRP = null; }
+  BR_GRP = null;
+  PROV_GRP = new THREE.Group();
+  SC.add(PROV_GRP);
+  var p = PROV, meta = p.meta;
+  /* Zemin düzlemi: kıyı illerinde su, iç kesimlerde Anadolu platosu */
+  var sea = new THREE.Mesh(new THREE.PlaneGeometry(210, 210), new THREE.MeshLambertMaterial({color: meta.kiyi ? 0xBCD2D4 : 0xDDD9CF}));
+  sea.rotation.x = -Math.PI / 2; sea.position.y = -0.24; sea.receiveShadow = true;
+  PROV_GRP.add(sea);
+  /* Komşu iller */
+  var neighMat = new THREE.MeshLambertMaterial({color: 0xD8D5CC});
+  var neighLineMat = new THREE.LineBasicMaterial({color: 0xB8B3A6});
+  var extRange = p.span * 1.9;
+  for (var ok in H_GEO) {
+    if (ok === kod) continue;
+    var o = H_GEO[ok], b = o.bb;
+    if (b.maxX < p.cx - extRange || b.minX > p.cx + extRange || b.maxY < p.cy - extRange || b.minY > p.cy + extRange) continue;
+    o.polys.forEach(function(pts){
+      var sh = new THREE.Shape();
+      pts.forEach(function(pt, idx){ var w = p.toW(pt[0], pt[1]); if (idx === 0) sh.moveTo(w.x, -w.z); else sh.lineTo(w.x, -w.z); });
+      var eg = new THREE.ExtrudeGeometry(sh, {depth: 0.15, bevelEnabled: false});
+      var m = new THREE.Mesh(eg, neighMat);
+      m.rotation.x = -Math.PI / 2; m.position.y = -0.23; m.receiveShadow = true;
+      PROV_GRP.add(m);
+      var lp = pts.map(function(pt){ var w = p.toW(pt[0], pt[1]); return new THREE.Vector3(w.x, -0.076, w.z); });
+      PROV_GRP.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(lp), neighLineMat));
+    });
+  }
+  /* Seçili il 3B kabartma kütlesi */
+  var provMat = new THREE.MeshLambertMaterial({color: 0xBCC4BD});
+  var rimMat = new THREE.LineBasicMaterial({color: 0x1D4E56});
+  p.geo.polys.forEach(function(pts){
+    var sh = new THREE.Shape();
+    pts.forEach(function(pt, idx){ var w = p.toW(pt[0], pt[1]); if (idx === 0) sh.moveTo(w.x, -w.z); else sh.lineTo(w.x, -w.z); });
+    var eg = new THREE.ExtrudeGeometry(sh, {depth: 0.24, bevelEnabled: false});
+    var m = new THREE.Mesh(eg, provMat);
+    m.rotation.x = -Math.PI / 2; m.position.y = -0.24; m.receiveShadow = true;
+    PROV_GRP.add(m);
+    var lp = pts.map(function(pt){ var w = p.toW(pt[0], pt[1]); return new THREE.Vector3(w.x, 0.015, w.z); });
+    PROV_GRP.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(lp), rimMat));
+  });
+  /* Kırpılmış üst doku (parseller, yollar ve CBS katmanı) */
+  GROUND_MAT = new THREE.MeshLambertMaterial({transparent: true, alphaTest: 0.05});
+  updateGroundTex();
+  var gm = new THREE.Mesh(new THREE.PlaneGeometry(G, G), GROUND_MAT);
+  gm.rotation.x = -Math.PI / 2; gm.position.y = 0.005; gm.receiveShadow = true;
+  PROV_GRP.add(gm);
+  /* Boğaz / iki yakalı illerde bağlantı köprüsü */
+  BR_GRP = new THREE.Group();
+  PROV_GRP.add(BR_GRP);
+  if (p.multiZone && p.bridgePair) buildBridge(p.bridgePair, 0, false);
+  /* Trafiği il içi kesintisiz yol segmentlerine ata */
+  var segs = p.roadSegs;
+  CARS.forEach(function(c, idx){
+    if (!segs.length) { c.m.visible = false; return; }
+    var sg = segs[idx % segs.length];
+    c.seg = sg; c.pos = sg.start + Math.random() * (sg.end - sg.start);
+    c.dir = idx % 2 ? 1 : -1; c.spd = 0.014 + Math.random() * 0.014;
+    c.off = (idx % 4 < 2 ? 0.14 : -0.14);
+    c.m.visible = true;
+  });
+  PPD.forEach(function(e, idx){
+    if (!segs.length) return;
+    var sg = segs[idx % segs.length];
+    e.seg = sg; e.pos = sg.start + Math.random() * (sg.end - sg.start);
+    e.dir = idx % 2 ? 1 : -1; e.spd = 0.006 + Math.random() * 0.006;
+    e.off = (Math.random() < 0.5 ? -1 : 1) * 0.36;
+  });
 }
 
 function disposeObj(obj){
   if (!obj) return;
+  var seen = [];
+  var mark = function(x){ if (!x || seen.indexOf(x) >= 0) return false; seen.push(x); return true; };
   obj.traverse(function(c){
-    if (c.geometry && c.geometry.dispose) c.geometry.dispose();
+    if (c.geometry && c.geometry.dispose && mark(c.geometry)) c.geometry.dispose();
     if (c.material) {
       var mats = Array.isArray(c.material) ? c.material : [c.material];
       mats.forEach(function(m){
-        if (m.map && m.map.dispose) m.map.dispose();
+        if (!mark(m)) return;
+        if (m.map && m.map.dispose && mark(m.map)) m.map.dispose();
         var cached = false;
         for (var k in MC) { if (MC[k] === m) { cached = true; break; } }
         if (!cached && m.dispose) m.dispose();
@@ -1537,7 +2052,9 @@ function clearScene(){
     BL.forEach(function(g){ SC.remove(g); disposeObj(g); });
     SM.forEach(function(s){ SC.remove(s.m); disposeObj(s.m); });
     RG.forEach(function(r){ SC.remove(r.m); disposeObj(r.m); });
+    if (PROV_GRP) { SC.remove(PROV_GRP); disposeObj(PROV_GRP); PROV_GRP = null; }
   }
+  GROUND_TEX = null; GROUND_MAT = null; BR_GRP = null;
   BL = []; SM = []; RG = []; OC = {};
   if (hov) hov.visible = false;
 }
@@ -1562,8 +2079,9 @@ function init3(){
     rs();
     ty = 0;
     TG = {x: 0, z: 0};
-    zm = 1;
+    zm = 0.85;
     ang = tang = Math.PI / 4;
+    buildProvince3D(S.kod);
     loop();
     return;
   }
@@ -1578,52 +2096,32 @@ function init3(){
   R3.shadowMap.type = THREE.PCFSoftShadowMap;
   SC = new THREE.Scene();
   SC.background = new THREE.Color(0xE6ECEA);
-  SC.fog = new THREE.Fog(0xE6ECEA, 62, 155);
-  CM = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 220);
+  SC.fog = new THREE.Fog(0xE6ECEA, 78, 195);
+  CM = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 240);
 
   /* Sabit gün ışığı (yapay gece/gündüz döngüsü yok) */
   SC.add(new THREE.HemisphereLight(0xF8FAFC, 0xC6CEC9, 0.86));
   var sunL = new THREE.DirectionalLight(0xFFFBF2, 0.72);
-  sunL.position.set(16, 28, 12);
+  sunL.position.set(18, 32, 14);
   sunL.castShadow = true;
   sunL.shadow.mapSize.set(2048, 2048);
   var sc = sunL.shadow.camera;
-  sc.left = sc.bottom = -26; sc.right = sc.top = 26;
+  sc.left = sc.bottom = -32; sc.right = sc.top = 32;
   SC.add(sunL);
-
-  var baseSlab = new THREE.Mesh(new THREE.BoxGeometry(G + 8, 0.3, G + 8), M(0xD2D8D3));
-  baseSlab.position.y = -0.2; baseSlab.receiveShadow = true; SC.add(baseSlab);
-  var gm = new THREE.Mesh(new THREE.PlaneGeometry(G, G), new THREE.MeshLambertMaterial({map: gtex()}));
-  gm.rotation.x = -Math.PI / 2; gm.position.y = 0.001; gm.receiveShadow = true; SC.add(gm);
 
   hov = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.10, 0.96), new THREE.MeshBasicMaterial({color: 0x1D4E56, transparent: true, opacity: 0.50}));
   hov.visible = false; SC.add(hov);
 
-  /* Çevre bağlam kütleleri */
-  var ps = [], i, j;
-  for (i = -3; i < G + 3; i++) for (j = -3; j < G + 3; j++) if (!(i >= 0 && i < G && j >= 0 && j < G)) ps.push([i, j]);
-  var im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 1, 0.8), new THREE.MeshLambertMaterial({color: 0xffffff}), ps.length);
-  var mx = new THREE.Matrix4(), cc = new THREE.Color();
-  ps.forEach(function(p, n){
-    var hh = 0.18 + Math.random() * 0.75;
-    mx.makeScale(1, hh, 1);
-    mx.setPosition(p[0] - OF, hh / 2, p[1] - OF);
-    im.setMatrixAt(n, mx);
-    cc.setHex(rnd([0xDDE2E0, 0xD3D9D6, 0xE2E0DA, 0xD6DDD9]));
-    im.setColorAt(n, cc);
-  });
-  SC.add(im);
-
-  /* Sade gerçekçi araç ve yaya renkleri */
-  var VEH = [0x334155, 0x64748B, 0xF8FAFC, 0x1D4E56, 0x78716C, 0x7F1D1D];
+  /* Sade gerçekçi araç ve yaya havuzu (yollar il poligonuna göre atanır) */
+  var VEH = [0x334155, 0x64748B, 0xF8FAFC, 0x1D4E56, 0x78716C, 0x7F1D1D], cc = new THREE.Color();
   for (var c = 0; c < 36; c++) {
     var m2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.13, 0.15), M(rnd(VEH)));
-    m2.castShadow = true; SC.add(m2);
-    CARS.push({m: m2, ax: c % 2, s: (0.55 + Math.random() * 0.45) * (c % 3 ? 1 : -1), p: Math.random() * G, o: 4 + 5 * (c % 6) - OF + (c % 4 < 2 ? 0.15 : -0.15)});
+    m2.castShadow = true; m2.visible = false; SC.add(m2);
+    CARS.push({m: m2, seg: null, pos: 0, dir: 1, spd: 0.02, off: 0.14});
   }
-  PP = new THREE.InstancedMesh(new THREE.BoxGeometry(0.065, 0.16, 0.065), new THREE.MeshLambertMaterial({color: 0xffffff}), 200);
-  for (var n = 0; n < 200; n++) {
-    PPD.push({ax: n % 2, ro: 4 + 5 * Math.floor(Math.random() * 6), off: (Math.random() < 0.5 ? -1 : 1) * 0.38, p: Math.random() * G, s: (0.22 + Math.random() * 0.22) * (Math.random() < 0.5 ? 1 : -1), ph: Math.random() * 6});
+  PP = new THREE.InstancedMesh(new THREE.BoxGeometry(0.065, 0.16, 0.065), new THREE.MeshLambertMaterial({color: 0xffffff}), 180);
+  for (var n = 0; n < 180; n++) {
+    PPD.push({seg: null, pos: 0, dir: 1, spd: 0.008, off: 0.36, ph: Math.random() * 6});
     cc.setHex(rnd(VEH));
     PP.setColorAt(n, cc);
   }
@@ -1633,14 +2131,16 @@ function init3(){
   for (var k = 0; k < 6; k++) {
     var cg = new THREE.Group();
     for (var q = 0; q < 3; q++) {
-      var b = new THREE.Mesh(new THREE.SphereGeometry(1 + Math.random() * 0.5, 8, 6), new THREE.MeshBasicMaterial({color: 0xFFFFFF, transparent: true, opacity: 0.45}));
+      var b = new THREE.Mesh(new THREE.SphereGeometry(1 + Math.random() * 0.5, 8, 6), new THREE.MeshBasicMaterial({color: 0xFFFFFF, transparent: true, opacity: 0.40}));
       b.position.set(q * 1.2, 0, Math.random() * 0.6); b.scale.y = 0.38; cg.add(b);
     }
-    cg.position.set(Math.random() * 50 - 25, 13 + Math.random() * 2, Math.random() * 40 - 20);
+    cg.position.set(Math.random() * 60 - 30, 14 + Math.random() * 2, Math.random() * 50 - 25);
     SC.add(cg); CL.push(cg);
   }
 
+  zm = 0.85;
   rs();
+  buildProvince3D(S.kod);
   addEventListener("resize", rs);
   addEventListener("keydown", onKey);
 
@@ -1707,29 +2207,38 @@ function ttShow(h){ var e = $("tt"); e.innerHTML = h; e.classList.remove("hid");
 function hit(click){
   var u = tileAt();
   if (!u || !S) { if (hov) hov.visible = false; $("tt").classList.add("hid"); lk = ""; return; }
-  var k = u.i + "_" + u.j, rd = u.i % 5 === 4 || u.j % 5 === 4, og = OC[k], free = !og && !rd;
-  var cost = cur ? TY[cur].c * S.R0 * S.infl : 0;
+  var k = u.i + "_" + u.j, tl = TILE[k];
+  if (!tl || !tl.inProv) {
+    hov.visible = false;
+    var okOut = "out|" + k;
+    if (okOut !== lk) { lk = okOut; ttShow("<b>İl Sınırı Dışı</b><br>Komşu alan veya deniz yüzeyine inşaat yapılamaz."); }
+    return;
+  }
+  var rd = tl.road, br = tl.bridge, og = OC[k], free = !og && !rd && !br;
+  var cost = cur ? tileCost(cur, tl) : 0;
   var rq = (free && cur) ? qual(cur, u.i, u.j) : null;
   var ok = free && cur && S.money >= cost;
   hov.visible = true;
   hov.position.set(u.i - OF, 0.08, u.j - OF);
   hov.material.color.setHex(!free || !cur || !ok ? 0x71717A : rq.q >= 0.25 ? 0x1E6B4B : rq.q > -0.25 ? 0x1D4E56 : 0x991B1B);
 
-  var key = k + "|" + cur + "|" + BL.length + "|" + (ok ? 1 : 0);
+  var tags = (tl.coast ? " · Kıyı" : "") + (tl.steep ? " · Eğimli (+" + Math.round(S.meta.eng * 100) + "%)" : "");
+  var key = k + "|" + cur + "|" + BL.length + "|" + (ok ? 1 : 0) + "|" + (S.retro ? 1 : 0) + "|" + S.y;
   if (key !== lk) {
     lk = key;
     if (rd) ttShow("<b>Ulaşım Ağı</b><br>Yol parseline yapı inşa edilemez.");
+    else if (br) ttShow("<b>Köprü Bağlantı Noktası</b><br>İki yaka geçiş alanı yapılaşmaya kapalıdır.");
     else if (og) {
       var o = og.userData;
-      ttShow("<b>" + TY[o.t].n + "</b>" + pillH(o.q || 0) + "<br>" + (o.why || ""));
+      ttShow("<b>" + TY[o.t].n + "</b>" + pillH(o.q || 0) + "<br>" + (o.why || "") + (S.retro && o.t !== "p" ? "<br><span style='color:#1D4E56;font-weight:600'>Sismik güçlendirme aktif</span>" : ""));
     } else if (cur) {
-      ttShow("<b>" + TY[cur].n + "</b>" + pillH(rq.q) + " <span class='muted'>" + F(cost) + " ₺</span><br>" + rq.why + (ok ? "" : "<br><b style='color:#991B1B'>Bütçe yetersiz</b>"));
+      ttShow("<b>" + TY[cur].n + "</b>" + pillH(rq.q) + " <span class='muted'>" + F(cost) + " ₺" + tags + "</span><br>" + rq.why + (ok ? "" : "<br><b style='color:#991B1B'>Bütçe yetersiz</b>"));
     } else {
-      ttShow("<b>Boş Parsel</b><br>Soldan bir yapı türü seçin.");
+      ttShow("<b>Boş Parsel" + tags + "</b><br>Soldan bir yapı türü seçin.");
     }
   }
   if (click) {
-    if (rd || og || !cur) return;
+    if (rd || br || og || !cur) { pend = null; return; }
     if (!ok) { snd("b"); toast(ic("alert") + " Bütçe yetersiz (" + F(cost) + " ₺ gerekli)", "#991B1B"); return; }
     if (COARSE && pend !== k) { pend = k; return; }
     pend = null;
@@ -1797,23 +2306,32 @@ function loop(){
     g.m.material.opacity = 0.85 * (1 - a);
   }
   CARS.forEach(function(c){
-    c.p += c.s * 0.009 * (fast ? 3.5 : 1);
-    var q = ((c.p % G) + G) % G - OF - 0.5;
-    if (c.ax) { c.m.position.set(q, 0.12, c.o); c.m.rotation.y = 0; }
-    else { c.m.position.set(c.o, 0.12, q); c.m.rotation.y = Math.PI / 2; }
+    if (!c.seg) return;
+    c.pos += c.dir * c.spd * (fast ? 3.5 : 1);
+    if (c.pos > c.seg.end) { c.pos = c.seg.end; c.dir = -1; }
+    if (c.pos < c.seg.start) { c.pos = c.seg.start; c.dir = 1; }
+    var p0 = c.pos - OF, pf = c.seg.fixed - OF + c.off;
+    if (c.seg.ax) { c.m.position.set(p0, 0.12, pf); c.m.rotation.y = 0; }
+    else { c.m.position.set(pf, 0.12, p0); c.m.rotation.y = Math.PI / 2; }
   });
   CL.forEach(function(c){
     c.position.x += 0.003;
-    if (c.position.x > 28) c.position.x = -28;
+    if (c.position.x > 34) c.position.x = -34;
   });
   if (S) {
-    var mx = new THREE.Matrix4(), n = cl(Math.round(Math.log10(Math.max(1000, S.cur.T)) * 28 - 105), 30, 200);
+    var mx = new THREE.Matrix4(), hasSegs = PROV && PROV.roadSegs.length > 0;
+    var n = hasSegs ? cl(Math.round(Math.log10(Math.max(1000, S.cur.T)) * 26 - 98), 26, 180) : 0;
     PP.count = n;
     for (var k = 0; k < n; k++) {
-      var e = PPD[k], q = (((e.p + t * e.s * (fast ? 3.5 : 1)) % G) + G) % G - OF - 0.5;
+      var e = PPD[k];
+      if (!e.seg) continue;
+      e.pos += e.dir * e.spd * (fast ? 3.5 : 1);
+      if (e.pos > e.seg.end) { e.pos = e.seg.end; e.dir = -1; }
+      if (e.pos < e.seg.start) { e.pos = e.seg.start; e.dir = 1; }
+      var q = e.pos - OF, qf = e.seg.fixed - OF + e.off;
       var y = 0.09 + Math.abs(Math.sin(t * 7 + e.ph)) * 0.015;
-      if (e.ax) mx.makeTranslation(q, y, e.ro - OF + e.off);
-      else mx.makeTranslation(e.ro - OF + e.off, y, q);
+      if (e.seg.ax) mx.makeTranslation(q, y, qf);
+      else mx.makeTranslation(qf, y, q);
       PP.setMatrixAt(k, mx);
     }
     PP.instanceMatrix.needsUpdate = true;
@@ -1837,6 +2355,9 @@ $("go").onclick = function(){
     }
   }
   var g25 = d.gostergeler["2025"];
+  PROV = buildProvData(sel);
+  TILE = PROV.tiles;
+  var meta = PROV.meta;
   var N0 = {
     h: 32,
     e: cl(Math.round(13 * (g25.cocuk_payi / 20.4)), 8, 20),
@@ -1849,11 +2370,14 @@ $("go").onclick = function(){
   };
   var ip = pv ? ind(pv.erkek, pv.kadin) : i0;
   var scn = SCN[scnKey];
+  var eqInit = cl(meta.sis * (0.7 + 0.6 * (meta.eski / 50)), 0.45, 1.85) * scn.sismik;
   S = {
     cur: i0, sc: 60, kod: sel, scn: scnKey, y: 2025,
     E: E, K: K, E0: E.slice(), K0: K.slice(),
     fr: fr, res: res, n: n, R0: 1, money: 0, prod: 1,
-    fx: {ma: 0, fm: 0, mo: 1, once: 0, eq: scn.sismik},
+    meta: meta, hh: meta.hh, ort0: i0.ort, hhCostMul: cl(TR_HH / meta.hh, 0.82, 1.22),
+    layer: "mimari", retro: 0, transitUp: 0, decisions: [],
+    fx: {ma: 0, fm: 0, mo: 1, once: 0, eq: eqInit},
     sp: 0, Q: [], infl: 1, mf: 1, streak: 0, bd: {},
     nb: 0, good: 0, news: [], right: 0, asked: 0,
     NE: {h: 1, e: 1, s: 1, b: 0, k: 0, j: 1, u: 0, p: 0},
@@ -1864,27 +2388,42 @@ $("go").onclick = function(){
     hist: [{y: 2025, T: i0.T, ort: i0.ort, bag: i0.bag, c14: i0.c14, p65: i0.yas}],
     pi: {bag: ip.bag, cbag: ip.cbag, ort: ip.ort, p0: ip.p0, yas: ip.yas},
     lastR: null, usedQ: {}, usedDC: {}, ans: null, q: null, ok: false, sel: null,
-    rp: "<b>2025 Başlangıç:</b> " + d.il_adi + " ili TÜİK ADNKS verisi yüklendi. Soldan yapı seçip boş parsele yerleştirin.",
+    rp: "<b>2025 Başlangıç:</b> " + d.il_adi + " ili TÜİK ADNKS ve konut yapısı verisi yüklendi (Ort. hanehalkı " + F(meta.hh, 2) + ").",
     p0pop: i0.T, depLoad: 0, over: 0
   };
   $("bas").classList.add("hid");
   $("son").classList.add("hid");
   $("oyn").classList.remove("hid");
   $("intro").classList.remove("hid");
+  $("gis-leg").classList.add("hid");
+  document.querySelectorAll("#gis-bar button").forEach(function(b){ b.classList.toggle("on", b.dataset.l === "mimari"); });
   $("nw").innerHTML = "";
-  hs = 0;
+  hs = 0; cur = "h"; shake = 0; lk = ""; pend = null;
 
   init3();
 
-  /* Başlangıç yerleşimini oluştur */
-  var fr2 = [], i, j;
-  for (i = 0; i < G; i++) for (j = 0; j < G; j++) if (i % 5 !== 4 && j % 5 !== 4) fr2.push([i, j, Math.hypot(i - OF, j - OF) + Math.random() * 2.5]);
-  fr2.sort(function(a, b){ return a[2] - b[2]; });
+  /* Başlangıç yerleşimini gerçek il poligonunun içine yerleştir */
+  var frMain = [], frAlt = [], i, j;
+  for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
+    var tl = TILE[i + "_" + j];
+    if (!tl || !tl.inProv || tl.road || tl.bridge) continue;
+    var dist = Math.hypot(i - PROV.mainCenter.i, j - PROV.mainCenter.j) + Math.random() * 2.2;
+    if (PROV.multiZone && tl.zone === PROV.altZ) frAlt.push([i, j, dist]);
+    else frMain.push([i, j, dist]);
+  }
+  frMain.sort(function(a, b){ return a[2] - b[2]; });
+  frAlt.sort(function(a, b){ return a[2] - b[2]; });
   var ty0 = [], tj = [];
   for (var t in N0) for (var q = 0; q < N0[t]; q++) (t === "j" ? tj : ty0).push(t);
   ty0.sort(function(){ return Math.random() - 0.5; });
   ty0 = ty0.concat(tj);
-  ty0.forEach(function(t, k){ place(t, fr2[k][0], fr2[k][1], 0.15 + k * 0.025); });
+  var altCount = PROV.multiZone ? Math.min(frAlt.length, Math.round(ty0.length * 0.30)) : 0;
+  var mainSlots = frMain.slice(0, ty0.length - altCount), altSlots = frAlt.slice(0, altCount);
+  var chosen = mainSlots.concat(altSlots);
+  ty0.forEach(function(t, k){
+    var slot = chosen[k] || frMain[k];
+    if (slot) place(t, slot[0], slot[1], 0.12 + k * 0.02);
+  });
 
   refresh();
   var LF0 = i0.W * (0.53 + Math.min(0.05, 0.006 * S.NE.k));
@@ -1892,7 +2431,7 @@ $("go").onclick = function(){
   S.R0 = J0 * 0.012;
   S.money = 0.55 * S.R0;
   var C0 = {
-    i: 0.78 * i0.T,
+    i: 0.78 * (i0.T / S.hh),
     e: 0.80 * i0.e5,
     h: 0.76 * (i0.T - i0.y + 4 * i0.y)
   };
@@ -1919,6 +2458,7 @@ $("to-bas").onclick = function(){
   clearScene();
   S = null;
   LP = null;
+  cur = "h"; shake = 0; lk = ""; pend = null;
   $("un").classList.add("hid");
   $("dc").classList.add("hid");
   $("adv").classList.remove("hid");
@@ -1944,10 +2484,11 @@ function buildDock(){
     b.className = "bt" + (k === cur ? " on" : "");
     b.dataset.k = k;
     b.style.setProperty("--c", BC[k]);
-    b.title = TY[k].d;
-    b.innerHTML = "<i>" + ic(TY[k].ic) + "</i>" + TY[k].n + "<em>" + F(TY[k].c * S.R0 * S.infl) + " ₺</em><span>" + TY[k].d + "</span>";
+    b.title = TY[k].d + (S.meta.eng > 0 ? " (Eğimli parselde +%" + Math.round(S.meta.eng * 100) + ")" : "");
+    b.innerHTML = "<i>" + ic(TY[k].ic) + "</i>" + TY[k].n + "<em>" + F(TY[k].c * S.R0 * S.infl * (k === "h" ? S.hhCostMul : 1)) + " ₺</em><span>" + TY[k].d + "</span>";
     b.onclick = function(){
       cur = cur === k ? null : k;
+      pend = null;
       if (hs === 1 && cur) hs = 2;
       snd("o"); lk = "";
       buildDock(); hint();
@@ -2007,13 +2548,16 @@ function markMilestone(id, label){
   toast("Hedef tamamlandı: " + label, "#1E6B4B");
 }
 
-/* Kapasite, iş gücü ve yaşam kalitesi endeksi */
+/* Kapasite, iş gücü ve yaşam kalitesi endeksi (hanehalkı büyüklüğü ve iki yaka dengesi dahil) */
 function cap(i){
   var u = S.u, N = S.NE;
+  var hhNow = Math.max(2.1, S.hh * (1 - 0.0035 * Math.max(0, i.ort - S.ort0)));
+  var reqH = i.T / hhNow;
   return {
     e: N.e * u.e / Math.max(1, i.e5),
     h: (N.s + 0.65 * N.b) * u.s / Math.max(1, i.T - i.y + 4 * i.y),
-    i: N.h * u.h / Math.max(1, i.T)
+    i: N.h * u.h / Math.max(1, reqH),
+    hh: hhNow
   };
 }
 function lab(i){
@@ -2022,8 +2566,8 @@ function lab(i){
   return {LF: LF, J: J, u: LF > 0 ? Math.max(0, 1 - J / LF) : 0};
 }
 function satis(i){
-  var c = cap(i), l = lab(i);
-  return cl(100 * (0.20 * cl(c.e, 0, 1) + 0.25 * cl(c.h, 0, 1) + 0.20 * cl(c.i, 0, 1) + 0.35 * cl(1 - l.u / 0.30, 0, 1)) + Math.min(8, S.NE.p * 2) - S.sp, 0, 100);
+  var c = cap(i), l = lab(i), com = shoreBalance();
+  return cl(100 * (0.20 * cl(c.e, 0, 1) + 0.25 * cl(c.h, 0, 1) + 0.20 * cl(c.i, 0, 1) + 0.35 * cl(1 - l.u / 0.30, 0, 1)) + Math.min(8, S.NE.p * 2) - S.sp - com, 0, 100);
 }
 function chip(icn, col, val, lb, st, pct, title){
   return '<div class="ch' + (st === "b" ? " bad" : st === "w" ? " warn" : "") + '" style="--c:' + col + '" title="' + title + '"><i>' + ic(icn) + '</i><div><b>' + val + '</b><span>' + lb + '</span>' + (pct != null ? '<div class="bar"><u style="width:' + cl(pct, 0, 100) + '%;background:' + (st === "b" ? "#991B1B" : st === "w" ? "#A16207" : col) + '"></u></div>' : "") + '</div></div>';
@@ -2037,7 +2581,7 @@ function hud(){
     chip("wallet", "#1D4E56", F(S.money) + " ₺", "Belediye Bütçesi", S.money < 0 ? "b" : "ok", null, "Sabit fiyatlı göreli model birimi; eksi bakiyede faiz yükü oluşur"),
     chip("users", "#1D4E56", F(i.T), "Toplam Nüfus", "ok", null, "Güncel il toplam nüfusu"),
     chip("scale", "#52525B", F(i.bag, 1), "Bağımlılık Oranı", i.bag > 50 ? "b" : i.bag > 38 ? "w" : "ok", Math.min(100, i.bag), "Çalışma çağındaki her 100 kişiye düşen çocuk ve yaşlı (38 üzeri bütçe yükü oluşturur)"),
-    chip("home", BC.h, "%" + F(c.i * 100), "Konut Karşılama", st(c.i, 0.7, 0.9), c.i * 100, "Konut kapasitesi / toplam nüfus"),
+    chip("home", BC.h, "%" + F(c.i * 100), "Konut Karşılama", st(c.i, 0.7, 0.9), c.i * 100, "Hanehalkı büyüklüğüne (" + F(c.hh, 2) + " kişi) göre konut karşılama oranı"),
     chip("school", BC.e, "%" + F(c.e * 100), "Eğitim Karşılama", st(c.e, 0.7, 0.9), c.e * 100, "Temel eğitim kapasitesi / 5–19 yaş nüfus"),
     chip("hospital", BC.s, "%" + F(c.h * 100), "Sağlık & Bakım", st(c.h, 0.7, 0.9), c.h * 100, "Hastane ve yaşlı bakım merkezi ortak kapasitesi"),
     chip("brief", BC.j, "%" + F(l.u * 100, 1), "İşsizlik Oranı", l.u > 0.15 ? "b" : l.u > 0.10 ? "w" : "ok", 100 - l.u * 350, "İş gücü katılımı kreş sayısıyla artar")
@@ -2050,7 +2594,7 @@ function hud(){
   $("qol-fill").style.width = s + "%";
   $("qol-fill").style.background = s < 40 ? "#991B1B" : s < 65 ? "#A16207" : "#1E6B4B";
   document.querySelectorAll(".bt").forEach(function(b){
-    b.classList.toggle("no", S.money < TY[b.dataset.k].c * S.R0 * S.infl);
+    b.classList.toggle("no", S.money < TY[b.dataset.k].c * S.R0 * S.infl * (b.dataset.k === "h" ? S.hhCostMul : 1));
   });
 }
 
@@ -2250,7 +2794,11 @@ var DC = [
     baslik: "Kentsel Dönüşüm ve Afet Dayanıklılığı",
     metin: "Eski yapı stokunun güçlendirilmesi olası deprem hasarını ciddi ölçüde azaltabilir.",
     sec: [
-      {ad: "Dönüşümü Başlat", m: 0.32, fn: function(){ S.fx.eq *= 0.5; }, son: "Yapı dayanıklılığı artırıldı; deprem kayıp riski yarıya indi."},
+      {ad: "Dönüşümü Başlat", m: 0.32, fn: function(){
+        S.fx.eq *= 0.5;
+        S.retro = 1;
+        BL.forEach(function(g){ if (g.userData.rf) g.userData.rf.visible = true; });
+      }, son: "Yapı dayanıklılığı artırıldı; tüm yapılar 3B sahnede güçlendirme yakasıyla işaretlendi ve deprem kayıp riski yarıya indi."},
       {ad: "Bekle", m: 0, fn: null, son: "Mevcut yapı stoku risk düzeyini koruyor."}
     ],
     analiz: "Afet öncesi güçlendirme yatırımı, afet sonrası hem nüfus kaybını hem bütçe şokunu önemli ölçüde sınırlar."
@@ -2260,7 +2808,14 @@ var DC = [
     baslik: "Toplu Taşıma ve Raylı Sistem Yatırımı",
     metin: "Kent içi erişilebilirliği artıran toplu taşıma hattı iş gücünün verimli dağılımını destekler.",
     sec: [
-      {ad: "Projeyi Onayla", m: 0.42, fn: function(){ S.prod *= 1.02; S.fx.ma += 0.0018; }, son: "Ulaşım süresi kısaldı, kent genç nüfus için daha çekici hâle geldi."},
+      {ad: "Projeyi Onayla", m: 0.42, fn: function(){
+        S.prod *= 1.02;
+        S.fx.ma += 0.0018;
+        if (!S.transitUp) {
+          S.transitUp = 1;
+          if (PROV && PROV.multiZone && PROV.bridgePair) buildBridge(PROV.bridgePair, 0.56, true);
+        }
+      }, son: "Raylı sistem devreye alındı; ulaşım süresi kısaldı" + (PROV && PROV.multiZone ? " ve ikinci yaka geçiş hattı eklendi." : ".")},
       {ad: "Ertele", m: 0, fn: null, son: "Yüksek sermaye maliyeti nedeniyle proje ertelendi."}
     ],
     analiz: "Ulaşım erişimi, konut ve istihdam alanları arasındaki kopukluğu azaltarak kent ekonomisinin verimini yükseltir."
@@ -2294,10 +2849,11 @@ function dec(){
     var c = op.m * S.R0 * S.infl, b = document.createElement("button");
     b.className = idx === 0 ? "pr" : "sc";
     b.textContent = op.ad + (c ? " (−" + F(c) + " ₺)" : "");
-    if (c > S.money) { b.disabled = true; b.textContent += " · bütçe yetersiz"; }
+    if (c > 0 && c > S.money) { b.disabled = true; b.textContent += " · bütçe yetersiz"; }
     b.onclick = function(){
       S.money -= c;
       if (op.fn) op.fn();
+      S.decisions.push({yil: S.y, baslik: d.baslik, karar: op.ad});
       o.innerHTML = "";
       var kb = document.createElement("button");
       kb.className = "pr";
@@ -2326,7 +2882,7 @@ $("ok").onclick = function(){
 
   for (var ei = 0; ei < EV_BASE.length; ei++) {
     var name = EV_BASE[ei][0], prob = EV_BASE[ei][1];
-    if (name === "Deprem") prob *= scn.sismik;
+    if (name === "Deprem") prob = 0.038 * S.meta.sis * scn.sismik;
     if (name === "Göç dalgası") prob *= scn.gocMul;
     if (!ek && Math.random() < prob) ek = name;
   }
@@ -2374,9 +2930,11 @@ $("ok").onclick = function(){
   S.ev = ev;
   if (ev) news(S.y + ": " + ev);
 
+  var comPen = shoreBalance();
   S.rp = "<b>" + (S.y - 1) + " → " + S.y + ":</b> nüfus " + (dn >= 0 ? "+" : "") + F(dn) + " (%" + F(dn / (ln || 1) * 100, 2) + "). " +
     "Doğum ~" + F(r.B) + ", ölüm ~" + F(r.D) + ", net göç ~" + F(r.M) + ".<br>" +
-    "Gelir " + F(inc) + " · bakım " + F(maint) + " · bağımlılık yükü " + F(depLoad) + " ₺.";
+    "Gelir " + F(inc) + " · bakım " + F(maint) + " · bağımlılık yükü " + F(depLoad) + " ₺." +
+    (comPen > 0 ? "<br><span style='color:#A16207'>Yakalar arası ulaşım yükü: −" + comPen + " yaşam kalitesi puanı</span>" : "");
 
   S.hist.push({y: S.y, T: ni.T, ort: ni.ort, bag: ni.bag, c14: ni.c14, p65: ni.yas});
   S.log.push({
@@ -2478,7 +3036,10 @@ function son(i){
   S.over = 1;
   clearInterval(tipTimer);
   clearTimeout(decTimer);
+  clearTimeout(utm);
+  clearTimeout(tpt);
   clearScene();
+  $("dc").classList.add("hid");
   $("oyn").classList.add("hid");
   $("son").classList.remove("hid");
 
@@ -2502,11 +3063,31 @@ function son(i){
     return "<tr><td>" + label + "</td><td>" + fmt(v0) + "</td><td>" + fmt(vb) + "</td><td><b>" + fmt(vp) + "</b></td><td>" + dStr + "</td></tr>";
   };
 
+  var geo = H_GEO[S.kod], bb = geo.bb, padS = 3;
+  var vb = (bb.minX - padS) + " " + (bb.minY - padS) + " " + (bb.maxX - bb.minX + padS * 2) + " " + (bb.maxY - bb.minY + padS * 2);
+  var silSvg = '<svg viewBox="' + vb + '" aria-label="' + d.il_adi + ' silüeti"><path d="' + geo.d + '" fill="#E8F0EE" stroke="#1D4E56" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>';
+  var invHtml = Object.keys(TY).map(function(k){
+    return '<div class="inv-it"><span>' + TY[k].n + '</span><b>' + S.N[k] + (S.built[k] ? ' <span class="muted">(+' + S.built[k] + ')</span>' : '') + '</b></div>';
+  }).join("");
+  var decHtml = S.decisions.length ?
+    '<h3>Alınan Belediye Meclisi Kararları</h3><ul class="dec-list">' +
+    S.decisions.map(function(dc){ return '<li><b>' + dc.yil + ':</b> ' + dc.baslik + ' — ' + dc.karar + '</li>'; }).join("") +
+    '</ul>' : "";
+
   $("sr").innerHTML =
     '<div class="son-hd">' +
       '<div><h3 style="margin-bottom:4px">' + SCN[S.scn].ad + ' · Dönem Sonu Analiz Raporu</h3>' +
       '<h2>' + d.il_adi + ' (2025 → ' + S.y + '): ' + (S.low >= 3 ? "Yönetim Krizi ile Sonlandı" : "Dönem Tamamlandı") + '</h2></div>' +
       '<div class="muted">' + (yeni ? "Bu ilde yeni en yüksek politika puanı kaydedildi." : "Kayıtlı en yüksek puan: " + F(rk[S.kod])) + '</div>' +
+    '</div>' +
+    '<div class="son-geo">' +
+      '<div class="sil-box">' + silSvg + '</div>' +
+      '<div class="geo-meta">' +
+        '<div><span>Ort. Hanehalkı (2025)</span><b>' + F(S.meta.hh, 2) + ' kişi</b></div>' +
+        '<div><span>Ort. Bina Kat Sayısı (2021)</span><b>' + F(S.meta.kat, 1) + ' kat</b></div>' +
+        '<div><span>2001 Öncesi Yapı Stoku (2021)</span><b>%' + F(S.meta.eski, 1) + '</b></div>' +
+        '<div><span>Coğrafya / Risk Profili</span><b>' + (S.meta.kiyi ? "Kıyı" : "İç kesim") + ' · Deprem: ' + sisLabel(S.meta.sis) + ' · Arazi: ' + engLabel(S.meta.eng) + '</b></div>' +
+      '</div>' +
     '</div>' +
     '<div class="k4">' +
       '<div><b>' + F(sc) + '</b><span>Politika Puanı</span></div>' +
@@ -2528,9 +3109,12 @@ function son(i){
       '<div class="chart-box"><h3>2025–' + S.y + ' Nüfus Seyri</h3>' + drawPopLine(S.hist, baz.hist) +
         '<div class="pir-leg" style="margin:6px 0 0"><span><span class="sw" style="background:#1D4E56;height:3px"></span>Politika Sonucu</span><span><span class="sw" style="background:#71717A;height:3px"></span>Müdahalesiz Baz Trend</span></div></div>' +
     '</div>' +
+    '<h3>Kentsel Altyapı Envanteri (Dönem Sonu · Yeni İnşa)</h3><div class="inv-grid">' + invHtml + '</div>' +
+    decHtml +
     (bk.length ? '<p class="sec" style="margin:0 0 8px"><b>Erişilen Kalkınma Eşikleri:</b> ' + bk.map(function(k){ return S.bd[k]; }).join(" · ") + '</p>' : "") +
-    '<p class="muted" style="margin:0;line-height:1.5"><b>Değerlendirme Notu:</b> Yaş yapısı yüksek atalete sahip olduğundan doğum ve bakım politikalarının etkileri 10–20 yıllık gecikmeyle görünür. Baz projeksiyon sabit 2025 katsayılarıyla (müdahalesiz) hesaplanmıştır; tüm mali değerler sabit fiyatlı göreli model birimleridir.</p>';
+    '<p class="muted" style="margin:0;line-height:1.5"><b>Değerlendirme Notu:</b> Yaş yapısı yüksek atalete sahip olduğundan doğum ve bakım politikalarının etkileri 10–20 yıllık gecikmeyle görünür. Konut talebi ilin gerçek 2025 TÜİK hanehalkı büyüklüğüne göre hesaplanmıştır. Baz projeksiyon sabit 2025 katsayılarıyla (müdahalesiz) üretilmiştir; tüm mali değerler sabit fiyatlı göreli model birimleridir.</p>';
 }
+$("prt").onclick = function(){ window.print(); };
 
 /* Firestore kayıt: güvenlik kurallarındaki 13 izinli alan ile birebir uyumlu */
 $("gn").onclick = function(){
