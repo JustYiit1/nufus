@@ -120,9 +120,26 @@ button,select,input{font:inherit}
 }
 .chips button:hover{color:var(--ink);border-color:#C8C4BC}
 .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.yr{display:flex;align-items:center;gap:14px;margin:16px 0 18px}
+.yr{display:flex;align-items:center;gap:16px;margin:16px 0 22px;flex-wrap:wrap}
 .yr b{font:600 26px/1 var(--font);font-variant-numeric:tabular-nums lining-nums;min-width:66px;letter-spacing:-.02em}
-.yr input{flex:1;accent-color:var(--acc);cursor:pointer}
+.yr input[type=range]{flex:1;accent-color:var(--acc);cursor:pointer}
+.tl-wrap{position:relative;flex:1;min-width:200px;height:40px;display:flex;align-items:center;cursor:pointer;user-select:none;touch-action:none;outline:none}
+.tl-wrap:focus-visible .tl-thumb{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.tl-track{position:relative;width:100%;height:3px;background:var(--line);border-radius:2px}
+.tl-fill{position:absolute;left:0;top:0;height:100%;background:var(--acc);border-radius:2px;transition:width .35s cubic-bezier(.22,1,.36,1)}
+.tl-thumb{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2.5px solid var(--bg);box-shadow:0 0 0 1.5px var(--acc);transform:translate(-50%,-50%);pointer-events:none;transition:left .35s cubic-bezier(.22,1,.36,1),transform .18s ease;z-index:3}
+.tl-wrap:hover .tl-thumb,.tl-wrap.drag .tl-thumb{transform:translate(-50%,-50%) scale(1.18)}
+.tl-wrap.drag .tl-fill,.tl-wrap.drag .tl-thumb{transition:none}
+.tl-dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--bg);border:1.5px solid #B8B4AC;transform:translate(-50%,-50%);cursor:pointer;padding:0;z-index:2;transition:transform .18s ease,background .25s ease,border-color .25s ease}
+.tl-dot.passed{background:var(--acc);border-color:var(--acc)}
+.tl-dot.dense{width:6px;height:6px}
+.tl-dot:hover{transform:translate(-50%,-50%) scale(1.55);border-color:var(--acc);z-index:4}
+.tl-dot::after{content:attr(data-y);position:absolute;bottom:14px;left:50%;transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11px;font-weight:500;padding:2px 6px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;font-variant-numeric:tabular-nums}
+.tl-dot:hover::after,.tl-dot:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.tl-ends{position:absolute;left:0;right:0;bottom:-1px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums}
+.yr-in{width:84px;padding:4px 8px;font:600 22px/1.1 var(--font);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);text-align:center;border-radius:2px 2px 0 0;transition:border-color .15s,background .15s}
+.yr-in:hover{border-bottom-color:#B8B4AC}
+.yr-in:focus{outline:none;border-bottom-color:var(--acc);background:var(--surf)}
 .btn{
   background:var(--surf);
   border:1px solid var(--line);
@@ -412,7 +429,7 @@ footer{
 <p class="meta-line" id="ozet"></p>
 <div class="chips" id="xk"></div>
 <div class="xf"><label>Tablo<select id="xt"></select></label><div class="xf" id="xd" style="margin:0"></div></div>
-<div class="yr"><button type="button" class="btn" id="xpl">Oynat</button><input type="range" id="xs" aria-label="Dönem"><b id="xy"></b><button type="button" class="btn" id="xcsv" title="Seçili tabloyu CSV olarak indir">CSV indir</button></div>
+<div class="yr"><button type="button" class="btn" id="xpl">Oynat</button><div class="tl-wrap" id="xs" role="slider" tabindex="0" aria-label="Dönem"></div><input type="text" inputmode="numeric" class="yr-in" id="xy" aria-label="Dönem yaz" title="Yıl yazıp Enter'a bas"><button type="button" class="btn" id="xcsv" title="Seçili tabloyu CSV olarak indir">CSV indir</button></div>
 <div class="two">
   <div id="xleft">
     <div id="xmw">
@@ -463,7 +480,7 @@ footer{
 <h2>Nüfus yapısı: harita</h2>
 <p class="sub">Seçili göstergenin 81 ildeki dağılımını yıllara göre incele. Bir ile tıklayarak İl Detayı görünümünde açabilirsin.</p>
 <div class="chips" id="chips"></div>
-<div class="yr"><button type="button" class="btn" id="pl">Oynat</button><input type="range" id="sl" aria-label="Yıl"><b id="yy"></b></div>
+<div class="yr"><button type="button" class="btn" id="pl">Oynat</button><div class="tl-wrap" id="sl" role="slider" tabindex="0" aria-label="Yıl"></div><input type="text" inputmode="numeric" class="yr-in" id="yy" aria-label="Yıl yaz" title="Yıl yazıp Enter'a bas"></div>
 <svg id="map" role="group" aria-label="Türkiye il haritası"></svg>
 <div class="lg"><span id="mn"></span><i></i><span id="mx"></span></div>
 <p class="info" id="info" aria-live="polite">Bir ile dokun ya da üzerine gel.</p>
@@ -564,9 +581,97 @@ var IND=[
   ["cocuk_payi","0–14 payı",function(v){return "%"+fm(v,1)}],
   ["nufus","Nüfus",function(v){return fm(v,0)+" kişi"}]
 ];
+function makeTimeline(wrap,inp,onSelect){
+  var labels=[],idx=0,fill,thumb,dots=[],track,dragging=false;
+  function pctOf(i){return labels.length>1?(i/(labels.length-1)*100):50}
+  function setLabels(arr){
+    labels=arr||[];idx=Math.max(0,labels.length-1);dots=[];wrap.innerHTML="";
+    track=document.createElement("div");track.className="tl-track";
+    fill=document.createElement("div");fill.className="tl-fill";track.appendChild(fill);
+    thumb=document.createElement("div");thumb.className="tl-thumb";track.appendChild(thumb);
+    var dense=labels.length>24;
+    labels.forEach(function(lb,i){
+      var b=document.createElement("button");b.type="button";
+      b.className="tl-dot"+(dense?" dense":"");
+      b.style.left=pctOf(i)+"%";
+      b.setAttribute("data-y",lb);
+      b.setAttribute("aria-label",lb);
+      b.onclick=function(ev){ev.stopPropagation();setIndex(i);onSelect(i)};
+      track.appendChild(b);dots.push(b);
+    });
+    wrap.appendChild(track);
+    if(labels.length>0){
+      var ends=document.createElement("div");ends.className="tl-ends";
+      ends.innerHTML="<span>"+labels[0]+"</span>"+(labels.length>1?"<span>"+labels[labels.length-1]+"</span>":"");
+      wrap.appendChild(ends);
+    }
+    wrap.setAttribute("aria-valuemin",0);
+    wrap.setAttribute("aria-valuemax",Math.max(0,labels.length-1));
+    setIndex(idx);
+  }
+  function setIndex(i){
+    if(!labels.length)return;
+    idx=Math.max(0,Math.min(labels.length-1,i));
+    var p=pctOf(idx);
+    if(fill)fill.style.width=(labels.length>1?p:100)+"%";
+    if(thumb)thumb.style.left=p+"%";
+    dots.forEach(function(d,j){d.classList.toggle("passed",j<=idx)});
+    wrap.setAttribute("aria-valuenow",idx);
+    wrap.setAttribute("aria-valuetext",labels[idx]);
+    if(inp&&document.activeElement!==inp)inp.value=labels[idx];
+  }
+  function idxFromX(clientX){
+    if(!track||labels.length<=1)return 0;
+    var r=track.getBoundingClientRect();
+    var t=Math.max(0,Math.min(1,(clientX-r.left)/(r.width||1)));
+    return Math.round(t*(labels.length-1));
+  }
+  wrap.addEventListener("pointerdown",function(ev){
+    if(ev.target.classList&&ev.target.classList.contains("tl-dot"))return;
+    dragging=true;wrap.classList.add("drag");
+    try{wrap.setPointerCapture(ev.pointerId)}catch(e){}
+    var ni=idxFromX(ev.clientX);
+    if(ni!==idx){setIndex(ni);onSelect(ni)}
+  });
+  wrap.addEventListener("pointermove",function(ev){
+    if(!dragging)return;
+    var ni=idxFromX(ev.clientX);
+    if(ni!==idx){setIndex(ni);onSelect(ni)}
+  });
+  function stopDrag(){if(!dragging)return;dragging=false;wrap.classList.remove("drag")}
+  wrap.addEventListener("pointerup",stopDrag);
+  wrap.addEventListener("pointercancel",stopDrag);
+  wrap.addEventListener("keydown",function(ev){
+    if(ev.key==="ArrowLeft"||ev.key==="ArrowDown"){ev.preventDefault();if(idx>0){setIndex(idx-1);onSelect(idx-1)}}
+    if(ev.key==="ArrowRight"||ev.key==="ArrowUp"){ev.preventDefault();if(idx<labels.length-1){setIndex(idx+1);onSelect(idx+1)}}
+  });
+  if(inp){
+    inp.addEventListener("focus",function(){inp.select()});
+    function commit(){
+      if(!labels.length)return;
+      var raw=inp.value.trim();
+      if(!raw){inp.value=labels[idx];return}
+      var exact=labels.indexOf(raw);
+      if(exact>-1){setIndex(exact);onSelect(exact);return}
+      var num=parseFloat(raw.replace(",","."));
+      if(isNaN(num)){inp.value=labels[idx];return}
+      var best=idx,bd=1/0;
+      labels.forEach(function(lb,j){
+        var lv=parseFloat(String(lb).replace(",","."));
+        if(!isNaN(lv)){var d=Math.abs(lv-num);if(d<bd){bd=d;best=j}}
+      });
+      setIndex(best);onSelect(best);
+    }
+    inp.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();commit();inp.blur()}});
+    inp.addEventListener("blur",commit);
+  }
+  return{setLabels:setLabels,setIndex:setIndex,getIndex:function(){return idx}};
+}
 var YR=Object.keys(D.TR.gostergeler).map(Number).sort(function(a,b){return a-b});
 var cur=0,yil=YR[YR.length-1],sel=D.TR100?"TR100":H.iller[0].kod,cmp=false,RG={};
-var sl=$("sl");sl.min=YR[0];sl.max=YR[YR.length-1];sl.value=yil;
+var tlHarita=makeTimeline($("sl"),$("yy"),function(i){setYear(YR[i])});
+tlHarita.setLabels(YR.map(String));
+tlHarita.setIndex(YR.indexOf(yil));
 var C=[[232,240,238],[155,194,188],[78,138,142],[22,63,71]];
 function col(t){t=Math.max(0,Math.min(1,t));var s=t*(C.length-1),i=Math.min(C.length-2,Math.floor(s)),f=s-i,a=C[i],b=C[i+1];return "rgb("+[0,1,2].map(function(j){return Math.round(a[j]+(b[j]-a[j])*f)}).join(",")+")"}
 function niceTicks(lo,hi,cnt){
@@ -673,7 +778,7 @@ function info(kod){var v=val(kod,IND[cur][0]);$("info").innerHTML="<b>"+NM[kod]+
 function paint(){var k=IND[cur][0],r=range(k),lg=k=="nufus";
 H.iller.forEach(function(p){var v=val(p.kod,k),e=P[p.kod];if(v==null){e.style.fill="var(--line)";return}
 var t=lg?(Math.log(v)-Math.log(r[0]))/(Math.log(r[1])-Math.log(r[0])):(v-r[0])/(r[1]-r[0]);e.style.fill=col(t)});
-$("mn").textContent=IND[cur][2](r[0]);$("mx").textContent=IND[cur][2](r[1]);$("yy").textContent=yil;$("py").textContent=yil}
+$("mn").textContent=IND[cur][2](r[0]);$("mx").textContent=IND[cur][2](r[1]);tlHarita.setIndex(YR.indexOf(yil));$("py").textContent=yil}
 var ch=$("chips");IND.forEach(function(x,i){var b=document.createElement("button");b.textContent=x[1];b.onclick=function(){cur=i;chipsUp();paint();info(sel)};ch.appendChild(b)});
 function chipsUp(){[].forEach.call(ch.children,function(b,i){b.setAttribute("aria-pressed",i==cur)})}
 var T=[["nufus","Nüfus","Adrese dayalı kayıt sistemine göre o yıl kayıtlı toplam kişi sayısı."],["ortanca_yas","Ortanca yaş","Nüfusu yaşa göre sıraladığında ortadaki kişinin yaşı: yarısı bundan genç, yarısı yaşlıdır."],["bagimlilik_orani","Yaş bağımlılık oranı","Çalışma çağındaki (15–64) her 100 kişiye düşen çocuk (0–14) ve yaşlı (65+) sayısı."],["yasli_payi","65+ payı","65 yaş ve üzerindekilerin toplam nüfustaki yüzdesi."]];
@@ -707,8 +812,7 @@ function pick(kod,sc){sel=kod;$("ilad").textContent=NM[kod]||kod;if(ils)ils.valu
 info(kod);renderIl();if(sc&&$("il").classList.contains("active")&&window.matchMedia("(max-width:860px)").matches)$("il").scrollIntoView()}
 function renderIl(){if(ils)ils.value=sel;cards();pyr();line();if(window.xsync)xsync();if(window.ksync)ksync();if(window.isync)isync();if(window.tsync)tsync()}
 $("cmp").onchange=function(){cmp=this.checked;renderIl()};$("z").onchange=line;
-function setYear(y){yil=y;sl.value=y;paint();info(sel);renderIl()}
-sl.oninput=function(){setYear(+sl.value)};
+function setYear(y){yil=y;tlHarita.setIndex(YR.indexOf(y));paint();info(sel);renderIl()}
 var tm=null,pl=$("pl");pl.onclick=function(){if(tm){clearInterval(tm);tm=null;pl.textContent="Oynat";return}
 if(yil>=YR[YR.length-1])setYear(YR[0]);pl.textContent="Durdur";
 tm=setInterval(function(){if(yil>=YR[YR.length-1]){clearInterval(tm);tm=null;pl.textContent="Oynat";return}setYear(yil+1)},700)};
@@ -743,7 +847,7 @@ BAGLAN.tablo(t.id).then(function(v){TB[t.id]=v;try{ok(v)}catch(e){console.error(
 function setT(i){var t=K[i];$("xi").textContent="Yükleniyor…";
 load(t,function(tb){X.t=t;X.tb=tb;X.ent=t.il?-1:t.ent;X.f=bestF(t,tb);X.e=-1;X.p=-1;ix={};tb.il.forEach(function(c,j){ix[c]=j});
 dimUi();$("xmw").style.display=t.il?"":"none";document.querySelector("#gezgin .two").className=t.il?"two":"two one";
-$("xsrc").textContent="Kaynak tablo: "+t.id+" ("+(t.id.indexOf("NIP_")===0||t.id==="DF_ADNKS_T06"?"TÜİK Nüfus İstatistikleri Portalı":"TÜİK Veri Portalı")+")";xs.min=0;xs.max=tb.p.length-1;xdraw()},
+$("xsrc").textContent="Kaynak tablo: "+t.id+" ("+(t.id.indexOf("NIP_")===0||t.id==="DF_ADNKS_T06"?"TÜİK Nüfus İstatistikleri Portalı":"TÜİK Veri Portalı")+")";tlGezgin.setLabels(tb.p);xdraw()},
 function(){$("xi").textContent="Tablo yüklenemedi: "+t.id+" (yukle_paketler.py çalıştırıldı mı?)"})}
 function mkSel(lb,opts,v,fn){var l=document.createElement("label");l.textContent=lb;var s=document.createElement("select");opts.forEach(function(o,i){var op=document.createElement("option");op.value=i;op.textContent=o;s.appendChild(op)});s.value=v;s.onchange=function(){fn(+s.value)};l.appendChild(s);xd.appendChild(l)}
 function dimUi(){var t=X.t;xd.innerHTML="";
@@ -756,7 +860,7 @@ function syncE(){if(X.t.il){var i=ix[sel];X.e=i==null?-1:i}}
 function ent(){if(X.e>=0&&X.M[X.e])return X.e;var b=-1,bv=-1/0;for(var e in X.M){var v=X.M[e][X.p];if(v!=null&&v>bv){bv=v;b=+e}}return b}
 function xdraw(){var t=X.t,tb=X.tb;xslice();X.nm=t.il?tb.il.map(function(c){return NM[c]||c}):t.dims[X.ent].k.map(function(k){return k[1]});
 var lp=lastP();if(lp<0){$("xi").textContent="Bu seçim için veri yok. Filtreleri değiştir.";$("xr").innerHTML="";$("xln").innerHTML="";H.iller.forEach(function(p){XP[p.kod].style.fill="var(--line)"});return}
-if(X.p<0||!hasP(X.p))X.p=lp;xs.value=X.p;$("xy").textContent=tb.p[X.p];$("xp").textContent=tb.p[X.p];
+if(X.p<0||!hasP(X.p))X.p=lp;tlGezgin.setIndex(X.p);$("xp").textContent=tb.p[X.p];
 var mn=1/0,mx=-1/0;for(var e in X.M){if(t.il&&tb.il[e]=="TR")continue;for(var p in X.M[e]){var v=X.M[e][p];if(v<mn)mn=v;if(v>mx)mx=v}}X.rg=[mn,mx];
 $("xi").textContent=t.il?"Bir ile dokun ya da üzerine gel.":"";if(t.il)xmap();syncE();xrank();xline()}
 function xmap(){var r=X.rg,u=unitOf(X.t,X.f);H.iller.forEach(function(p){var e=ix[p.kod],v=e!=null&&X.M[e]?X.M[e][X.p]:null,el=XP[p.kod];if(v==null){el.style.fill="var(--line)";return}el.style.fill=col(r[1]>r[0]?(v-r[0])/(r[1]-r[0]):.5)});
@@ -784,10 +888,10 @@ function xline(){var e=ent(),M=X.M[e]||{},tb=X.tb,z=$("xz").checked,vals=tb.p.ma
 $("xct").textContent=(X.nm[e]||"Zaman içinde")+(u?" ("+u+")":"");ln2($("xln"),tb.p,vals,z,X.p);
 $("xn").textContent=(u?"Birim: "+u+". ":"")+(z?"Eksen 0’dan başlıyor.":"Eksen 0’dan başlamıyor; değişim büyütülmüş görünebilir.")}
 $("xz").onchange=xline;
-xs.oninput=function(){X.p=+xs.value;$("xy").textContent=X.tb.p[X.p];$("xp").textContent=X.tb.p[X.p];if(X.t.il)xmap();xrank();xline()};
+var tlGezgin=makeTimeline(xs,$("xy"),function(i){if(!X.tb)return;X.p=i;$("xp").textContent=X.tb.p[X.p];if(X.t.il)xmap();xrank();xline()});
 var xtm=null,xpl=$("xpl");xpl.onclick=function(){if(xtm){clearInterval(xtm);xtm=null;xpl.textContent="Oynat";return}
 if(X.p>=X.tb.p.length-1)X.p=-1;xpl.textContent="Durdur";
-xtm=setInterval(function(){var q=X.p+1;while(q<X.tb.p.length&&!hasP(q))q++;if(q>=X.tb.p.length){clearInterval(xtm);xtm=null;xpl.textContent="Oynat";return}X.p=q;xs.value=q;xs.oninput()},800)};
+xtm=setInterval(function(){var q=X.p+1;while(q<X.tb.p.length&&!hasP(q))q++;if(q>=X.tb.p.length){clearInterval(xtm);xtm=null;xpl.textContent="Oynat";return}X.p=q;tlGezgin.setIndex(q);$("xp").textContent=X.tb.p[X.p];if(X.t.il)xmap();xrank();xline()},800)};
 window.xsync=function(){if(!X.t||!X.tb)return;if(X.t.il){syncE();xsel();xrank();xline()}};
 $("xcsv").onclick=function(){if(!X.t||!X.tb)return;var t=X.t,tb=X.tb,rows=[["varlik","donem","deger"]];
 for(var e in X.M)for(var p in X.M[e]){var nm=t.il?(NM[tb.il[e]]||tb.il[e]):X.nm[e];rows.push([nm,tb.p[p],String(X.M[e][p]).replace(".",",")])}

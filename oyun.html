@@ -3,52 +3,184 @@
 <title>Şehir Kurucu · Nüfus Atlası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F7FA;--tx:#0F2942;--t2:#47627D;--ln:#CBD5E1;--bl:#0369A1;--gn:#15803D;--rd:#B91C1C;--or:#B45309;--pu:#1D4ED8;--gl:rgba(255,255,255,.96)}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:400 14px/1.45 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-h1{font:600 36px/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0}h2{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0}h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t2);margin:0 0 6px}
-.n{color:var(--t2);font-size:12px}a{color:var(--bl);text-decoration:none}.hid{display:none!important}
-.glass{background:var(--gl);border:1px solid var(--ln);box-shadow:0 2px 8px rgba(15,41,66,.08);border-radius:6px}
-.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
-button{font-family:inherit;font-size:14px;font-weight:600;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;transition:transform .12s,background .15s;display:inline-flex;align-items:center;gap:7px;justify-content:center}button:active{transform:scale(.96)}button:disabled{opacity:.4}
-.pr{background:var(--bl);color:#fff}.pr:hover{background:#0284C7}.sc{background:#E2E8F0;color:var(--tx)}.sc:hover{background:#CBD5E1}.dg{background:var(--rd);color:#fff}
-select{font:15px inherit;font-family:inherit;padding:10px;border-radius:6px;border:1px solid var(--ln);background:#fff;width:100%}
-.card{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:18px;box-shadow:0 2px 8px rgba(15,41,66,.05)}
-#bas{height:100%;overflow:auto;padding:28px 20px;max-width:1100px;margin:0 auto}.gr{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:18px}@media(max-width:800px){.gr{grid-template-columns:1fr}}
-#map{width:100%;max-height:360px}#map path{fill:#E2E8F0;stroke:#fff;stroke-width:.7;cursor:pointer;transition:fill .15s}#map path:hover{fill:#BAE6FD}#map path.s{fill:var(--bl)}
-#oyn{position:fixed;inset:0;background:#DCE9F7}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#tl{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:center;z-index:3}#tl>*{padding:7px 12px;border-radius:6px;font-size:13px;font-weight:600}#tl a{color:var(--tx);display:flex;gap:6px;align-items:center}
-#xw{flex:1;max-width:300px}#xbw{height:6px;background:rgba(15,41,66,.1);border-radius:3px;overflow:hidden;margin-top:4px}#xb{height:100%;background:linear-gradient(90deg,var(--bl),var(--pu));width:0;transition:width .4s;border-radius:3px}
-#mu{padding:7px 10px!important;background:var(--gl);color:var(--tx)}
-#hud{position:absolute;top:50px;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;padding:0 8px;pointer-events:none}
-.ch{display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:6px;min-width:104px;background:var(--gl);border:1px solid var(--ln);box-shadow:0 2px 8px rgba(15,41,66,.08)}
-.ch i{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,white);color:var(--c)}.ch b{display:block;font-size:15px;font-weight:700;line-height:1.15}.ch span{font-size:11px;color:var(--t2)}
-.ch>div{flex:1;min-width:46px}.bar{height:3px;border-radius:2px;background:rgba(15,41,66,.08);margin-top:3px}.bar u{display:block;height:100%;border-radius:2px}
-.ch.bad b{color:var(--rd)}.ch.bad i{animation:pl 1s infinite}@keyframes pl{50%{background:#FEE2E2}}
-#tb{position:absolute;left:8px;top:122px;width:196px;padding:8px;display:flex;flex-direction:column;gap:4px}
-.bt{background:transparent;color:var(--tx);display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;text-align:left;padding:7px 8px;border-radius:6px;align-items:center;font-weight:600}.bt i{grid-row:span 2;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;background:var(--c);color:#fff}
-.bt span{font-size:11px;color:var(--t2);font-weight:400;grid-column:2/4}.bt em{font-style:normal;font-size:12px;color:var(--t2);font-weight:500}.bt:hover{background:#F1F5F9}.bt.on{background:#fff;box-shadow:0 0 0 2px var(--c),0 2px 8px rgba(15,41,66,.1)}.bt.no{opacity:.45}
-.pulse{animation:pb 1.2s infinite}@keyframes pb{50%{box-shadow:0 0 0 6px rgba(3,105,161,.28)}}
-#adv{position:absolute;right:8px;top:122px;width:310px;max-height:calc(100% - 190px);overflow:auto;padding:12px}
-#adv h3{margin-top:8px;margin-bottom:4px}#adv h3:first-child{margin-top:0}
-#adv .q button{display:block;width:100%;text-align:left;margin:4px 0;padding:7px 12px;background:#EDF2F7;color:var(--tx);font-weight:500;font-size:13px}#adv .q button:hover{background:#DCE9F7}
-#tip{background:rgba(3,105,161,.08);border-radius:4px;padding:7px 9px;margin:4px 0;font-size:12px}
-#hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);padding:10px 16px;gap:10px;align-items:flex-start;max-width:min(520px,92%);display:none;font-size:13px}#hint .ic{color:var(--or);margin-top:2px}#hint b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--t2)}
-#nx{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px}#nx button{padding:11px 22px;font-size:15px;border-radius:6px}#nx .sc{background:var(--gl);border:1px solid var(--ln);padding:11px 14px}
-#rot{position:absolute;right:8px;bottom:14px;display:flex;gap:6px}#rot button{background:var(--gl);border:1px solid var(--ln);color:var(--tx);padding:10px}
-#nw{position:absolute;left:8px;bottom:14px;max-width:290px;font-size:12px;pointer-events:none}#nw div{background:var(--gl);border:1px solid var(--ln);margin-top:4px;padding:6px 10px;border-radius:6px;border-left:3px solid var(--bl)}
-#fr{position:absolute;top:130px;left:50%;transform:translateX(-50%);z-index:4;font-size:15px;padding:12px 20px;animation:pb .6s infinite;border-radius:6px}
-#un{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);z-index:4;padding:9px 16px;border-radius:6px}
-#tt{position:fixed;z-index:6;pointer-events:none;padding:10px 12px;max-width:240px;font-size:12.5px;border-radius:6px}#tt b{font-size:13.5px}.pill{display:inline-block;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#fff;margin-left:6px}
-#ts{position:absolute;top:104px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:5}
-.toast{padding:8px 14px;border-radius:6px;animation:ti .3s;white-space:nowrap;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}@keyframes ti{from{transform:translateY(-14px);opacity:0}}
-.fl{position:absolute;font-weight:700;font-size:16px;pointer-events:none;animation:up 1.6s forwards;text-shadow:0 1px 3px #fff,0 0 8px #fff;white-space:nowrap}@keyframes up{to{transform:translateY(-60px);opacity:0}}
+:root{
+  --bg:#F8F7F4;
+  --tx:#18181B;
+  --t2:#52525B;
+  --ln:#DDDAD2;
+  --bl:#1D4E56;
+  --bl-hi:#153A40;
+  --gn:#15803D;
+  --rd:#B91C1C;
+  --or:#B45309;
+  --pu:#1D4E56;
+  --gl:rgba(248,247,244,.94);
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:400 14px/1.45 var(--font);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+h1{font:700 32px/1.15 var(--font);letter-spacing:-.025em;margin:0}
+h2{font:600 22px/1.2 var(--font);letter-spacing:-.02em;margin:0}
+h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t2);margin:14px 0 6px}
+h3:first-child{margin-top:0}
+.n{color:var(--t2);font-size:12px}
+a{color:var(--bl);text-decoration:none}
+.hid{display:none!important}
+.glass{background:var(--gl);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ln);box-shadow:0 4px 18px rgba(24,24,27,.08);border-radius:6px}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+button{font-family:inherit;font-size:13.5px;font-weight:600;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;transition:transform .12s,background .15s,color .15s,border-color .15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.pr{background:var(--bl);color:#fff}.pr:hover{background:var(--bl-hi)}
+.sc{background:#ECE9E2;color:var(--tx)}.sc:hover{background:#E0DCD3}
+.dg{background:var(--rd);color:#fff}
+select{font:14px inherit;font-family:inherit;padding:9px 10px;border-radius:5px;border:1px solid var(--ln);background:#fff;width:100%;color:var(--tx)}
+.card{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:20px;box-shadow:0 2px 10px rgba(24,24,27,.05)}
+#bas{height:100%;overflow:auto;padding:32px 24px;max-width:1160px;margin:0 auto}
+.gr{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:800px){.gr{grid-template-columns:1fr}}
+#map{width:100%;max-height:380px}
+#map path{fill:#E4E2DC;stroke:var(--bg);stroke-width:.75;cursor:pointer;fill-rule:evenodd;transition:fill .15s}
+#map path:hover{fill:#9BC2BC}#map path.s{fill:var(--bl)}
+#oyn{position:fixed;inset:0;background:#DCE9F7}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+
+/* Compact top bar */
+#tl{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}
+#tl>*{pointer-events:auto}
+.tl-l,.tl-r{display:flex;gap:8px;align-items:center}
+#tl a{color:var(--tx);display:flex;gap:6px;align-items:center;padding:7px 11px;font-size:13px;font-weight:600;border-radius:6px;white-space:nowrap}
+#top-stats{display:flex;align-items:center;gap:2px;padding:4px 6px;border-radius:6px}
+.ts-it{display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border-radius:4px;cursor:pointer;background:transparent;color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap}
+.ts-it:hover{background:rgba(24,24,27,.06)}
+.ts-it span{font-size:11px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.04em}
+.ts-it.bad b{color:var(--rd)}
+.ts-sep{width:1px;height:16px;background:var(--ln)}
+#xw{display:flex;align-items:center;gap:8px;padding:7px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+#xbw{width:54px;height:5px;background:rgba(24,24,27,.1);border-radius:3px;overflow:hidden}
+#xb{height:100%;background:var(--bl);width:0;transition:width .4s;border-radius:3px}
+#mu{padding:7px 9px!important;color:var(--tx)}
+
+/* Left icon rail + single collapsible drawer */
+#rail{position:absolute;left:12px;top:64px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.rail-btn{
+  position:relative;
+  width:52px;height:52px;
+  padding:4px;
+  flex-direction:column;
+  gap:2px;
+  border-radius:6px;
+  background:var(--gl);
+  border:1px solid var(--ln);
+  box-shadow:0 2px 10px rgba(24,24,27,.08);
+  color:var(--t2);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.rail-btn:hover{color:var(--tx);background:#fff}
+.rail-btn.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.rail-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--rd);border:1.5px solid #fff;display:none}
+.rail-dot.acc{background:var(--or)}
+.rail-dot.show{display:block}
+#drawer{
+  position:absolute;
+  left:74px;
+  top:64px;
+  width:288px;
+  max-height:calc(100vh - 136px);
+  display:flex;
+  flex-direction:column;
+  z-index:4;
+  transform:translateX(0);
+  opacity:1;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease;
+}
+#drawer.closed{transform:translateX(-16px);opacity:0;pointer-events:none}
+.dr-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.dr-hd b{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+#dr-close{background:transparent;color:var(--t2);padding:4px;border-radius:4px}
+#dr-close:hover{background:rgba(24,24,27,.07);color:var(--tx)}
+.dr-body{padding:12px;overflow-y:auto;flex:1}
+.pane{display:none}.pane.active{display:block}
+
+/* Building list inside drawer */
+#tb{display:flex;flex-direction:column;gap:4px}
+.bt{background:transparent;color:var(--tx);display:grid;grid-template-columns:34px 1fr auto;gap:1px 10px;text-align:left;padding:8px;border-radius:5px;align-items:center;font-weight:600;border:1px solid transparent}
+.bt i{grid-row:span 2;width:34px;height:34px;border-radius:5px;display:grid;place-items:center;background:var(--c);color:#fff}
+.bt span{font-size:11.5px;color:var(--t2);font-weight:400;grid-column:2/4;line-height:1.25}
+.bt em{font-style:normal;font-size:12px;color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.bt:hover{background:rgba(24,24,27,.05)}
+.bt.on{background:#fff;border-color:var(--c);box-shadow:0 1px 6px rgba(24,24,27,.08)}
+.bt.no{opacity:.45}
+
+/* Status need bars inside drawer */
+#hud{display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;gap:10px;align-items:center;padding:7px 9px;border-radius:5px;background:#fff;border:1px solid var(--ln)}
+.ch i{width:28px;height:28px;border-radius:5px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,white);color:var(--c)}
+.ch>div{flex:1;min-width:0}
+.ch-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}
+.ch-row span{color:var(--t2);font-weight:500}
+.ch-row b{font-weight:700;font-size:13px}
+.bar{height:4px;border-radius:2px;background:rgba(24,24,27,.08);margin-top:4px;overflow:hidden}
+.bar u{display:block;height:100%;border-radius:2px;transition:width .35s ease}
+.ch.bad .ch-row b{color:var(--rd)}
+.ch.bad i{animation:pl 1s infinite}@keyframes pl{50%{background:#FEE2E2}}
+#qb{font-size:12.5px;line-height:1.5;color:var(--tx)}
+#nw{display:flex;flex-direction:column;gap:6px;font-size:12px}
+#nw div{background:#fff;border:1px solid var(--ln);border-left:3px solid var(--bl);padding:6px 9px;border-radius:4px;color:var(--tx)}
+
+/* Advisor pane */
+#rp{font-size:12.5px;line-height:1.45;margin-bottom:8px;color:var(--tx)}
+#tip{background:rgba(29,78,86,.08);border-radius:4px;padding:8px 10px;margin:6px 0 10px;font-size:12px;line-height:1.45}
+#pir{width:100%;max-height:170px;display:block}
+.q p{font-size:13px;font-weight:500;margin:4px 0 8px;line-height:1.4}
+.q button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 11px;background:#fff;border:1px solid var(--ln);color:var(--tx);font-weight:500;font-size:13px}
+.q button:hover{border-color:var(--bl);background:#F3F7F7}
+#qa{margin-top:6px;font-size:12px;line-height:1.45}
+
+/* Bottom controls & notices */
+.pulse{animation:pb 1.2s infinite}@keyframes pb{50%{box-shadow:0 0 0 6px rgba(29,78,86,.28)}}
+#hint{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);padding:8px 14px;gap:8px;align-items:center;max-width:min(480px,90%);display:none;font-size:13px;z-index:4}
+#hint .ic{color:var(--or)}#hint b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--t2)}
+#nx{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:4}
+#nx button.pr{padding:11px 22px;font-size:14.5px;border-radius:6px;box-shadow:0 4px 14px rgba(29,78,86,.25)}
+#sel-pill{padding:8px 12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#sel-pill button{padding:2px;background:transparent;color:var(--t2);border-radius:4px}
+#sel-pill button:hover{background:rgba(24,24,27,.08);color:var(--tx)}
+#rot{position:absolute;right:12px;bottom:14px;display:flex;gap:5px;opacity:.85;transition:opacity .15s;z-index:4}
+#rot:hover{opacity:1}
+#rot button{background:var(--gl);border:1px solid var(--ln);color:var(--tx);padding:9px;box-shadow:0 2px 8px rgba(24,24,27,.07)}
+#fr{position:absolute;top:72px;left:50%;transform:translateX(-50%);z-index:6;font-size:14.5px;padding:11px 18px;animation:pb .6s infinite;border-radius:6px}
+#un{position:absolute;bottom:122px;left:50%;transform:translateX(-50%);z-index:5;padding:8px 14px;border-radius:6px}
+#tt{position:fixed;z-index:7;pointer-events:none;padding:9px 12px;max-width:240px;font-size:12.5px;border-radius:6px}
+#tt b{font-size:13px}.pill{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;margin-left:6px}
+#ts{position:absolute;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:6}
+.toast{padding:7px 14px;border-radius:6px;animation:ti .25s ease;white-space:nowrap;font-weight:600;font-size:12.5px;display:flex;gap:7px;align-items:center}
+@keyframes ti{from{transform:translateY(-10px);opacity:0}}
+.fl{position:absolute;font-weight:700;font-size:15px;pointer-events:none;animation:up 1.5s forwards;text-shadow:0 1px 3px #fff,0 0 8px #fff;white-space:nowrap;z-index:3}
+@keyframes up{to{transform:translateY(-54px);opacity:0}}
 #ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
-#intro,#dc{position:fixed;inset:0;background:rgba(15,41,66,.45);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}#intro .card,#dc .card{max-width:470px;box-shadow:0 12px 36px rgba(15,41,66,.2)}
-#intro li{margin:10px 0;display:flex;gap:12px;align-items:flex-start}#intro li i{flex:none;width:26px;height:26px;border-radius:4px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:13px}
-#son{padding:28px 20px;max-width:900px;margin:0 auto;height:100%;overflow:auto}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.k div{background:var(--bg);border:1px solid var(--ln);padding:12px;border-radius:6px}.k b{display:block;font-size:20px;font-weight:700}.k span{font-size:12px;color:var(--t2)}
-@media(max-width:800px){#tb{top:auto;bottom:130px;left:8px;right:8px;width:auto;flex-direction:row;overflow-x:auto}.bt{min-width:150px}#adv{top:auto;bottom:130px;right:8px;left:8px;width:auto;max-height:42%}#hint{bottom:70px}#rot{bottom:70px}#nw{display:none}#xw{max-width:150px}.ch{min-width:90px}}
+#intro,#dc{position:fixed;inset:0;background:rgba(24,24,27,.42);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+#intro .card,#dc .card{max-width:460px;box-shadow:0 16px 40px rgba(24,24,27,.2)}
+#intro li{margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+#intro li i{flex:none;width:25px;height:25px;border-radius:4px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:13px}
+#son{padding:32px 20px;max-width:900px;margin:0 auto;height:100%;overflow:auto}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.k div{background:var(--bg);border:1px solid var(--ln);padding:12px;border-radius:5px}
+.k b{display:block;font-size:19px;font-weight:700}.k span{font-size:12px;color:var(--t2)}
+@media(max-width:760px){
+  #top-stats{display:none}
+  #xw{padding:6px 8px}
+  #drawer{left:12px;right:12px;top:auto;bottom:70px;width:auto;max-height:54vh;transform:translateY(0)}
+  #drawer.closed{transform:translateY(16px)}
+  #rail{top:auto;bottom:14px;left:12px;flex-direction:row}
+  .rail-btn{width:46px;height:46px}
+  #nx{left:auto;right:12px;transform:none}
+  #rot{display:none}
+  #hint{bottom:76px;max-width:92%}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
@@ -88,14 +220,51 @@ select{font:15px inherit;font-family:inherit;padding:10px;border-radius:6px;bord
 <p class="n"><b>Gerçek:</b> 2024-2025 nüfus piramidi. <b>Model (varsayım):</b> ölüm hızları, doğurganlık dağılımı, iş gücü katılımı, bütçe, bina kapasiteleri, olay olasılıkları. ₺ değerleri sabit fiyatlı model değeridir.</p></div></div></div>
 
 <div id="oyn" class="hid"><canvas id="cv"></canvas><div id="ov"></div>
-<div id="tl"><a href="index.html" class="glass"><svg class="ic"><use href="#i-back"/></svg>Nüfus Atlası</a><div id="xw" class="glass"><span id="lvt"></span><div id="xbw"><div id="xb"></div></div></div><button id="mu" class="glass"></button></div>
-<div id="hud"></div><div id="ts"></div><div id="tb" class="glass"></div>
-<div id="adv" class="glass"><h3>Danışman</h3><div id="rp" class="n" style="margin:3px 0;font-size:12px"></div><div id="tip"></div><svg id="pir" viewBox="0 0 320 290" style="width:100%;max-height:160px"></svg><div class="n" style="font-size:11px">Dolu: bu yıl · çizgi: 2025 başlangıcı · <span style="color:#0369A1">■</span> erkek <span style="color:#B45309">■</span> kadın</div><h3>Görevler</h3><div id="qb" class="n" style="font-size:12px"></div><h3>Önce oku, sonra karar ver</h3><div class="q" id="qs"></div><div id="qa" class="n"></div></div>
+<div id="tl">
+  <div class="tl-l">
+    <a href="index.html" class="glass"><svg class="ic"><use href="#i-back"/></svg>Atlas</a>
+    <div id="top-stats" class="glass"></div>
+  </div>
+  <div class="tl-r">
+    <div id="xw" class="glass"><span id="lvt"></span><div id="xbw"><div id="xb"></div></div></div>
+    <button type="button" id="mu" class="glass" aria-label="Ses"></button>
+  </div>
+</div>
+<div id="ts"></div>
+<nav id="rail" aria-label="Oyun menüsü">
+  <button type="button" class="rail-btn" data-pane="build" title="Binalar"><svg class="ic"><use href="#i-home"/></svg>Binalar</button>
+  <button type="button" class="rail-btn" data-pane="stats" title="Durum ve Görevler"><svg class="ic"><use href="#i-target"/></svg>Durum<span class="rail-dot" id="dot-stats"></span></button>
+  <button type="button" class="rail-btn" data-pane="adv" title="Danışman ve Piramit"><svg class="ic"><use href="#i-bulb"/></svg>Danışman<span class="rail-dot acc" id="dot-adv"></span></button>
+</nav>
+<aside id="drawer" class="glass closed" aria-label="Yan menü">
+  <div class="dr-hd"><b id="dr-title">Binalar</b><button type="button" id="dr-close" aria-label="Menüyü kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="dr-body">
+    <div id="pane-build" class="pane active"><div id="tb"></div></div>
+    <div id="pane-stats" class="pane">
+      <h3>Şehir İhtiyaçları</h3><div id="hud"></div>
+      <h3>Görevler</h3><div id="qb" class="n"></div>
+      <h3>Son Olaylar</h3><div id="nw" class="n">Henüz olay yok.</div>
+    </div>
+    <div id="pane-adv" class="pane">
+      <div id="rp" class="n"></div>
+      <div id="tip"></div>
+      <svg id="pir" viewBox="0 0 320 290"></svg>
+      <div class="n" style="font-size:11px;margin:4px 0 10px">Dolu: bu yıl · çizgi: 2025 · <span style="color:#1D4E56">■</span> erkek <span style="color:#B45309">■</span> kadın</div>
+      <h3>Karar Sorusu</h3>
+      <div class="q" id="qs"></div>
+      <div id="qa" class="n"></div>
+    </div>
+  </div>
+</aside>
 <div id="tt" class="glass hid"></div><div id="hint" class="glass"></div>
-<button id="fr" class="dg hid"><svg class="ic"><use href="#i-flame"/></svg>Yangın! Söndür</button><button id="un" class="sc glass hid"><svg class="ic"><use href="#i-undo"/></svg>Geri al</button><div id="nw"></div>
-<div id="nx"><button class="sc" id="tg"><svg class="ic"><use href="#i-bulb"/></svg></button><button class="pr" id="ok"><svg class="ic"><use href="#i-ff"/></svg>Yeni yıl</button></div>
-<div id="rot"><button id="zi"><svg class="ic"><use href="#i-plus"/></svg></button><button id="zo"><svg class="ic"><use href="#i-minus"/></svg></button><button id="rl"><svg class="ic"><use href="#i-ccw"/></svg></button><button id="rr"><svg class="ic"><use href="#i-cw"/></svg></button></div>
-<div id="intro"><div class="card"><h1 style="font-size:28px">Hadi şehrini kuralım</h1><ol style="list-style:none;padding:0;margin:14px 0"><li><i style="background:#0369A1">1</i><span>Soldan bir <b>bina</b> seç.</span></li><li><i style="background:#15803D">2</i><span>Boş araziye tıkla. Halka <b style="color:#15803D">yeşilse</b> iyi, <b style="color:#B91C1C">kırmızıysa</b> kötü yerleşim: okulu ve evi fabrikadan uzak tut.</span></li><li><i style="background:#B45309">3</i><span><b>Yeni yıl</b>'a bas. Üstteki kutularda hangi ihtiyacın eksik olduğunu gör.</span></li></ol><p class="n">Binaların üstündeki altınları topla, yangına yetiş, görevleri yap, danışmanın sorusunu bil. Sürükle: kaydır · tekerlek: yakınlaştır.</p><button class="pr" id="ia">Anladım, başlayalım</button></div></div></div>
+<button type="button" id="fr" class="dg hid"><svg class="ic"><use href="#i-flame"/></svg>Yangın! Söndür</button>
+<button type="button" id="un" class="sc glass hid"><svg class="ic"><use href="#i-undo"/></svg>Geri al</button>
+<div id="nx">
+  <div id="sel-pill" class="glass hid"><span id="sel-txt"></span><button type="button" id="sel-clear" aria-label="Seçimi iptal et"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <button type="button" class="pr" id="ok"><svg class="ic"><use href="#i-ff"/></svg>Yeni yıl</button>
+</div>
+<div id="rot"><button type="button" id="zi" title="Yakınlaştır"><svg class="ic"><use href="#i-plus"/></svg></button><button type="button" id="zo" title="Uzaklaştır"><svg class="ic"><use href="#i-minus"/></svg></button><button type="button" id="rr" title="Döndür"><svg class="ic"><use href="#i-cw"/></svg></button></div>
+<div id="intro"><div class="card"><h1>Şehir Kurucu</h1><ol style="list-style:none;padding:0;margin:14px 0"><li><i style="background:#1D4E56">1</i><span>Soldaki <b>Binalar</b> menüsünü açıp bir bina seç.</span></li><li><i style="background:#15803D">2</i><span>Boş araziye tıkla. <b style="color:#15803D">Yeşil</b> iyi, <b style="color:#B91C1C">kırmızı</b> kötü yerleşimdir.</span></li><li><i style="background:#B45309">3</i><span>Hazır olunca <b>Yeni yıl</b>’a bas. Detaylar için <b>Durum</b> ve <b>Danışman</b>’ı aç.</span></li></ol><p class="n">Sürükle: kaydır · tekerlek: yakınlaştır · Esc: seçimi bırak.</p><button type="button" class="pr" id="ia">Anladım, başlayalım</button></div></div></div>
 <div id="dc" class="hid"><div class="card"><h2 id="dt"></h2><p id="dx"></p><div id="do"></div><p id="dl" class="n"></p></div></div>
 <div id="son" class="hid"><h1>Dönem bitti</h1><div class="card" id="sr" style="margin:14px 0"></div><button id="gn" class="pr hid" title="Sadece oyun sonuçları gönderilir, kişisel bilgi içermez">Sonucu ekibe gönder</button> <button id="csv" class="sc"><svg class="ic"><use href="#i-dl"/></svg>Oyun kaydı (CSV)</button> <button class="pr" onclick="location.reload()"><svg class="ic"><use href="#i-ccw"/></svg>Yeniden oyna</button> <a href="index.html" style="margin-left:10px">Nüfus Atlası'na dön</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -104,7 +273,7 @@ select{font:15px inherit;font-family:inherit;padding:10px;border-radius:6px;bord
 var H=window.HARITA_YENI||window.HARITA,D=window.VERI&&window.VERI.iller,$=function(i){return document.getElementById(i)};
 if(!H||!D||!window.THREE){document.body.innerHTML='<p style="padding:40px">harita.js, veri.js ve internet (Three.js) gerekli. oyun.html ile aynı klasörde olmalı.</p>';throw 0}
 var NS="http://www.w3.org/2000/svg",F=function(v,d){return v==null?"–":v.toLocaleString("tr-TR",{maximumFractionDigits:d||0})},cl=function(v,a,b){return Math.max(a,Math.min(b,v))},rnd=function(a){return a[Math.floor(Math.random()*a.length)]},ic=function(n){return'<svg class="ic"><use href="#i-'+n+'"/></svg>'};
-var FW=[0,0,0,.03,.12,.17,.17,.10,.03,.005],END=2045,S=null,sel="TR100",cur="h",hs=0,G=30,OF=14.5,dayT=0,lt=0,ty=0,nc=0,TG={x:0,z:0},zm=1;
+var FW=[0,0,0,.03,.12,.17,.17,.10,.03,.005],END=2045,S=null,sel="TR100",cur=null,hs=0,G=30,OF=14.5,dayT=0,lt=0,ty=0,nc=0,TG={x:0,z:0},zm=1;
 var R3,SC,CM,OC={},BL=[],SM=[],RG=[],CARS=[],CL=[],COINS=[],PP,PPD=[],FIRE=null,ang=Math.PI/4,tang=ang,shake=0,sunL,hemL,hov,clk,RC,MS,PLN,MC={},dr=null,mv=0,ptr={x:0,y:0},LP=null,utm=null,tpt=null,tpi=0,pend=null,lk="";
 var COARSE=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
 var LS={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}},MUTE=LS.g("nuMute")=="1",AC=null;
@@ -211,8 +380,27 @@ $("bas").classList.add("hid");$("oyn").classList.remove("hid");init3();var fr2=[
 var ty0=[],tj=[];for(var t in N0)for(var q=0;q<N0[t];q++)(t=="j"?tj:ty0).push(t);ty0.sort(function(){return Math.random()-.5});ty0=ty0.concat(tj);ty0.forEach(function(t,k){place(t,fr2[k][0],fr2[k][1],.3+k*.05)});
 refresh();S.u={h:C0.i/S.NE.h,e:C0.e/S.NE.e,s:C0.h/S.NE.s,j:J0/S.NE.j};buildDock();addQ();ui();hint();xpb()};
 $("ia").onclick=function(){$("intro").classList.add("hid");hs=1;hint();snd("o")};
-function buildDock(){var t=$("tb");t.innerHTML="";Object.keys(TY).forEach(function(k){var b=document.createElement("button");b.className="bt"+(k==cur?" on":"");b.dataset.k=k;b.style.setProperty("--c",BC[k]);b.title=TY[k].d;b.innerHTML="<i>"+ic(TY[k].ic)+"</i>"+TY[k].n+"<em>"+F(TY[k].c*S.R0*S.infl)+" ₺</em><span>"+TY[k].d+"</span>";b.onclick=function(){cur=cur==k?null:k;if(hs==1&&cur)hs=2;snd("o");lk="";buildDock();hint()};t.appendChild(b)})}
-function hint(){var h=$("hint");document.querySelectorAll(".bt").forEach(function(b){b.classList.toggle("pulse",hs==1)});$("ok").classList.toggle("pulse",hs==3);if(hs>=4)return;var m=["","1 · Soldan bir bina seç","2 · Parlayan boş araziye tıkla. Yeşil halka iyi yer, kırmızı kötü yer","3 · Hazır olunca Yeni yıl'a bas"][hs]||"";h.innerHTML=m?ic("bulb")+"<div>"+m+"</div>":"";h.style.display=m?"flex":"none"}
+var PANE_TITLES={build:"Binalar",stats:"Durum ve Görevler",adv:"Danışman ve Piramit"},curPane=null;
+function openPane(p){
+  var dr=$("drawer");
+  if(curPane===p&&!dr.classList.contains("closed")){closeDrawer();return}
+  curPane=p;
+  dr.classList.remove("closed");
+  $("dr-title").textContent=PANE_TITLES[p]||"Menü";
+  document.querySelectorAll(".rail-btn").forEach(function(b){b.classList.toggle("on",b.dataset.pane===p)});
+  document.querySelectorAll(".pane").forEach(function(el){el.classList.toggle("active",el.id==="pane-"+p)});
+  if(hs===1&&p==="build")hint();
+}
+function closeDrawer(){
+  curPane=null;
+  $("drawer").classList.add("closed");
+  document.querySelectorAll(".rail-btn").forEach(function(b){b.classList.remove("on")});
+}
+document.querySelectorAll(".rail-btn").forEach(function(b){b.onclick=function(){openPane(b.dataset.pane)}});
+$("dr-close").onclick=closeDrawer;
+$("sel-clear").onclick=function(){cur=null;lk="";buildDock();hint()};
+function buildDock(){var t=$("tb");t.innerHTML="";Object.keys(TY).forEach(function(k){var b=document.createElement("button");b.className="bt"+(k==cur?" on":"");b.dataset.k=k;b.style.setProperty("--c",BC[k]);b.title=TY[k].d;b.innerHTML="<i>"+ic(TY[k].ic)+"</i>"+TY[k].n+"<em>"+F(TY[k].c*S.R0*S.infl)+" ₺</em><span>"+TY[k].d+"</span>";b.onclick=function(){cur=cur==k?null:k;if(hs==1&&cur)hs=2;snd("o");lk="";buildDock();hint()};t.appendChild(b)});var sp=$("sel-pill");if(cur&&S){$("sel-txt").textContent=TY[cur].n+" · "+F(TY[cur].c*S.R0*S.infl)+" ₺";sp.classList.remove("hid")}else{sp.classList.add("hid")}}
+function hint(){var h=$("hint"),drClosed=$("drawer").classList.contains("closed");document.querySelectorAll(".bt").forEach(function(b){b.classList.toggle("pulse",hs==1&&!drClosed)});var bb=document.querySelector('.rail-btn[data-pane="build"]');if(bb)bb.classList.toggle("pulse",hs==1&&drClosed);$("ok").classList.toggle("pulse",hs==3);if(hs>=4)return;var m=["",drClosed?"1 · Soldaki Binalar menüsünü aç":"1 · Listeden bir bina seç","2 · Boş araziye tıkla (yeşil iyi, kırmızı kötü)","3 · Hazır olunca Yeni yıl'a bas"][hs]||"";h.innerHTML=m?ic("bulb")+"<div>"+m+"</div>":"";h.style.display=m?"flex":"none"}
 /* ipuçları */
 var TP=["Piramidin tabanı daralıyorsa doğan bebek sayısı düşüyor demektir. Okul ihtiyacı yıllar içinde azalır.","Piramidin tepesi kalınlaşıyorsa yaşlı payı artıyor. Hastane ve bakım ihtiyacı büyür.","Bağımlılık oranı çalışma çağındaki 100 kişiye düşen çocuk ve yaşlı sayısıdır. Yükselirse gelir ile gider arasındaki makas açılır.","Fabrikaları evlerden ve okullardan uzak, birbirine yakın kur: kümelenen fabrikalar daha verimli çalışır.","Binanın tabanındaki yeşil halka iyi yerleşim, kırmızı halka kötü yerleşim demek. Üzerine gelince nedenini okuyabilirsin.","Altınlara tıklayınca kasa dolar. Her biri binanın üstünde 25 saniye durur.","Her bina her yıl bakım parası ister. Yeni yıla geçmeden kasayı kontrol et.","Göç dalgası genç yetişkinleri getirir. Konut ve okulu önceden hazırla.","Danışmanın sorusunu üst üste doğru bil: seri bonusu gelirini artırır.","Kentsel dönüşüm kararı depremde yıkılacak bina sayısını yarıya indirir.","Doğum teşvikleri doğurganlığı çok az artırır. Nüfusu asıl göç ve yaşlanma belirler.","Fiyatlar her yıl %5,5 artıyor. İhtiyacı erkenden görüp yatırım yapmak daha ucuz.","Park mutluluğu ve cazibeyi artırır. Evlerin ve okulun yanına kur.","Kasa eksiye düşerse faiz işler ve halk tedirgin olur.","Yangında 10 saniyen var: kırmızı butona ya da alevin kendisine tıkla.","Yanlış yere bina koyduysan 6 saniye içinde Geri al'a basabilirsin."];
 function tipShow(h){var e=$("hint");e.innerHTML=ic("bulb")+"<div><b>İpucu</b>"+h+"</div>";e.style.display="flex";clearTimeout(tpt);tpt=setTimeout(function(){if(hs>=4)e.style.display="none"},11000)}
@@ -222,30 +410,36 @@ tipShow(a.length&&Math.random()<.7?rnd(a):TP[tpi++%TP.length])}setInterval(tipPi
 /* oyunlaştırma */
 var TT=["Muhtar adayı","Muhtar","Meclis üyesi","Belediye Başkanı","Büyükşehir Başkanı","Efsane Başkan"];
 function toast(m,c){var e=document.createElement("div");e.className="toast glass";e.innerHTML=m;if(c){e.style.background=c;e.style.color="#fff"}$("ts").appendChild(e);setTimeout(function(){e.remove()},3200)}
-function xpb(){var need=60+S.lv*45;$("xb").style.width=(S.xp/need*100)+"%";$("lvt").textContent="Seviye "+S.lv+" · "+TT[Math.min(S.lv-1,5)]}
+function xpb(){var need=60+S.lv*45;$("xb").style.width=(S.xp/need*100)+"%";$("lvt").textContent="Sv. "+S.lv;$("xw").title="Seviye "+S.lv+" · "+TT[Math.min(S.lv-1,5)]}
 function xp(n){S.xp+=n;var need=60+S.lv*45;while(S.xp>=need){S.xp-=need;S.lv++;S.money+=.10*S.R0;snd("u");toast(ic("star")+" Seviye "+S.lv+": "+TT[Math.min(S.lv-1,5)]+" (+"+F(.10*S.R0)+" ₺)");need=60+S.lv*45}xpb()}
 function bdg(id,t){if(S.bd[id])return;S.bd[id]=t;snd("u");toast(ic("trophy")+" Rozet: "+t);xp(25)}
-function news(t){S.news.unshift(t);S.news=S.news.slice(0,3);$("nw").innerHTML=S.news.map(function(x){return"<div>"+x+"</div>"}).reverse().join("")}
+function news(t){S.news.unshift(t);S.news=S.news.slice(0,4);$("nw").innerHTML=S.news.map(function(x){return"<div>"+x+"</div>"}).join("");toast(t)}
 /* değerlendirme */
 function cap(i){var u=S.u,N=S.NE;return{e:N.e*u.e/i.e5,h:N.s*u.s/(i.T-i.y+4*i.y),i:N.h*u.h/i.T}}
 function lab(i){var LF=i.W*.53,J=S.NE.j*S.u.j*S.prod;return{LF:LF,J:J,u:Math.max(0,1-J/LF)}}
 function satis(i){var c=cap(i),l=lab(i);return cl(100*(.2*cl(c.e,0,1)+.25*cl(c.h,0,1)+.2*cl(c.i,0,1)+.35*cl(1-l.u/.3,0,1))+Math.min(8,S.NE.p*2)-S.sp,0,100)}
-function chip(icn,col,val,lb,st,pct,title){return'<div class="ch'+(st=="b"?" bad":"")+'" style="--c:'+col+'" title="'+title+'"><i>'+ic(icn)+"</i><div><b>"+val+"</b><span>"+lb+"</span>"+(pct!=null?'<div class="bar"><u style="width:'+cl(pct,0,100)+"%;background:"+(st=="b"?"#B91C1C":st=="w"?"#B45309":col)+'"></u></div>':"")+"</div></div>"}
-function hud(){var i=ind(S.E,S.K),c=cap(i),l=lab(i),s=satis(i),st=function(v,a,b){return v<a?"b":v<b?"w":"ok"},h=[chip("cal","#334155",S.y,"Yıl","ok",null,"2045'te dönem biter"),chip("wallet","#0E7490",F(S.money)+" ₺","Kasa",S.money<0?"b":"ok",null,"Eksiye düşersen faiz işler"),chip("users","#0369A1",F(i.T),"Nüfus","ok",null,"Şehirdeki kişi sayısı"),
-chip("home",BC.h,"%"+F(c.i*100),"Konut",st(c.i,.7,.9),c.i*100,"Herkese ev var mı? Çözüm: Ev"),chip("school",BC.e,"%"+F(c.e*100),"Okul",st(c.e,.7,.9),c.e*100,"5-19 yaş çocuklara yer var mı? Çözüm: Okul"),chip("hospital",BC.s,"%"+F(c.h*100),"Sağlık",st(c.h,.7,.9),c.h*100,"Hastane kapasitesi, yaşlılar daha çok kullanır. Çözüm: Hastane"),
-chip("brief",BC.j,"%"+F(l.u*100,1),"İşsizlik",l.u>.15?"b":l.u>.1?"w":"ok",100-l.u*400,"Çalışma çağındaki işsiz oranı. Çözüm: Fabrika"),chip("smile","#15803D",F(s),"Mutluluk",s<45?"b":s<65?"w":"ok",s,"30 altı üç yıl sürerse seçimi kaybedersin")];
-$("hud").innerHTML=h.join("");S.cur=i;S.sc=s;S.red=h.filter(function(x){return x.indexOf("ch bad")>=0}).length;
+function chip(icn,col,val,lb,st,pct,title){return'<div class="ch'+(st=="b"?" bad":"")+'" style="--c:'+col+'" title="'+title+'"><i>'+ic(icn)+'</i><div><div class="ch-row"><span>'+lb+"</span><b>"+val+"</b></div>"+(pct!=null?'<div class="bar"><u style="width:'+cl(pct,0,100)+"%;background:"+(st=="b"?"#B91C1C":st=="w"?"#B45309":col)+'"></u></div>':"")+"</div></div>"}
+function hud(){var i=ind(S.E,S.K),c=cap(i),l=lab(i),s=satis(i),st=function(v,a,b){return v<a?"b":v<b?"w":"ok"};
+var top=[["Yıl",S.y,""],["Kasa",F(S.money)+" ₺",S.money<0?" bad":""],["Nüfus",F(i.T),""],["Mutluluk",F(s),s<45?" bad":""]];
+$("top-stats").innerHTML=top.map(function(x,j){return(j?'<i class="ts-sep"></i>':"")+'<button type="button" class="ts-it'+x[2]+'" onclick="openPane(\'stats\')"><span>'+x[0]+"</span><b>"+x[1]+"</b></button>"}).join("");
+var h=[
+chip("home",BC.h,"%"+F(c.i*100),"Konut",st(c.i,.7,.9),c.i*100,"Herkese ev var mı? Çözüm: Ev"),
+chip("school",BC.e,"%"+F(c.e*100),"Okul",st(c.e,.7,.9),c.e*100,"5-19 yaş çocuklara yer var mı? Çözüm: Okul"),
+chip("hospital",BC.s,"%"+F(c.h*100),"Sağlık",st(c.h,.7,.9),c.h*100,"Hastane kapasitesi. Çözüm: Hastane"),
+chip("brief",BC.j,"%"+F(l.u*100,1),"İşsizlik",l.u>.15?"b":l.u>.1?"w":"ok",100-l.u*400,"Çalışma çağındaki işsiz oranı. Çözüm: Fabrika")];
+$("hud").innerHTML=h.join("");S.cur=i;S.sc=s;S.red=h.filter(function(x){return x.indexOf("ch bad")>=0}).length+(S.money<0?1:0);
+var ds=$("dot-stats");if(ds)ds.classList.toggle("show",S.red>0);
 document.querySelectorAll(".bt").forEach(function(b){b.classList.toggle("no",S.money<TY[b.dataset.k].c*S.R0*S.infl)})}
 function pir(){var n=S.n,h=290/n,mx=0,svg="",L=D[S.kod].yas_gruplari;[S.E,S.K,S.E0,S.K0].forEach(function(A){A.forEach(function(v){mx=Math.max(mx,v)})});var sc=135/mx;
-for(var g=0;g<n;g++){var y=290-(g+1)*h,e=S.E[g]*sc,k=S.K[g]*sc,e0=S.E0[g]*sc,k0=S.K0[g]*sc;svg+='<rect x="'+(152-e)+'" y="'+(y+1)+'" width="'+e+'" height="'+(h-2)+'" rx="1" fill="#0369A1"/><rect x="168" y="'+(y+1)+'" width="'+k+'" height="'+(h-2)+'" rx="1" fill="#B45309"/><rect x="'+(152-e0)+'" y="'+(y+1)+'" width="'+e0+'" height="'+(h-2)+'" fill="none" stroke="#47627D" stroke-width=".7"/><rect x="168" y="'+(y+1)+'" width="'+k0+'" height="'+(h-2)+'" fill="none" stroke="#47627D" stroke-width=".7"/>';if(g%3==0)svg+='<text x="160" y="'+(y+h-2)+'" font-size="7" text-anchor="middle" fill="#47627D">'+L[g].replace(/ /g,"")+'</text>'}$("pir").innerHTML=svg}
+for(var g=0;g<n;g++){var y=290-(g+1)*h,e=S.E[g]*sc,k=S.K[g]*sc,e0=S.E0[g]*sc,k0=S.K0[g]*sc;svg+='<rect x="'+(152-e)+'" y="'+(y+1)+'" width="'+e+'" height="'+(h-2)+'" rx="1" fill="#1D4E56"/><rect x="168" y="'+(y+1)+'" width="'+k+'" height="'+(h-2)+'" rx="1" fill="#B45309"/><rect x="'+(152-e0)+'" y="'+(y+1)+'" width="'+e0+'" height="'+(h-2)+'" fill="none" stroke="#71717A" stroke-width=".7"/><rect x="168" y="'+(y+1)+'" width="'+k0+'" height="'+(h-2)+'" fill="none" stroke="#71717A" stroke-width=".7"/>';if(g%3==0)svg+='<text x="160" y="'+(y+h-2)+'" font-size="7" text-anchor="middle" fill="#52525B">'+L[g].replace(/ /g,"")+'</text>'}$("pir").innerHTML=svg}
 function soru(i){var P=S.pi;function yn(x,y,d){return Math.abs(x-y)<d?2:x>y?0:1}
 var A=[["Bağımlılık oranı geçen yıla göre nasıl değişti? ("+F(P.bag,1)+" → "+F(i.bag,1)+")",yn(i.bag,P.bag,.1),"Bağımlılık oranı (çocuk + yaşlı) / çalışma çağı. Çalışma çağı küçülür ya da yaşlılar çoğalırsa artar."],["Ortanca yaş geçen yıla göre nasıl değişti? ("+F(P.ort,1)+" → "+F(i.ort,1)+")",yn(i.ort,P.ort,.05),"Ortanca yaş nüfusu ikiye bölen yaştır; yaşlı payı arttıkça yükselir."],["Piramidin tabanı (0-4 yaş payı) geçen yıla göre nasıl değişti? (%"+F(P.p0,2)+" → %"+F(i.p0,2)+")",yn(i.p0,P.p0,.01),"Taban payı doğumlara ve diğer grupların büyümesine birlikte bağlıdır."]];
 var q=rnd(A);return{q:q[0],o:["Arttı","Azaldı","Aynı kaldı"],c:q[1],x:q[2]}}
 function tip(i){var P=S.pi,a=[];a.push(i.p0<P.p0-.005?"Piramidin tabanı (0-4 yaş) daralıyor: doğan bebek azalıyor.":i.p0>P.p0+.005?"Taban genişliyor: doğumlar artıyor.":"Taban hemen hemen aynı.");a.push("65+ payı %"+F(i.yas,1)+(i.yas>12?": tepe kalınlaşıyor, hastane ihtiyacı büyür.":": şehir hâlâ genç sayılır."));a.push("Çalışma çağındaki her 100 kişiye "+F(i.bag)+" çocuk ya da yaşlı düşüyor.");return a.join(" ")}
 function ui(){var i=ind(S.E,S.K);S.q=S.q||soru(i);var q=S.q;hud();pir();$("tip").innerHTML="<b>Bunu fark et:</b> "+tip(i);qbox();$("rp").innerHTML=S.rp+(S.ev?'<div style="border-left:3px solid #FF453A;padding-left:8px;margin:6px 0"><b>'+S.ev+"</b></div>":"");
 $("qs").innerHTML="<p style='margin:4px 0'>"+q.q+"</p>"+q.o.map(function(o,j){return'<button data-j="'+j+'">'+o+"</button>"}).join("");$("qa").textContent=S.ans!=null?S.ans:"Doğru bil: seri yap, gelir bonusu kazan."+(S.streak?" Seri: "+S.streak:"");
-[].forEach.call($("qs").querySelectorAll("button"),function(b){b.onclick=function(){if(S.ans!=null)return;var j=+b.dataset.j;S.ok=j==q.c;S.sel=q.o[j];S.asked++;if(S.ok){S.streak++;S.right++;snd("o");xp(10+S.streak*2);if(S.streak>=3)bdg("sr","Piramit okuru")}else{S.streak=0;snd("b")}S.ans=(S.ok?"Doğru. Seri: "+S.streak+". ":"Yanlış, doğrusu: "+q.o[q.c]+". ")+q.x;$("qa").textContent=S.ans}})}
-$("tg").onclick=function(){$("adv").classList.toggle("hid")};$("zi").onclick=function(){zm=cl(zm*1.25,.45,2.6)};$("zo").onclick=function(){zm=cl(zm*.8,.45,2.6)};$("rl").onclick=function(){tang-=Math.PI/2};$("rr").onclick=function(){tang+=Math.PI/2};
+[].forEach.call($("qs").querySelectorAll("button"),function(b){b.onclick=function(){if(S.ans!=null)return;var j=+b.dataset.j;S.ok=j==q.c;S.sel=q.o[j];S.asked++;if(S.ok){S.streak++;S.right++;snd("o");xp(10+S.streak*2);if(S.streak>=3)bdg("sr","Piramit okuru")}else{S.streak=0;snd("b")}S.ans=(S.ok?"Doğru. Seri: "+S.streak+". ":"Yanlış, doğrusu: "+q.o[q.c]+". ")+q.x;$("qa").textContent=S.ans;var da=$("dot-adv");if(da)da.classList.remove("show")}});var da=$("dot-adv");if(da)da.classList.toggle("show",S.ans==null)}
+if($("tg"))$("tg").onclick=function(){openPane("adv")};$("zi").onclick=function(){zm=cl(zm*1.25,.45,2.6)};$("zo").onclick=function(){zm=cl(zm*.8,.45,2.6)};if($("rl"))$("rl").onclick=function(){tang-=Math.PI/2};$("rr").onclick=function(){tang+=Math.PI/2};
 /* görevler, olaylar, kararlar */
 function addQ(){if(S.Q.length>=2)return;var k=rnd(["e","s","h","j","p"]);if(S.Q.some(function(q){return q.k==k}))return;S.Q.push({k:k,n:S.N[k]+(k=="p"?1:2),by:S.y+3,r:.10})}
 function qbox(){$("qb").innerHTML=S.Q.length?S.Q.map(function(q){return"• "+TY[q.k].n+" sayısını <b>"+q.n+"</b> yap ("+S.N[q.k]+" var), "+q.by+"'e kadar, ödül "+F(q.r*S.R0)+" ₺"}).join("<br>"):"Şu an talep yok."}
