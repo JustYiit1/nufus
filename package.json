@@ -1,0 +1,15 @@
+{
+  "name": "nufus-atlasi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Türkiye Nüfus Atlası ve Demografik Kent Simülasyonu",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -c server.js",
+    "lint": "node -c server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
