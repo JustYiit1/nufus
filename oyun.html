@@ -853,6 +853,58 @@ table.cmp th{
   table.cmp th,table.cmp td{padding:5px 7px!important}
   .sil-box{width:92px!important;height:66px!important}
 }
+/* === Collapsible single side menu overrides === */
+#top-kpi{display:inline-flex;align-items:center;gap:2px;background:rgba(248,247,244,.94);border:1px solid var(--line);border-radius:4px;padding:2px 4px;white-space:nowrap}
+.tk-it{display:inline-flex;align-items:baseline;gap:4px;padding:3px 8px;border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:600;border-radius:3px;cursor:pointer;font-variant-numeric:tabular-nums lining-nums}
+.tk-it:hover{background:rgba(24,24,27,.06)}
+.tk-it span{font-size:10.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tk-it.bad b{color:var(--bad)}
+.tk-sep{width:1px;height:14px;background:var(--line)}
+#rail{position:absolute;left:12px;top:60px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.rail-btn{position:relative;width:58px;height:54px;padding:4px 2px;flex-direction:column;gap:3px;border-radius:4px;background:rgba(248,247,244,.95);border:1px solid var(--line);box-shadow:0 2px 10px rgba(24,24,27,.08);color:var(--sec);font-size:10px;font-weight:600;letter-spacing:.01em}
+.rail-btn:hover{color:var(--ink);background:#fff}
+.rail-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rail-btn.pulse{animation:pb 1.2s infinite}
+@keyframes pb{50%{box-shadow:0 0 0 6px rgba(29,78,86,.26)}}
+.rail-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:1.5px solid #fff;display:none}
+.rail-dot.acc{background:var(--warn)}
+.rail-dot.show{display:block}
+#drawer{position:absolute;left:78px;top:60px;width:306px;max-height:calc(100vh - 130px);display:flex;flex-direction:column;z-index:4;background:rgba(248,247,244,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 26px rgba(24,24,27,.12);transform:translateX(0);opacity:1;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+#drawer.closed{transform:translateX(-14px);opacity:0;pointer-events:none}
+.dr-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dr-hd b{font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+#dr-close{background:transparent;color:var(--sec);padding:4px;border-radius:3px}
+#dr-close:hover{background:rgba(24,24,27,.07);color:var(--ink)}
+.dr-body{padding:12px;overflow-y:auto;flex:1}
+.pane{display:none}.pane.active{display:block}
+.pane h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 8px}
+.pane h3:first-child{margin-top:0}
+/* Flatten previously fixed floating panels inside drawer */
+#drawer #tb,#drawer #hud,#drawer #adv,#drawer #nw,#drawer #gis-bar,#drawer #gis-leg{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;max-height:none!important;border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important;overflow:visible!important;pointer-events:auto!important}
+#drawer #hud{display:flex!important;flex-direction:column!important;gap:7px!important}
+#drawer #hud .ch{width:100%;min-width:0;box-shadow:none;background:#fff;border:1px solid var(--line)}
+#drawer #tb{display:flex;flex-direction:column;gap:4px}
+#drawer #nw{display:flex;flex-direction:column;gap:6px}
+#drawer #nw div{box-shadow:none;background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);margin:0;padding:6px 9px}
+#drawer #gis-bar{display:flex!important;flex-direction:column!important;gap:6px!important}
+#drawer #gis-bar button{width:100%;border:1px solid var(--line)!important;border-radius:4px;padding:9px 12px;text-align:left;justify-content:flex-start;background:#fff}
+#drawer #gis-bar button.on{background:var(--acc);border-color:var(--acc)!important;color:#fff}
+#drawer #gis-leg{margin-top:12px!important;padding:10px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:4px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px}
+#drawer #gis-leg.hid{display:none!important}
+#sel-pill{padding:7px 11px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:4px}
+#sel-pill button{padding:2px;background:transparent;color:var(--sec);border-radius:3px}
+#sel-pill button:hover{background:rgba(24,24,27,.08);color:var(--ink)}
+#rot{opacity:.8;transition:opacity .15s}#rot:hover{opacity:1}
+#tl-title{display:none}
+@media(max-width:860px){
+  #top-kpi{display:none}
+  #rail{top:auto;bottom:14px;left:12px;flex-direction:row}
+  .rail-btn{width:48px;height:46px;font-size:9.5px}
+  #drawer{left:12px;right:12px;top:auto;bottom:70px;width:auto;max-height:54vh;transform:translateY(0)}
+  #drawer.closed{transform:translateY(14px)}
+  #nx{left:auto;right:12px;transform:none}
+  #rot{display:none}
+}
 </style>
 </head>
 <body>
@@ -885,6 +937,7 @@ table.cmp th{
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
   <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </defs></svg>
 
 <!-- Faz 1: Kurulum ve Senaryo Seçim Ekranı -->
@@ -946,13 +999,9 @@ table.cmp th{
   <div id="tl">
     <div class="tl-l">
       <button id="to-bas" class="tl-btn"><svg class="ic"><use href="#i-back"/></svg>İl Seçimi</button>
-      <a href="index.html" class="tl-btn">Nüfus Atlası</a>
-    </div>
-    <div id="tl-title">–</div>
-    <div id="gis-bar" role="group" aria-label="CBS Katmanı">
-      <button data-l="mimari" class="on">Mimari</button>
-      <button data-l="cevre">Çevre Etkisi</button>
-      <button data-l="erisim">Hizmet Erişimi</button>
+      <a href="index.html" class="tl-btn">Atlas</a>
+      <div id="tl-title">–</div>
+      <div id="top-kpi"></div>
     </div>
     <div class="tl-r">
       <div id="qol-wrap" title="Eğitim, sağlık ve bakım, konut, istihdam ve yeşil alan dengesinden hesaplanan yaşam kalitesi endeksi">
@@ -963,35 +1012,58 @@ table.cmp th{
       <button id="mu" class="tl-btn" title="Ses efektlerini aç/kapat" aria-label="Ses"></button>
     </div>
   </div>
-  <div id="gis-leg" class="surf hid"></div>
 
-  <div id="hud"></div>
   <div id="ts"></div>
-  <div id="tb" class="surf"></div>
+  <nav id="rail" aria-label="Simülasyon menüsü">
+    <button type="button" class="rail-btn" data-pane="build" title="Yapılar"><svg class="ic"><use href="#i-home"/></svg>Yapılar</button>
+    <button type="button" class="rail-btn" data-pane="stats" title="Göstergeler ve Olaylar"><svg class="ic"><use href="#i-scale"/></svg>Göstergeler<span class="rail-dot" id="dot-stats"></span></button>
+    <button type="button" class="rail-btn" data-pane="adv" title="Analiz ve Canlı Piramit"><svg class="ic"><use href="#i-bulb"/></svg>Analiz<span class="rail-dot acc" id="dot-adv"></span></button>
+    <button type="button" class="rail-btn" data-pane="gis" title="CBS Katmanları"><svg class="ic"><use href="#i-panel"/></svg>Katman</button>
+  </nav>
 
-  <div id="adv" class="surf">
-    <h3>Yıllık Demografik Bilanço</h3>
-    <div id="rp"></div>
-    <h3>Canlı Piramit (Dolu: Güncel · Çizgi: 2025)</h3>
-    <svg id="pir" viewBox="0 0 300 132"></svg>
-    <div class="pir-leg" style="margin:3px 0 2px">
-      <span><span class="sw" style="background:#8A9B9E"></span>Erkek <span class="sw" style="background:#1D4E56;margin-left:6px"></span>Kadın</span>
-      <span><span class="sw" style="background:transparent;border:1px solid #52525B"></span>2025</span>
+  <aside id="drawer" class="closed" aria-label="Yan menü">
+    <div class="dr-hd"><b id="dr-title">Yapılar</b><button type="button" id="dr-close" aria-label="Menüyü kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="dr-body">
+      <div id="pane-build" class="pane active"><div id="tb"></div></div>
+      <div id="pane-stats" class="pane">
+        <h3>Kent Göstergeleri</h3><div id="hud"></div>
+        <h3>Son Olaylar</h3><div id="nw" class="sec" style="font-size:12px">Henüz olay yok.</div>
+      </div>
+      <div id="pane-adv" class="pane">
+        <div id="adv">
+          <h3>Yıllık Demografik Bilanço</h3>
+          <div id="rp"></div>
+          <h3>Canlı Piramit (Dolu: Güncel · Çizgi: 2025)</h3>
+          <svg id="pir" viewBox="0 0 300 132"></svg>
+          <div class="pir-leg" style="margin:3px 0 2px">
+            <span><span class="sw" style="background:#8A9B9E"></span>Erkek <span class="sw" style="background:#1D4E56;margin-left:6px"></span>Kadın</span>
+            <span><span class="sw" style="background:transparent;border:1px solid #52525B"></span>2025</span>
+          </div>
+          <h3>Kalkınma Hedefleri</h3>
+          <div id="qb"></div>
+          <h3>Veri Okuma ve Politika Sorusu</h3>
+          <div id="qs"></div>
+          <div id="qa"></div>
+        </div>
+      </div>
+      <div id="pane-gis" class="pane">
+        <h3>CBS Katmanı</h3>
+        <div id="gis-bar" role="group" aria-label="CBS Katmanı">
+          <button data-l="mimari" class="on">Mimari</button>
+          <button data-l="cevre">Çevre Etkisi</button>
+          <button data-l="erisim">Hizmet Erişimi</button>
+        </div>
+        <div id="gis-leg" class="hid"></div>
+      </div>
     </div>
-    <h3>Kalkınma Hedefleri</h3>
-    <div id="qb"></div>
-    <h3>Veri Okuma ve Politika Sorusu</h3>
-    <div id="qs"></div>
-    <div id="qa"></div>
-  </div>
+  </aside>
 
   <div id="tt" class="surf hid"></div>
   <div id="hint" class="surf"></div>
   <button id="un" class="sc surf hid"><svg class="ic"><use href="#i-undo"/></svg>Geri al</button>
-  <div id="nw"></div>
 
   <div id="nx">
-    <button class="sc" id="tg" title="Sağ paneli göster/gizle" aria-label="Panel"><svg class="ic"><use href="#i-panel"/></svg></button>
+    <div id="sel-pill" class="surf hid"><span id="sel-txt"></span><button type="button" id="sel-clear" aria-label="Seçimi iptal et"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <button class="pr" id="ok"><svg class="ic"><use href="#i-ff"/></svg>Sonraki Yıl</button>
   </div>
 
@@ -1075,7 +1147,7 @@ function rampCol(t){
 var FW = [0, 0, 0, 0.03, 0.12, 0.17, 0.17, 0.10, 0.03, 0.005];
 var END = 2045;
 var G = 42, OF = 20.5;
-var S = null, sel = "TR100", cur = "h", hs = 0;
+var S = null, sel = "TR100", cur = null, hs = 0;
 var scnKey = "serbest", mapMetric = "ortanca_yas";
 var R3 = null, SC = null, CM = null, OC = {}, BL = [], SM = [], RG = [], CARS = [], CL = [];
 var PROV_GRP = null, GROUND_MAT = null, GROUND_TEX = null, BR_GRP = null;
@@ -2397,8 +2469,9 @@ $("go").onclick = function(){
   $("intro").classList.remove("hid");
   $("gis-leg").classList.add("hid");
   document.querySelectorAll("#gis-bar button").forEach(function(b){ b.classList.toggle("on", b.dataset.l === "mimari"); });
-  $("nw").innerHTML = "";
-  hs = 0; cur = "h"; shake = 0; lk = ""; pend = null;
+  $("nw").innerHTML = "Henüz olay yok.";
+  if (typeof closeDrawer === "function") closeDrawer();
+  hs = 0; cur = null; shake = 0; lk = ""; pend = null;
 
   init3();
 
@@ -2458,7 +2531,8 @@ $("to-bas").onclick = function(){
   clearScene();
   S = null;
   LP = null;
-  cur = "h"; shake = 0; lk = ""; pend = null;
+  cur = null; shake = 0; lk = ""; pend = null;
+  if (typeof closeDrawer === "function") closeDrawer();
   $("un").classList.add("hid");
   $("dc").classList.add("hid");
   $("adv").classList.remove("hid");
@@ -2476,6 +2550,27 @@ $("ia").onclick = function(){
   hint();
   snd("o");
 };
+
+var PANE_TITLES = {build: "Yapılar", stats: "Göstergeler ve Olaylar", adv: "Analiz ve Canlı Piramit", gis: "CBS Katmanları"}, curPane = null;
+function openPane(p){
+  var dr = $("drawer");
+  if (curPane === p && !dr.classList.contains("closed")) { closeDrawer(); return; }
+  curPane = p;
+  dr.classList.remove("closed");
+  $("dr-title").textContent = PANE_TITLES[p] || "Menü";
+  document.querySelectorAll(".rail-btn").forEach(function(b){ b.classList.toggle("on", b.dataset.pane === p); });
+  document.querySelectorAll(".pane").forEach(function(el){ el.classList.toggle("active", el.id === "pane-" + p); });
+  if (hs === 1 && p === "build") hint();
+}
+function closeDrawer(){
+  curPane = null;
+  var dr = $("drawer");
+  if (dr) dr.classList.add("closed");
+  document.querySelectorAll(".rail-btn").forEach(function(b){ b.classList.remove("on"); });
+}
+document.querySelectorAll(".rail-btn").forEach(function(b){ b.onclick = function(){ openPane(b.dataset.pane); }; });
+if ($("dr-close")) $("dr-close").onclick = closeDrawer;
+if ($("sel-clear")) $("sel-clear").onclick = function(){ cur = null; pend = null; lk = ""; buildDock(); hint(); };
 
 function buildDock(){
   var t = $("tb"); t.innerHTML = "";
@@ -2495,12 +2590,24 @@ function buildDock(){
     };
     t.appendChild(b);
   });
+  var sp = $("sel-pill");
+  if (sp) {
+    if (cur && S) {
+      $("sel-txt").textContent = TY[cur].n + " · " + F(TY[cur].c * S.R0 * S.infl * (cur === "h" ? S.hhCostMul : 1)) + " ₺";
+      sp.classList.remove("hid");
+    } else {
+      sp.classList.add("hid");
+    }
+  }
 }
 
 function hint(){
   var h = $("hint");
+  var drClosed = $("drawer") ? $("drawer").classList.contains("closed") : false;
+  var bb = document.querySelector('.rail-btn[data-pane="build"]');
+  if (bb) bb.classList.toggle("pulse", hs === 1 && drClosed);
   if (hs >= 4 || hs === 0) { h.style.display = "none"; return; }
-  var m = ["", "1 · Soldan bir yapı türü seçin", "2 · Boş parsele tıklayın (yeşil halka uyumlu, kırmızı uyumsuz)", "3 · Hazır olduğunuzda Sonraki Yıl düğmesine basın"][hs] || "";
+  var m = ["", drClosed ? "1 · Soldaki Yapılar menüsünü açın" : "1 · Listeden bir yapı türü seçin", "2 · Boş parsele tıklayın (yeşil halka uyumlu, kırmızı uyumsuz)", "3 · Hazır olduğunuzda Sonraki Yıl düğmesine basın"][hs] || "";
   h.innerHTML = m ? ic("bulb") + "<div>" + m + "</div>" : "";
   h.style.display = m ? "flex" : "none";
 }
@@ -2539,8 +2646,9 @@ function toast(m, col){
 }
 function news(t){
   S.news.unshift(t);
-  S.news = S.news.slice(0, 3);
-  $("nw").innerHTML = S.news.map(function(x){ return "<div>" + x + "</div>"; }).reverse().join("");
+  S.news = S.news.slice(0, 4);
+  $("nw").innerHTML = S.news.map(function(x){ return "<div>" + x + "</div>"; }).join("");
+  toast(t);
 }
 function markMilestone(id, label){
   if (S.bd[id]) return;
@@ -2589,6 +2697,13 @@ function hud(){
   $("hud").innerHTML = h.join("");
   S.cur = i; S.sc = s;
   S.red = h.filter(function(x){ return x.indexOf("ch bad") >= 0; }).length;
+  var tkEl = $("top-kpi");
+  if (tkEl) {
+    var topItems = [["Yıl", S.y, ""], ["Bütçe", F(S.money) + " ₺", S.money < 0 ? " bad" : ""], ["Nüfus", F(i.T), ""]];
+    tkEl.innerHTML = topItems.map(function(x, j){ return (j ? '<i class="tk-sep"></i>' : "") + '<button type="button" class="tk-it' + x[2] + '" onclick="openPane(\'stats\')"><span>' + x[0] + "</span><b>" + x[1] + "</b></button>"; }).join("");
+  }
+  var ds = $("dot-stats");
+  if (ds) ds.classList.toggle("show", S.red > 0);
   $("tl-title").textContent = D[S.kod].il_adi + " · " + SCN[S.scn].ad + " · " + S.y;
   $("qol-val").textContent = F(s);
   $("qol-fill").style.width = s + "%";
@@ -2680,9 +2795,11 @@ function ui(){
       ui();
     };
   });
+  var da = $("dot-adv");
+  if (da) da.classList.toggle("show", S.ans == null);
 }
 
-$("tg").onclick = function(){ $("adv").classList.toggle("hid"); };
+if ($("tg")) $("tg").onclick = function(){ openPane("adv"); };
 $("zi").onclick = function(){ zm = cl(zm * 1.25, 0.45, 2.6); };
 $("zo").onclick = function(){ zm = cl(zm * 0.8, 0.45, 2.6); };
 $("rl").onclick = function(){ tang -= Math.PI / 2; };
