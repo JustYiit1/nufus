@@ -6,6 +6,8 @@
 <title>Kent ve Politika Simülasyonu · Nüfus Atlası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -270,7 +272,13 @@ header.site-hd{
 }
 
 /* Faz 2: Simülasyon Ekranı (#oyn) */
-#oyn{position:fixed;inset:0;background:#E6ECEA}
+#oyn{
+  position:fixed;inset:0;background:#E6ECEA;
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cv:active{cursor:grabbing}
 #ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;z-index:1}
@@ -278,15 +286,16 @@ header.site-hd{
 #tl{
   position:absolute;
   top:0;left:0;right:0;
-  height:44px;
-  padding:0 12px;
+  height:calc(44px + var(--sat));
+  padding:var(--sat) calc(12px + var(--sar)) 0 calc(12px + var(--sal));
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:10px;
   background:var(--card);
   border-bottom:1px solid var(--line);
   z-index:4;
+  contain:layout style;
 }
 .tl-l,.tl-r{display:flex;align-items:center;gap:8px;flex:none}
 .tl-btn{
@@ -334,7 +343,7 @@ header.site-hd{
 #gis-leg{
   position:absolute;
   left:50%;
-  top:116px;
+  top:calc(116px + var(--sat));
   transform:translateX(-50%);
   padding:4px 10px;
   font-size:11.5px;
@@ -342,20 +351,23 @@ header.site-hd{
   z-index:3;
   display:flex;
   align-items:center;
-  gap:10px;
-  white-space:nowrap;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px 10px;
+  max-width:min(92vw,540px);
 }
 #gis-leg span i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(24,24,27,.15)}
 #qol-wrap{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:6px;
   font-size:12px;
   color:var(--sec);
   font-weight:500;
 }
+.qol-lbl-s{display:none}
 #qol-bar{
-  width:92px;
+  width:84px;
   height:7px;
   background:var(--surf);
   border:1px solid var(--line);
@@ -364,16 +376,18 @@ header.site-hd{
 }
 #qol-fill{height:100%;width:50%;background:var(--acc);transition:width .3s,background .3s}
 #qol-val{font-weight:700;color:var(--ink);min-width:26px;text-align:right}
-#mu{padding:5px 8px}
+#qol-wrap.crisis #qol-val{color:var(--bad)}
+#mu{padding:5px 8px;min-height:34px}
 
 #hud{
   position:absolute;
-  top:52px;left:10px;right:10px;
+  top:calc(52px + var(--sat));left:calc(10px + var(--sal));right:calc(10px + var(--sar));
   display:grid;
   grid-template-columns:repeat(8,minmax(0,1fr));
   gap:6px;
   pointer-events:none;
   z-index:3;
+  contain:layout style;
 }
 .ch{
   display:flex;
@@ -384,6 +398,7 @@ header.site-hd{
   background:var(--card);
   border:1px solid var(--line);
   box-shadow:0 1px 3px rgba(24,24,27,.05);
+  pointer-events:auto;
 }
 .ch i{
   width:24px;height:24px;
@@ -415,16 +430,17 @@ header.site-hd{
 
 #tb{
   position:absolute;
-  left:10px;
-  top:116px;
-  width:214px;
-  max-height:calc(100% - 178px);
+  left:calc(10px + var(--sal));
+  top:calc(116px + var(--sat));
+  width:218px;
+  max-height:calc(100% - 178px - var(--sat) - var(--sab));
   overflow-y:auto;
   padding:6px;
   display:flex;
   flex-direction:column;
   gap:3px;
   z-index:3;
+  contain:layout style;
 }
 .bt{
   background:transparent;
@@ -458,14 +474,43 @@ header.site-hd{
 /* Faz 3: Sağ Veri ve Politika Paneli (#adv) — 1280x800'de 3 cevap butonu görünür */
 #adv{
   position:absolute;
-  right:10px;
-  top:116px;
+  right:calc(10px + var(--sar));
+  top:calc(116px + var(--sat));
   width:320px;
-  max-height:calc(100% - 176px);
+  max-height:calc(100% - 176px - var(--sat) - var(--sab));
   overflow-y:auto;
   padding:10px 12px;
   z-index:3;
+  contain:layout style;
 }
+#bact{
+  position:absolute;
+  left:50%;
+  bottom:calc(62px + var(--sab));
+  transform:translateX(-50%);
+  width:min(440px,calc(100% - 20px));
+  padding:9px 11px;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:12px;
+  box-shadow:0 6px 20px rgba(24,24,27,.14);
+  contain:layout style;
+}
+.bact-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bact-hd b{font-size:13px;color:var(--ink)}
+.bact-meta{color:var(--sec);font-size:11.5px;line-height:1.35}
+.bact-btns{display:flex;flex-wrap:wrap;gap:6px}
+.bact-btns button{padding:6px 10px;font-size:12px;min-height:36px}
+.bact-del{border-color:#E5B4B4!important;color:var(--bad)!important;background:#FEF8F8!important}
+.bact-del:hover:not(:disabled){background:#FDECEC!important}
+#tg{position:relative}
+#tg .dot{
+  position:absolute;top:4px;right:4px;width:7px;height:7px;
+  border-radius:50%;background:var(--bad);display:none;
+}
+#tg.unread .dot{display:block}
 #adv h3{
   font-size:10.5px;
   margin:8px 0 4px;
@@ -516,7 +561,7 @@ header.site-hd{
 #hint{
   position:absolute;
   left:50%;
-  bottom:62px;
+  bottom:calc(62px + var(--sab));
   transform:translateX(-50%);
   padding:7px 12px;
   gap:8px;
@@ -529,18 +574,18 @@ header.site-hd{
 #nx{
   position:absolute;
   left:50%;
-  bottom:12px;
+  bottom:calc(12px + var(--sab));
   transform:translateX(-50%);
   display:flex;
   gap:6px;
   z-index:3;
 }
-#nx button{padding:9px 18px;font-size:13.5px}
+#nx button{padding:9px 18px;font-size:13.5px;min-height:40px}
 #nx .sc{padding:9px 12px}
 #rot{
   position:absolute;
   right:10px;
-  bottom:12px;
+  bottom:calc(12px + var(--sab));
   display:flex;
   gap:4px;
   z-index:3;
@@ -550,14 +595,16 @@ header.site-hd{
   border:1px solid var(--line);
   color:var(--ink);
   padding:8px;
+  min-width:38px;
+  min-height:38px;
 }
 #rot button:hover{background:var(--surf)}
 #nw{
   position:absolute;
   left:10px;
-  bottom:12px;
+  bottom:calc(12px + var(--sab));
   max-width:290px;
-  max-height:104px;
+  max-height:92px;
   overflow:hidden;
   font-size:11.5px;
   pointer-events:none;
@@ -568,25 +615,26 @@ header.site-hd{
   border:1px solid var(--line);
   border-left:3px solid var(--acc);
   margin-top:4px;
-  padding:5px 9px;
+  padding:4px 8px;
   border-radius:4px;
   color:var(--ink);
 }
 #un{
   position:absolute;
-  bottom:108px;
+  bottom:calc(108px + var(--sab));
   left:50%;
   transform:translateX(-50%);
-  z-index:4;
+  z-index:5;
   padding:7px 14px;
   font-size:12.5px;
+  min-height:38px;
 }
 #tt{
   position:fixed;
   z-index:6;
   pointer-events:none;
   padding:9px 11px;
-  max-width:240px;
+  max-width:min(260px,calc(100vw - 24px));
   font-size:12px;
   line-height:1.38;
 }
@@ -602,7 +650,7 @@ header.site-hd{
 }
 #ts{
   position:absolute;
-  top:150px;
+  top:calc(148px + var(--sat));
   left:50%;
   transform:translateX(-50%);
   display:flex;
@@ -610,17 +658,21 @@ header.site-hd{
   gap:5px;
   align-items:center;
   pointer-events:none;
-  z-index:5;
+  z-index:6;
+  max-width:min(92vw,460px);
 }
 .toast{
   padding:7px 12px;
   border-radius:4px;
   font-weight:600;
-  font-size:12.5px;
+  font-size:12px;
+  line-height:1.35;
   display:flex;
   gap:7px;
   align-items:center;
-  white-space:nowrap;
+  white-space:normal;
+  text-align:center;
+  max-width:100%;
 }
 
 /* Modallar */
@@ -753,8 +805,14 @@ table.cmp th{
 }
 .sil-box svg{width:100%;height:100%;display:block}
 .geo-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;flex:1;font-size:12.5px}
-.geo-meta span{display:block;font-size:11px;color:var(--muted)}
+.geo-meta span{display:block;font-size:11px;color:var(--sec)}
 .geo-meta b{color:var(--ink);font-weight:600}
+.grade-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;height:44px;padding:0 10px;
+  border-radius:4px;background:var(--acc);color:#fff;
+  font:700 20px/1 var(--font);flex:none;
+}
 .inv-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -786,72 +844,161 @@ table.cmp th{
 .dec-list li{padding:4px 0;border-bottom:1px dashed var(--line)}
 .dec-list b{color:var(--ink)}
 
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
 @media(max-width:1100px){
   #hud{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #tb,#adv{top:164px;max-height:calc(100% - 224px)}
-  #gis-leg{top:162px}
-  #ts{top:196px}
+  #tb,#adv{top:calc(168px + var(--sat));max-height:calc(100% - 234px - var(--sat) - var(--sab))}
+  #gis-leg{top:calc(168px + var(--sat))}
+  #ts{top:calc(204px + var(--sat))}
+  #nw{left:236px;bottom:calc(12px + var(--sab));max-width:240px;max-height:56px;overflow:hidden}
 }
 @media(max-width:860px){
   #scn-grid{grid-template-columns:1fr 1fr}
   .gr,.charts2,.dec-list{grid-template-columns:1fr}
   .k4,.geo-meta,.inv-grid{grid-template-columns:1fr 1fr}
   .son-geo{flex-direction:column;align-items:flex-start}
-  #gis-bar button{padding:4px 6px;font-size:10.5px}
+  #gis-bar button{padding:6px 7px;font-size:10.5px;min-height:30px}
   #tl-title{display:none}
-  #gis-leg{display:none!important}
+  .qol-lbl{display:none}
+  .qol-lbl-s{display:inline;font-weight:700;font-size:11px;color:var(--sec)}
+  #qol-bar{width:46px}
+  #gis-leg{
+    top:calc(168px + var(--sat));
+    padding:3px 8px;
+    font-size:10.5px;
+    gap:4px 8px;
+  }
   #tb{
-    top:auto;bottom:60px;left:8px;right:8px;
-    width:auto;max-height:74px;
-    flex-direction:row;overflow-x:auto;
+    top:auto;bottom:calc(60px + var(--sab));left:8px;right:8px;
+    width:auto;max-height:66px;
+    flex-direction:row;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    padding:5px;gap:5px;
   }
-  .bt{min-width:154px}
+  .bt{
+    min-width:146px;flex:none;scroll-snap-align:start;
+    padding:6px 7px;grid-template-columns:26px 1fr;gap:1px 6px;
+    height:54px;overflow:hidden;
+  }
+  .bt i{width:26px;height:26px}
+  .bt em{grid-column:2;font-size:10.5px;color:var(--sec);text-align:left}
+  .bt span{display:none}
   #adv{
-    top:auto;bottom:142px;right:8px;left:8px;
-    width:auto;max-height:36%;
+    top:auto;bottom:calc(134px + var(--sab));right:8px;left:8px;
+    width:auto;max-height:42%;
+    z-index:5;
   }
-  #hint,#un{bottom:146px}
-  #nx{left:8px;transform:none;bottom:10px}
-  #nx button{padding:8px 12px;font-size:12.5px}
-  #rot{bottom:10px;right:8px;gap:3px}
-  #rot button{padding:7px}
-  #nw,#qol-wrap{display:none}
+  #bact{bottom:calc(134px + var(--sab));width:calc(100% - 16px)}
+  #hint{
+    top:calc(168px + var(--sat));bottom:auto;
+    max-width:calc(100% - 16px);padding:5px 10px;font-size:11px;
+  }
+  #un{bottom:calc(134px + var(--sab));right:8px;left:auto;transform:none;padding:6px 10px;font-size:11.5px;z-index:6}
+  #nx{left:8px;transform:none;bottom:calc(10px + var(--sab))}
+  #nx button{padding:8px 11px;font-size:12px;min-height:40px}
+  #rot{bottom:calc(10px + var(--sab));right:8px;gap:3px}
+  #rot button{padding:7px;min-width:38px;min-height:38px}
+  #nw{display:none}
 }
 @media(max-width:520px){
   #scn-grid{grid-template-columns:1fr}
   #hud{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  .ch{padding:4px 6px}
+  .ch{padding:4px 6px;gap:5px}
+  .ch i{width:20px;height:20px}
   .ch b{font-size:12px}
   .ch span{font-size:10px}
   .tl-l a.tl-btn{display:none}
-  #tl{padding:0 6px;gap:6px}
-  #gis-bar button{padding:4px 5px;font-size:10px}
-  #adv{max-height:30%}
+  #tl{padding:var(--sat) 6px 0;gap:5px}
+  #to-bas{padding:5px 7px;font-size:11.5px}
+  #gis-bar button{padding:5px 5px;font-size:9.8px}
+  #qol-bar{display:none}
+  #gis-leg{top:calc(234px + var(--sat))}
+  #hint{top:calc(234px + var(--sat))}
+  #ts{top:calc(244px + var(--sat))}
+  #adv{max-height:40%}
   #minfo{margin-left:0;width:100%}
 }
+@media(max-height:500px) and (orientation:landscape){
+  #tl{height:calc(36px + var(--sat));padding:var(--sat) calc(8px + var(--sar)) 0 calc(8px + var(--sal));gap:6px}
+  #tl-title{display:none}
+  .qol-lbl{display:none}
+  .qol-lbl-s{display:inline;font-weight:700;font-size:10.5px;color:var(--sec)}
+  #qol-bar{width:40px}
+  #hud{
+    top:calc(40px + var(--sat));left:calc(68px + var(--sal));right:calc(6px + var(--sar));
+    grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;
+  }
+  .ch{padding:3px 4px;gap:3px}
+  .ch i{display:none}
+  .ch b{font-size:11px}
+  .ch span{font-size:9px}
+  .ch .bar{display:none}
+  #tb{
+    top:calc(40px + var(--sat));bottom:calc(6px + var(--sab));left:calc(6px + var(--sal));right:auto;
+    width:56px;max-height:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:4px;gap:3px;
+  }
+  .bt{min-width:0;width:100%;height:auto;padding:4px 2px;grid-template-columns:1fr;justify-items:center;gap:1px;text-align:center}
+  .bt i{grid-row:auto;width:24px;height:24px}
+  .bt em{grid-column:1;font-size:8.5px;white-space:nowrap}
+  .bt span{display:none}
+  .bt{font-size:0}
+  #adv{
+    top:calc(82px + var(--sat));bottom:calc(52px + var(--sab));right:calc(6px + var(--sar));left:auto;
+    width:min(310px,46vw);max-height:none;
+  }
+  #bact{bottom:calc(52px + var(--sab));left:calc(68px + var(--sal));transform:none;width:min(360px,calc(100% - 140px - var(--sal) - var(--sar)))}
+  #gis-leg{top:calc(82px + var(--sat));left:calc(50% + 28px)}
+  #hint{top:calc(82px + var(--sat));bottom:auto;left:calc(50% + 28px)}
+  #ts{top:calc(86px + var(--sat));left:calc(50% + 28px)}
+  #nx{left:calc(68px + var(--sal));bottom:calc(6px + var(--sab));transform:none}
+  #nx button{padding:6px 10px;font-size:11.5px;min-height:34px}
+  #rot{right:calc(6px + var(--sar));bottom:calc(6px + var(--sab));gap:3px}
+  #rot button{padding:5px;min-width:34px;min-height:34px}
+  #un{bottom:calc(48px + var(--sab));right:calc(6px + var(--sar));left:auto;transform:none;padding:5px 9px;font-size:11px}
+  #nw{display:none}
+}
 @media print{
-  @page{size:A4 portrait;margin:10mm}
+  @page{size:A4 portrait;margin:8mm}
   html,body,#son{
     height:auto!important;
     overflow:visible!important;
     background:#fff!important;
     padding:0!important;
     color:#18181B!important;
+    font-size:10px!important;
+    line-height:1.3!important;
     -webkit-print-color-adjust:exact!important;
     print-color-adjust:exact!important;
   }
   #bas,#oyn,#dc,#intro,.son-acts{display:none!important}
   .son-wrap{max-width:100%!important}
   .card{border:0!important;padding:0!important;box-shadow:none!important}
-  h3{break-after:avoid}
-  table.cmp,.dec-list,.chart-box,.son-geo,.k4 div,.inv-it{break-inside:avoid;box-shadow:none!important}
-  .charts2{grid-template-columns:1fr 1fr!important;gap:10px!important}
-  .k4{grid-template-columns:repeat(4,1fr)!important}
-  .geo-meta{grid-template-columns:repeat(4,1fr)!important}
-  .inv-grid{grid-template-columns:repeat(4,1fr)!important}
-  table.cmp{font-size:11px!important;min-width:0!important}
-  table.cmp th,table.cmp td{padding:5px 7px!important}
-  .sil-box{width:92px!important;height:66px!important}
+  h2{font-size:15px!important}
+  h3{font-size:8.5px!important;margin:6px 0 3px!important;break-after:avoid}
+  .son-hd{padding-bottom:6px!important;margin-bottom:7px!important}
+  .son-geo{padding:7px 9px!important;gap:10px!important;margin-bottom:7px!important;break-inside:avoid}
+  .sil-box{width:76px!important;height:52px!important;padding:3px!important}
+  .geo-meta{grid-template-columns:repeat(4,1fr)!important;gap:4px 8px!important;font-size:9.5px!important}
+  .geo-meta span{font-size:8.5px!important}
+  .grade-badge{min-width:34px!important;height:34px!important;font-size:15px!important}
+  .k4{grid-template-columns:repeat(4,1fr)!important;gap:6px!important;margin-bottom:7px!important}
+  .k4 div{padding:5px 7px!important;break-inside:avoid}
+  .k4 b{font-size:13.5px!important}
+  .k4 span{font-size:8.5px!important}
+  .tbl-wrap{margin:2px 0 7px!important;overflow:visible!important}
+  table.cmp{font-size:9.5px!important;min-width:0!important;break-inside:avoid}
+  table.cmp th,table.cmp td{padding:3px 5px!important}
+  .charts2{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-bottom:7px!important}
+  .chart-box{padding:6px 7px!important;break-inside:avoid;box-shadow:none!important}
+  .chart-box svg{max-height:118px!important;width:100%!important}
+  .pir-leg{font-size:8.2px!important;margin:2px 0 0!important}
+  .inv-grid{grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:2px 0 6px!important}
+  .inv-it{padding:3px 6px!important;font-size:9px!important;break-inside:avoid}
+  .dec-list{grid-template-columns:1fr 1fr!important;gap:1px 10px!important;margin:2px 0 6px!important;font-size:8.5px!important;break-inside:auto}
+  .dec-list li{padding:2px 0!important}
+  .sec,.muted{font-size:8.5px!important;line-height:1.3!important}
 }
 </style>
 </head>
@@ -946,18 +1093,18 @@ table.cmp th{
   <div id="tl">
     <div class="tl-l">
       <button id="to-bas" class="tl-btn"><svg class="ic"><use href="#i-back"/></svg>İl Seçimi</button>
-      <a href="index.html" class="tl-btn">Nüfus Atlası</a>
+      <a href="index.html" id="oyn-atlas" class="tl-btn">Nüfus Atlası</a>
     </div>
     <div id="tl-title">–</div>
     <div id="gis-bar" role="group" aria-label="CBS Katmanı">
-      <button data-l="mimari" class="on">Mimari</button>
-      <button data-l="cevre">Çevre Etkisi</button>
-      <button data-l="erisim">Hizmet Erişimi</button>
+      <button data-l="mimari" class="on" aria-pressed="true">Mimari</button>
+      <button data-l="cevre" aria-pressed="false">Çevre Etkisi</button>
+      <button data-l="erisim" aria-pressed="false">Hizmet Erişimi</button>
     </div>
     <div class="tl-r">
       <div id="qol-wrap" title="Eğitim, sağlık ve bakım, konut, istihdam ve yeşil alan dengesinden hesaplanan yaşam kalitesi endeksi">
-        <span>Yaşam Kalitesi</span>
-        <div id="qol-bar"><div id="qol-fill"></div></div>
+        <span class="qol-lbl">Yaşam Kalitesi</span><span class="qol-lbl-s">YK</span>
+        <div id="qol-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div id="qol-fill"></div></div>
         <span id="qol-val">–</span>
       </div>
       <button id="mu" class="tl-btn" title="Ses efektlerini aç/kapat" aria-label="Ses"></button>
@@ -966,7 +1113,7 @@ table.cmp th{
   <div id="gis-leg" class="surf hid"></div>
 
   <div id="hud"></div>
-  <div id="ts"></div>
+  <div id="ts" aria-live="polite"></div>
   <div id="tb" class="surf"></div>
 
   <div id="adv" class="surf">
@@ -982,16 +1129,17 @@ table.cmp th{
     <div id="qb"></div>
     <h3>Veri Okuma ve Politika Sorusu</h3>
     <div id="qs"></div>
-    <div id="qa"></div>
+    <div id="qa" aria-live="polite"></div>
   </div>
 
+  <div id="bact" class="surf hid" role="region" aria-label="Seçili yapı işlemleri"></div>
   <div id="tt" class="surf hid"></div>
   <div id="hint" class="surf"></div>
   <button id="un" class="sc surf hid"><svg class="ic"><use href="#i-undo"/></svg>Geri al</button>
-  <div id="nw"></div>
+  <div id="nw" aria-live="polite"></div>
 
   <div id="nx">
-    <button class="sc" id="tg" title="Sağ paneli göster/gizle" aria-label="Panel"><svg class="ic"><use href="#i-panel"/></svg></button>
+    <button class="sc" id="tg" title="Analiz ve soru panelini göster/gizle" aria-label="Analiz ve Soru Paneli"><svg class="ic"><use href="#i-panel"/></svg><span class="nx-lbl">Analiz</span><span class="dot"></span></button>
     <button class="pr" id="ok"><svg class="ic"><use href="#i-ff"/></svg>Sonraki Yıl</button>
   </div>
 
@@ -1002,14 +1150,14 @@ table.cmp th{
     <button id="rr" title="Sağa döndür (E)" aria-label="Sağa döndür"><svg class="ic"><use href="#i-cw"/></svg></button>
   </div>
 
-  <div id="intro">
+  <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
     <div class="card">
-      <h2>Simülasyon Yönergesi</h2>
+      <h2 id="intro-h">Simülasyon Yönergesi</h2>
       <p class="sec" style="margin:6px 0 0">Seçtiğiniz ilin gerçek 2025 TÜİK yaş yapısını 2045 yılına kadar kentsel yatırım ve politika kararlarıyla yöneteceksiniz.</p>
       <ol>
-        <li><i>1</i><span><b>Arazi ve Yerleşim:</b> Soldan bir yapı seçip boş parsele yerleştirin. Yeşil halka uyumlu, kırmızı halka uyumsuz komşuluğu gösterir (sanayi tesislerini konut, okul ve sağlık yapılarından uzak tutun).</span></li>
-        <li><i>2</i><span><b>Demografik Denge:</b> Üst çubuktaki konut, eğitim, sağlık ve bakım, işsizlik ile bağımlılık oranı göstergelerini takip edin.</span></li>
-        <li><i>3</i><span><b>Veri Okuma ve Planlama:</b> Sağ paneldeki canlı piramit ve bilanço sorusunu yanıtlayıp <b>Sonraki Yıl</b> ile dönemi ilerletin. Dönem sonunda müdahalesiz baz projeksiyonla karşılaştırmalı rapor üretilir.</span></li>
+        <li><i>1</i><span><b>İnşa, Yükseltme ve Yıkım:</b> Yapı seçip boş parsele yerleştirin (1–8 kısayolları). Mevcut binaya tıklayarak <b>kapasite yükseltebilir</b> veya <b>%35 iadeyle yıkabilirsiniz</b>. Yeşil halka uyumlu, kırmızı altıgen uyumsuz komşuluktur.</span></li>
+        <li><i>2</i><span><b>Demografik ve Mali Denge:</b> Yaşam Kalitesi üst üste 3 yıl <b>30'un altına</b> düşerse dönem krizle sonlanır. Mali değerler sabit fiyatlı göreli <b>bütçe birimi (br)</b> cinsindendir.</span></li>
+        <li><i>3</i><span><b>Kontroller:</b> Kaydırma (sürükle / WASD), döndürme (Q/E), yakınlaştırma (tekerlek veya iki parmak), geri al (Ctrl+Z). Sağ paneldeki veri okuma sorusu yıllık verimlilik bonusu sağlar.</span></li>
       </ol>
       <button class="pr" id="ia" style="width:100%">Simülasyona Başla</button>
     </div>
@@ -1017,7 +1165,7 @@ table.cmp th{
 </div>
 
 <!-- Politika Karar Penceresi -->
-<div id="dc" class="hid">
+<div id="dc" class="hid" role="dialog" aria-modal="true" aria-labelledby="dt">
   <div class="card">
     <h3 style="margin-bottom:4px">Belediye Meclisi · Politika Kararı</h3>
     <h2 id="dt"></h2>
@@ -1035,8 +1183,8 @@ table.cmp th{
       <button id="prt" class="pr"><svg class="ic"><use href="#i-dl"/></svg>Jüri Raporu Yazdır / PDF</button>
       <button id="gn" class="sc hid" title="Yalnızca anonim simülasyon göstergeleri kaydedilir">Sonucu Veritabanına Kaydet</button>
       <button id="csv" class="sc"><svg class="ic"><use href="#i-dl"/></svg>Simülasyon Kaydını İndir (CSV)</button>
-      <button class="sc" onclick="location.reload()"><svg class="ic"><use href="#i-ccw"/></svg>Yeni İl / Senaryo Seç</button>
-      <a href="index.html" class="back-link"><svg class="ic"><use href="#i-back"/></svg>Nüfus Atlası'na Dön</a>
+      <button class="sc" id="son-reset"><svg class="ic"><use href="#i-ccw"/></svg>Yeni İl / Senaryo Seç</button>
+      <a href="index.html" class="back-link"><svg class="ic"><use href="#i-back"/></svg>Nüfus Atlasına Dön</a>
     </div>
   </div>
 </div>
@@ -1078,13 +1226,19 @@ var G = 42, OF = 20.5;
 var S = null, sel = "TR100", cur = "h", hs = 0;
 var scnKey = "serbest", mapMetric = "ortanca_yas";
 var R3 = null, SC = null, CM = null, OC = {}, BL = [], SM = [], RG = [], CARS = [], CL = [];
-var PROV_GRP = null, GROUND_MAT = null, GROUND_TEX = null, BR_GRP = null;
-var TILE = {}, ROAD_SEGS = [], PROV = null;
-var PP = null, PPD = [], ang = Math.PI / 4, tang = ang, shake = 0, ty = 0;
+var PROV_GRP = null, GROUND_MAT = null, GROUND_TEX = null, GROUND_CANVAS = null, ROAD_CANVAS = null, BR_GRP = null;
+var TILE = {}, ROAD_SEGS = [], PROV = null, GRID = new Array(G * G);
+var PP = null, PPD = [], CARS_IM = null, CL_IM = null, CLD = [], SM_IM = null, SM_MAX = 240;
+var VTX_MAT = null, MK_OK_GEO = null, MK_BAD_GEO = null, MK_OK_MAT = null, MK_BAD_MAT = null, RF_GEO = null, RF_MAT = null, RING_GEO = null;
+var BLD_GEO_CACHE = {}, FAC_GEO_CACHE = {}, WT_CACHE = {}, SHARED_3D = typeof Set !== "undefined" ? new Set() : null;
+var _M4 = null, _Q = null, _V3 = null, _S3 = null, _EU = null, shadowDirty = true, pointerDirty = false, lastPopGrow = -999, HUD_NODES = null;
+var ang = Math.PI / 4, tang = ang, shake = 0, ty = 0;
 var TG = {x: 0, z: 0}, zm = 1, rafId = 0, sceneReady = false;
 var hov = null, clk = null, RC = null, MS = null, PLN = null, MC = {}, dr = null, mv = 0;
+var ptrs = {}, pinchUsed = false, pinchDist = 0, selB = null;
 var LP = null, utm = null, tpt = null, tpi = 0, pend = null, lk = "", tipTimer = null, decTimer = null;
 var COARSE = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches);
+var REDUCED_MOTION = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 /* 81 İl TÜİK + AFAD + Coğrafya Tablosu (data/NIP_HANEHALKI_BUYUKLUK, NIP_BINA_KAT_SAYISI, NIP_BINA_INSA_YILI, harita.js) */
 var TR_HH = 3.07;
@@ -1154,17 +1308,50 @@ function buildProvData(kod){
       if (pipPoly(geo.polys[zi], sv.x, sv.y)) { zone = zi; break; }
     }
     var inP = zone >= 0, rd = inP && (i % 5 === 4 || j % 5 === 4);
-    tiles[i + "_" + j] = {i: i, j: j, zone: zone, inProv: inP, road: rd, coast: false, steep: false};
+    tiles[i + "_" + j] = {i: i, j: j, zone: zone, inProv: inP, road: rd, coast: false, steep: false, island: false};
     if (inP && !rd) {
       zoneCnt[zone] = (zoneCnt[zone] || 0) + 1;
       buildable.push(tiles[i + "_" + j]);
     }
   }
-  /* Kıyı ve eğimli arazi tespiti */
-  var dirs = [[-1,0],[1,0],[0,-1],[0,1]], fs = FOREIGN_SEA[kod];
+  /* Çok yakalı (boğazlı) iller: >=25 inşa edilebilir parselli en büyük 2 parça */
+  var majorZones = Object.keys(zoneCnt).map(function(z){ return {z: +z, n: zoneCnt[z]}; }).sort(function(a, b){ return b.n - a.n; });
+  var mainZ = majorZones.length ? majorZones[0].z : 0;
+  var altZ = (majorZones.length > 1 && majorZones[1].n >= 25) ? majorZones[1].z : -1;
+  var multiZone = altZ >= 0;
+  /* Ana veya ikinci yaka dışındaki küçük adacıkları yapılaşmaya kapat */
+  for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
+    var t0 = tiles[i + "_" + j];
+    if (t0.inProv && t0.zone !== mainZ && (!multiZone || t0.zone !== altZ)) t0.island = true;
+  }
+  /* 4-komşuluk BFS ile yolsuz kopuk cep parselleri kapat (TRA21, TR221, TR903, TR421, TR823 vb.) */
+  var dirs = [[-1,0],[1,0],[0,-1],[0,1]], vis = {};
+  for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
+    var sk = i + "_" + j, stt = tiles[sk];
+    if (!stt.inProv || stt.island || vis[sk]) continue;
+    var q = [stt], comp = [], hasRoad = false;
+    vis[sk] = 1;
+    while (q.length) {
+      var curT = q.pop();
+      comp.push(curT);
+      if (curT.road) hasRoad = true;
+      for (var di0 = 0; di0 < dirs.length; di0++) {
+        var nk = (curT.i + dirs[di0][0]) + "_" + (curT.j + dirs[di0][1]);
+        var nb0 = tiles[nk];
+        if (nb0 && nb0.inProv && !nb0.island && !vis[nk]) { vis[nk] = 1; q.push(nb0); }
+      }
+    }
+    if (!hasRoad) comp.forEach(function(ct){ ct.island = true; });
+  }
+  /* Kıyı, eğimli arazi ve geçerli buildable listesi */
+  buildable = [];
+  var inProvBuildTiles = [];
+  var fs = FOREIGN_SEA[kod];
   for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
     var tl = tiles[i + "_" + j];
-    if (!tl.inProv || tl.road) continue;
+    if (!tl.inProv || tl.island || tl.road) continue;
+    buildable.push(tl);
+    inProvBuildTiles.push(tl);
     if (meta.kiyi === 1) {
       for (var di = 0; di < dirs.length; di++) {
         var ni = i + dirs[di][0], nj = j + dirs[di][1];
@@ -1181,30 +1368,44 @@ function buildProvData(kod){
       if (((i * 17 + j * 31) % 100) < Math.round(meta.eng * 75)) tl.steep = true;
     }
   }
-  /* Çok yakalı (boğazlı) iller: >=25 inşa edilebilir parselli en büyük 2 parça */
-  var majorZones = Object.keys(zoneCnt).map(function(z){ return {z: +z, n: zoneCnt[z]}; }).sort(function(a, b){ return b.n - a.n; });
-  var mainZ = majorZones.length ? majorZones[0].z : 0;
-  var altZ = (majorZones.length > 1 && majorZones[1].n >= 25) ? majorZones[1].z : -1;
-  var multiZone = altZ >= 0;
-  /* Köprü bağlantı noktaları (iki yaka arası en yakın parsel çifti) */
-  var bridgePair = null;
+  /* Köprü bağlantı noktaları: ana köprü + raylı ikinci köprü (her ikisi de kesinlikle kara içinde ve ayrık) */
+  var bridgePair = null, railPair = null;
   if (multiZone) {
-    var zA = [], zB = [], bestD = Infinity;
+    var zA = [], zB = [], bestScore = Infinity;
     for (var k in tiles) {
       var tt = tiles[k];
-      if (!tt.inProv) continue;
+      if (!tt.inProv || tt.island) continue;
       if (tt.zone === mainZ) zA.push(tt);
       else if (tt.zone === altZ) zB.push(tt);
     }
     zA.forEach(function(a){
       zB.forEach(function(b){
         var dd = Math.hypot(a.i - b.i, a.j - b.j);
-        if (dd < bestD) { bestD = dd; bridgePair = [a, b]; }
+        var sc = dd - (a.road ? 0.12 : 0) - (b.road ? 0.12 : 0);
+        if (sc < bestScore) { bestScore = sc; bridgePair = [a, b]; }
       });
     });
     if (bridgePair) {
       bridgePair[0].bridge = true;
       bridgePair[1].bridge = true;
+      var bmx = (bridgePair[0].i + bridgePair[1].i) / 2;
+      var bmz = (bridgePair[0].j + bridgePair[1].j) / 2;
+      var bestR = Infinity;
+      zA.forEach(function(a){
+        if (a === bridgePair[0]) return;
+        zB.forEach(function(b){
+          if (b === bridgePair[1]) return;
+          var rmx = (a.i + b.i) / 2, rmz = (a.j + b.j) / 2;
+          if (Math.hypot(rmx - bmx, rmz - bmz) < 1.35) return;
+          var dd = Math.hypot(a.i - b.i, a.j - b.j);
+          var sc = dd - (a.road ? 0.12 : 0) - (b.road ? 0.12 : 0);
+          if (sc < bestR) { bestR = sc; railPair = [a, b]; }
+        });
+      });
+      if (railPair) {
+        railPair[0].bridge = true;
+        railPair[1].bridge = true;
+      }
     }
   }
   /* İl sınırı içindeki kesintisiz yol segmentleri */
@@ -1212,7 +1413,7 @@ function buildProvData(kod){
   for (j = 0; j < G; j++) if (j % 5 === 4) {
     var st = -1;
     for (i = 0; i <= G; i++) {
-      var rOk = i < G && tiles[i + "_" + j].road;
+      var rOk = i < G && tiles[i + "_" + j].road && !tiles[i + "_" + j].island;
       if (rOk && st < 0) st = i;
       if (!rOk && st >= 0) { if (i - st >= 2) segs.push({ax: 1, fixed: j, start: st, end: i - 1}); st = -1; }
     }
@@ -1220,20 +1421,30 @@ function buildProvData(kod){
   for (i = 0; i < G; i++) if (i % 5 === 4) {
     var st2 = -1;
     for (j = 0; j <= G; j++) {
-      var rOk2 = j < G && tiles[i + "_" + j].road;
+      var rOk2 = j < G && tiles[i + "_" + j].road && !tiles[i + "_" + j].island;
       if (rOk2 && st2 < 0) st2 = j;
       if (!rOk2 && st2 >= 0) { if (j - st2 >= 2) segs.push({ax: 0, fixed: i, start: st2, end: j - 1}); st2 = -1; }
     }
   }
-  /* Ana yaka ağırlık merkezi */
+  /* Ana yaka ağırlık merkezi (körfez gibi poligon dışına düşerse en yakın kara parseline hizala) */
   var mcx = 0, mcz = 0, mcnt = 0;
   buildable.forEach(function(tt){ if (tt.zone === mainZ) { mcx += tt.i; mcz += tt.j; mcnt++; } });
   if (mcnt > 0) { mcx /= mcnt; mcz /= mcnt; } else { mcx = OF; mcz = OF; }
+  var cTile = tiles[Math.round(mcx) + "_" + Math.round(mcz)];
+  if (!cTile || !cTile.inProv || cTile.island || cTile.zone !== mainZ) {
+    var bestC = Infinity, snap = null;
+    buildable.forEach(function(tt){
+      if (tt.zone !== mainZ) return;
+      var dd = Math.hypot(tt.i - mcx, tt.j - mcz);
+      if (dd < bestC) { bestC = dd; snap = tt; }
+    });
+    if (snap) { mcx = snap.i; mcz = snap.j; }
+  }
   return {
     kod: kod, geo: geo, meta: meta, cx: cx, cy: cy, span: span, scale: scale,
     toW: toW, toS: toS, tiles: tiles, roadSegs: segs,
-    mainZ: mainZ, altZ: altZ, multiZone: multiZone, bridgePair: bridgePair,
-    mainCenter: {i: mcx, j: mcz}, buildableCount: buildable.length
+    mainZ: mainZ, altZ: altZ, multiZone: multiZone, bridgePair: bridgePair, railPair: railPair,
+    mainCenter: {i: mcx, j: mcz}, buildableCount: buildable.length, inProvBuildTiles: inProvBuildTiles
   };
 }
 function sisLabel(s){ return s >= 1.2 ? "Yüksek" : s <= 0.65 ? "Düşük" : "Orta"; }
@@ -1258,6 +1469,7 @@ function snd(k){
   if (MUTE) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended" && AC.resume) AC.resume();
     var T = {
       p: [[500,.06,"triangle"],[680,.06,"triangle"]],
       b: [[180,.18,"sine"]],
@@ -1273,6 +1485,7 @@ function snd(k){
       g.gain.setValueAtTime(0.035, t0 + i * 0.08);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.08 + n[1]);
       o.connect(g); g.connect(AC.destination);
+      o.onended = function(){ try { o.disconnect(); g.disconnect(); } catch(err) {} };
       o.start(t0 + i * 0.08); o.stop(t0 + i * 0.08 + n[1] + 0.02);
     });
   } catch(e) {}
@@ -1280,8 +1493,9 @@ function snd(k){
 function muIcon(){
   $("mu").innerHTML = ic(MUTE ? "mute" : "vol");
   $("mu").setAttribute("aria-label", MUTE ? "Sesi aç" : "Sesi kapat");
+  $("mu").setAttribute("aria-pressed", MUTE ? "false" : "true");
 }
-$("mu").onclick = function(){ MUTE = !MUTE; LS.s("nuMute", MUTE ? "1" : "0"); muIcon(); };
+$("mu").onclick = function(){ MUTE = !MUTE; LS.s("nuMute", MUTE ? "1" : "0"); muIcon(); if (!MUTE) snd("o"); };
 muIcon();
 
 /* Senaryolar */
@@ -1345,18 +1559,21 @@ function getTRRef(){
   };
 }
 
-/* Demografi motoru (19 yaş grubu, kohort-bileşen yaklaşımı) */
-function mort(g){
+/* Demografi motoru (19 yaş grubu, cinsiyete göre farklılaşmış ileri yaş sağkalımı) */
+function mort(g, isFem){
   var a = g * 5 + 2.5;
-  return Math.min(0.00006 * Math.exp(0.085 * a) + 0.0002 + (g === 0 ? 0.0012 : 0), 0.2);
+  var base = 0.00006 * Math.exp(0.085 * a) + 0.0002 + (g === 0 ? 0.0012 : 0);
+  var sMul = g >= 10 ? (isFem ? 0.78 : 1.08) : (isFem ? 0.94 : 1.04);
+  return Math.min(base * sMul, 0.22);
 }
 function step(E, K, fr, fm, mm, ma, res){
   var n = E.length, B = 0, Dt = 0, M = 0;
-  var o = [E, K].map(function(A){
+  var o = [E, K].map(function(A, sexIdx){
+    var isFem = sexIdx === 1;
     var N = A.map(function(){ return 0; });
     A.forEach(function(p, g){
       var mvAge = g < n - 1 ? p * 0.2 : 0;
-      var d = p * mort(g) * (g >= 13 ? mm.old : mm.all);
+      var d = p * mort(g, isFem) * (g >= 13 ? mm.old : mm.all);
       Dt += d;
       N[g] += p - mvAge - d;
       if (g < n - 1) N[g + 1] += mvAge;
@@ -1430,6 +1647,8 @@ function diagnose(g){
 /* Faz 1 UI: Senaryolar, harita, mini piramit */
 var ils = H.iller.slice().filter(function(a){ return !!D[a.kod]; }).sort(function(a, b){ return a.ad.localeCompare(b.ad, "tr"); });
 var P = {};
+var urlIl = (location.search.match(/[?&]il=(TR[A-Z0-9]+)/) || location.hash.match(/#(TR[A-Z0-9]+)/) || [])[1];
+if (urlIl && D[urlIl]) sel = urlIl;
 if (!D[sel]) sel = ils[0].kod;
 
 function renderScn(){
@@ -1531,7 +1750,8 @@ function pick(k){
     '<span>2001 Öncesi (2021): <b>%' + F(mv.eski, 1) + '</b></span>' +
     '<span>' + (mv.kiyi ? "Kıyı ili" : "İç kesim") + (k === "TR100" || k === "TR222" ? " · İki yakalı" : "") + ' · Deprem: <b>' + sisLabel(mv.sis) + '</b> · Arazi: <b>' + engLabel(mv.eng) + '</b></span>' : "";
   drawMiniPir(k);
-  var r = getScores()[k];
+  var rAll = getScores();
+  var r = rAll[k + "__" + scnKey] || rAll[k];
   $("rk").innerHTML = r ? "Bu ilde kayıtlı en yüksek politika puanı: <b>" + F(r) + "</b>" : "";
 }
 
@@ -1539,10 +1759,17 @@ $("map").setAttribute("viewBox", H.viewBox);
 H.iller.forEach(function(p){
   var e = document.createElementNS(NS, "path");
   e.setAttribute("d", p.d);
-  e.onclick = function(){
+  e.setAttribute("tabindex", "0");
+  e.setAttribute("role", "button");
+  e.setAttribute("aria-label", p.ad + " ilini seç");
+  var selectProv = function(){
     if (!D[p.kod]) return;
     if (SCN[scnKey].il && SCN[scnKey].il !== p.kod) { scnKey = "serbest"; renderScn(); }
     pick(p.kod);
+  };
+  e.onclick = selectProv;
+  e.onkeydown = function(ev){
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectProv(); }
   };
   e.onmouseenter = function(){
     var d = D[p.kod]; if (!d) return;
@@ -1583,14 +1810,14 @@ var BC = {
   p: "#1E6B4B"
 };
 var TY = {
-  h: {ic: "home",     n: "Konut Alanı",           c: 0.08,  d: "Barınma kapasitesi ve göç çekimi"},
-  e: {ic: "school",   n: "Temel Eğitim",          c: 0.11,  d: "5–19 yaş eğitim kapasitesi"},
-  s: {ic: "hospital", n: "Hastane",               c: 0.14,  d: "Genel sağlık ve acil kapasite"},
-  b: {ic: "care",     n: "Yaşlı Bakım Merkezi",   c: 0.10,  d: "65+ bakım yükü ve ölümlülük azaltımı"},
-  k: {ic: "family",   n: "Kreş ve Aile Merkezi",  c: 0.085, d: "Doğurganlık ve iş gücü katılımı"},
-  j: {ic: "factory",  n: "Üretim Tesisi",         c: 0.11,  d: "İstihdam ve belediye vergi geliri"},
-  u: {ic: "uni",      n: "Üniversite / Teknokent",c: 0.18,  d: "Verimlilik, genç göçü ve nitelikli iş"},
-  p: {ic: "tree",     n: "Yeşil Alan / Park",     c: 0.045, d: "Yaşam kalitesi ve çevresel denge"}
+  h: {ic: "home",     n: "Konut Alanı",           c: 0.08,  m: 0.85, d: "Barınma kapasitesi ve göç çekimi"},
+  e: {ic: "school",   n: "Temel Eğitim",          c: 0.11,  m: 1.00, d: "5–19 yaş eğitim kapasitesi"},
+  s: {ic: "hospital", n: "Hastane",               c: 0.14,  m: 1.18, d: "Genel sağlık ve acil kapasite"},
+  b: {ic: "care",     n: "Yaşlı Bakım Merkezi",   c: 0.10,  m: 0.95, d: "65+ bakım yükü ve ölümlülük azaltımı"},
+  k: {ic: "family",   n: "Kreş ve Aile Merkezi",  c: 0.085, m: 0.80, d: "Doğurganlık ve iş gücü katılımı"},
+  j: {ic: "factory",  n: "Üretim Tesisi",         c: 0.11,  m: 1.05, d: "İstihdam ve belediye vergi geliri"},
+  u: {ic: "uni",      n: "Üniversite / Teknokent",c: 0.18,  m: 1.28, d: "Verimlilik, genç göçü ve nitelikli iş"},
+  p: {ic: "tree",     n: "Yeşil Alan / Park",     c: 0.045, m: 0.25, d: "Yaşam kalitesi ve çevresel denge"}
 };
 var WQ = {
   h: {j: -1.0, e: 0.45, p: 0.45, s: 0.30, b: 0.25, k: 0.40, u: 0.25},
@@ -1644,19 +1871,41 @@ var RS = {
 };
 
 function qual(t, i, j, self){
-  var q = 0, best = 0, why = "Çevrede belirgin bir etkileşim yok: nötr parsel.", hasH = false;
-  BL.forEach(function(g){
-    if (g === self) return;
-    var u = g.userData, d = Math.max(Math.abs(u.i - i), Math.abs(u.j - j));
-    if (u.t === "h" && d <= 3) hasH = true;
-    if (d > 2 || d === 0) return;
-    var w = (WQ[t] && WQ[t][u.t]) || 0, c = w * (d === 1 ? 1 : 0.5);
-    q += c;
-    if (Math.abs(c) > Math.abs(best)) { best = c; why = RS[t + "|" + u.t] || why; }
-  });
-  if ("esbkup".indexOf(t) >= 0 && !hasH) {
+  var q = 0, best = 0, why = "Çevrede belirgin bir etkileşim yok: nötr parsel.", hasH = false, hasCommuteH = false;
+  var comR = (S && S.transitUp) ? 8 : 5;
+  var needH3 = "esbkup".indexOf(t) >= 0;
+  var needHCom = t === "j";
+  var rMax = needHCom ? comR : (needH3 ? 3 : 2);
+  var i0 = Math.max(0, i - rMax), i1 = Math.min(G - 1, i + rMax);
+  var j0 = Math.max(0, j - rMax), j1 = Math.min(G - 1, j + rMax);
+  var wqT = WQ[t];
+  for (var ni = i0; ni <= i1; ni++) {
+    var row = ni * G, di = Math.abs(ni - i);
+    for (var nj = j0; nj <= j1; nj++) {
+      var g = GRID[row + nj];
+      if (!g || g === self) continue;
+      var dj = Math.abs(nj - j), d = di > dj ? di : dj;
+      if (d === 0) continue;
+      var u = g.userData;
+      if (u.t === "h") {
+        if (d <= 3) hasH = true;
+        if (d <= comR) hasCommuteH = true;
+      }
+      if (d > 2) continue;
+      var w = wqT ? (wqT[u.t] || 0) : 0;
+      if (!w) continue;
+      var c = w * (d === 1 ? 1 : 0.5);
+      q += c;
+      if (Math.abs(c) > Math.abs(best)) { best = c; why = RS[t + "|" + u.t] || why; }
+    }
+  }
+  if (needH3 && !hasH) {
     q -= 0.28;
     if (Math.abs(best) < 0.28) why = "Yakında konut alanı bulunmuyor: hizmete erişim düşük kalır.";
+  }
+  if (needHCom && !hasCommuteH) {
+    q -= 0.30;
+    if (Math.abs(best) < 0.30) why = "Konut alanlarından çok uzak: iş gücü ulaşım maliyeti verimi düşürür.";
   }
   var tl = TILE[i + "_" + j];
   if (tl && tl.coast) {
@@ -1677,7 +1926,7 @@ function shoreBalance(){
   var h0 = 0, hT = 0, j0 = 0, jT = 0;
   BL.forEach(function(g){
     var u = g.userData, tl = TILE[u.i + "_" + u.j];
-    if (!tl) return;
+    if (!tl || tl.island) return;
     if (u.t === "h") { hT++; if (tl.zone === PROV.mainZ) h0++; }
     if (u.t === "j" || u.t === "u") { jT++; if (tl.zone === PROV.mainZ) j0++; }
   });
@@ -1686,29 +1935,68 @@ function shoreBalance(){
   return diff > 0.22 ? Math.round(cl((diff - 0.22) * 18, 1, 6)) : 0;
 }
 function pillOf(q){
-  return q >= 0.25 ? ["Uygun", "#1E6B4B"] : q > -0.25 ? ["Normal", "#1D4E56"] : ["Uyumsuz", "#991B1B"];
+  return q >= 0.25 ? ["Uygun", "#15803D"] : q > -0.25 ? ["Normal", "#1D4E56"] : ["Uyumsuz", "#DC2626"];
 }
 function refresh(){
   var NE = {h: 0, e: 0, s: 0, b: 0, k: 0, j: 0, u: 0, p: 0};
+  var yrs = S ? Math.max(0, S.y - 2025) : 0;
+  var edu = [], hlt = [], homes = [];
   BL.forEach(function(g){
     var u = g.userData, r = qual(u.t, u.i, u.j, g);
     u.q = r.q; u.why = r.why;
-    NE[u.t] += 1 + 0.3 * r.q;
-    if (u.mk) {
-      u.mk.visible = Math.abs(r.q) >= 0.25;
-      u.mk.material.color.setHex(r.q > 0 ? 0x1E6B4B : 0x991B1B);
+    var lvMul = (u.lv === 2 ? 1.55 : Math.max(0.78, 1 - 0.011 * yrs)) * (S && S.retro && u.t !== "p" ? 1.03 : 1);
+    u.eff = lvMul * (1 + 0.3 * r.q);
+    NE[u.t] += u.eff;
+    if (u.mkOk && u.mkBad) {
+      u.mkOk.visible = r.q >= 0.25;
+      u.mkBad.visible = r.q <= -0.25;
     }
+    if (u.t === "e" || u.t === "k") edu.push(u);
+    if (u.t === "s" || u.t === "b") hlt.push(u);
+    if (u.t === "h") homes.push(u);
   });
+  /* Mekânsal hizmet erişimi oranı (simülasyon ile CBS katmanı bağlı) */
+  var accR = (S && S.transitUp) ? 7 : 5, okH = 0;
+  if (homes.length) {
+    homes.forEach(function(hu){
+      var he = false, hh = false, k;
+      for (k = 0; k < edu.length; k++) if (Math.max(Math.abs(edu[k].i - hu.i), Math.abs(edu[k].j - hu.j)) <= accR) { he = true; break; }
+      for (k = 0; k < hlt.length; k++) if (Math.max(Math.abs(hlt[k].i - hu.i), Math.abs(hlt[k].j - hu.j)) <= accR) { hh = true; break; }
+      if (he && hh) okH++;
+    });
+    S.accessRatio = okH / homes.length;
+  } else if (S) {
+    S.accessRatio = 0;
+  }
   S.NE = NE;
 }
 
-/* 3B Mimari Diorama (Three.js r128) — sabit gün ışığı, sade kurumsal tonlar */
+/* 3B Mimari Diorama (Three.js r128) — GPU doku/geometri havuzlu, InstancedMesh, isteğe bağlı gölge */
+function markShared(x){ if (SHARED_3D && x) SHARED_3D.add(x); return x; }
+function markShadow(){ shadowDirty = true; }
+function initShared3D(){
+  if (VTX_MAT) return;
+  VTX_MAT = markShared(new THREE.MeshLambertMaterial({vertexColors: true}));
+  MK_OK_GEO = markShared(new THREE.RingGeometry(0.45, 0.52, 28));
+  MK_BAD_GEO = markShared(new THREE.RingGeometry(0.44, 0.55, 6));
+  MK_OK_MAT = markShared(new THREE.MeshBasicMaterial({color: 0x15803D, side: 2}));
+  MK_BAD_MAT = markShared(new THREE.MeshBasicMaterial({color: 0xDC2626, side: 2}));
+  RF_GEO = markShared(new THREE.BoxGeometry(0.88, 0.045, 0.78));
+  RF_MAT = markShared(new THREE.MeshLambertMaterial({color: 0x1D4E56}));
+  RING_GEO = markShared(new THREE.RingGeometry(0.3, 0.4, 28));
+  _M4 = new THREE.Matrix4();
+  _Q = new THREE.Quaternion();
+  _V3 = new THREE.Vector3();
+  _S3 = new THREE.Vector3(1, 1, 1);
+  _EU = new THREE.Euler();
+}
 function M(c, m){
-  if (m) return new THREE.MeshLambertMaterial({color: c, map: m});
-  return MC[c] || (MC[c] = new THREE.MeshLambertMaterial({color: c}));
+  if (m) return markShared(new THREE.MeshLambertMaterial({color: c, map: m}));
+  if (!MC[c]) MC[c] = markShared(new THREE.MeshLambertMaterial({color: c}));
+  return MC[c];
 }
 var WT = [], WB = ["#EAE5DC","#DFDBD3","#D6E0DF","#E4DFD6","#D9D5CC"];
-function wtex(){
+function ensureWT(){
   if (!WT.length) WB.forEach(function(b){
     var c = document.createElement("canvas"); c.width = c.height = 64;
     var x = c.getContext("2d"); x.fillStyle = b; x.fillRect(0, 0, 64, 64);
@@ -1716,95 +2004,223 @@ function wtex(){
       x.fillStyle = (i + j) % 3 === 0 ? "#8FA3AA" : "#6A7D86";
       x.fillRect(5 + i * 15, 6 + j * 15, 9, 9);
     }
-    WT.push(new THREE.CanvasTexture(c));
+    WT.push(markShared(new THREE.CanvasTexture(c)));
   });
-  var q = rnd(WT).clone(); q.needsUpdate = true; return q;
 }
-function bx(w, h, d, mt, x, y, z, g){
-  var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mt);
-  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+function getWtexMat(color, rx, ry, vIdx){
+  ensureWT();
+  var vi = (vIdx != null ? vIdx : Math.floor(Math.random() * WT.length)) % WT.length;
+  var tk = vi + "_" + rx + "_" + ry;
+  var tex = WT_CACHE[tk];
+  if (!tex) {
+    tex = WT[vi].clone();
+    tex.repeat.set(rx, ry);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    WT_CACHE[tk] = markShared(tex);
+  }
+  var mk = "tx|" + color + "|" + tk;
+  if (!MC[mk]) MC[mk] = markShared(new THREE.MeshLambertMaterial({color: color, map: tex}));
+  return MC[mk];
 }
-function cn(r, h, seg, mt, x, y, z, g, ry){
-  var m = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg), mt);
-  m.position.set(x, y, z); m.rotation.y = ry || 0; m.castShadow = true; g.add(m); return m;
+function mergeParts(parts){
+  var total = 0, pre = [];
+  parts.forEach(function(pt){
+    var g = pt.geo.index ? pt.geo.toNonIndexed() : pt.geo;
+    if (g !== pt.geo) pt.geo.dispose();
+    total += g.attributes.position.count;
+    pre.push({g: g, c: pt.c, x: pt.x || 0, y: pt.y || 0, z: pt.z || 0, ry: pt.ry || 0});
+  });
+  var pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), col = new Float32Array(total * 3);
+  var tc = new THREE.Color(), off = 0;
+  pre.forEach(function(p){
+    var pa = p.g.attributes.position.array, na = p.g.attributes.normal.array;
+    var cs = Math.cos(p.ry), sn = Math.sin(p.ry);
+    tc.setHex(p.c);
+    var r = tc.r, gr = tc.g, b = tc.b;
+    for (var i = 0; i < pa.length; i += 3) {
+      var x = pa[i], y = pa[i + 1], z = pa[i + 2];
+      pos[off + i] = x * cs + z * sn + p.x;
+      pos[off + i + 1] = y + p.y;
+      pos[off + i + 2] = -x * sn + z * cs + p.z;
+      var nx = na[i], ny = na[i + 1], nz = na[i + 2];
+      nor[off + i] = nx * cs + nz * sn;
+      nor[off + i + 1] = ny;
+      nor[off + i + 2] = -nx * sn + nz * cs;
+      col[off + i] = r; col[off + i + 1] = gr; col[off + i + 2] = b;
+    }
+    off += pa.length;
+    p.g.dispose();
+  });
+  var out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+  out.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  return markShared(out);
 }
+function getCachedGeo(key, buildFn){
+  if (!BLD_GEO_CACHE[key]) BLD_GEO_CACHE[key] = buildFn();
+  return BLD_GEO_CACHE[key];
+}
+function getFacGeo(key, w, h, d, x, y, z){
+  if (!FAC_GEO_CACHE[key]) {
+    var g = new THREE.BoxGeometry(w, h, d);
+    g.translate(x, y, z);
+    FAC_GEO_CACHE[key] = markShared(g);
+  }
+  return FAC_GEO_CACHE[key];
+}
+function addPartMesh(geo, mat, grp){
+  var m = new THREE.Mesh(geo, mat);
+  m.castShadow = m.receiveShadow = true;
+  grp.add(m);
+  return m;
+}
+function bxP(w, h, d, c, x, y, z, ry){ return {geo: new THREE.BoxGeometry(w, h, d), c: c, x: x, y: y, z: z, ry: ry || 0}; }
+function cnP(r, h, seg, c, x, y, z, ry){ return {geo: new THREE.ConeGeometry(r, h, seg), c: c, x: x, y: y, z: z, ry: ry || 0}; }
+function cyP(rt, rb, h, seg, c, x, y, z){ return {geo: new THREE.CylinderGeometry(rt, rb, h, seg), c: c, x: x, y: y, z: z, ry: 0}; }
+
 function mkB(t){
+  initShared3D();
   var g = new THREE.Group();
+  var body = new THREE.Group();
+  g.add(body);
+  g.userData.body = body;
+  var upGeo = null, bodyGeo = null, facMesh = null;
+
   if (t === "h") {
     var kat = (S && S.meta) ? S.meta.kat : 4.4;
-    var lowP = kat < 3.6 ? 0.60 : (kat < 5.2 ? 0.30 : 0.10);
+    var kBucket = Math.round(cl(kat, 2.1, 8.5) * 2) / 2;
+    var kScale = cl(0.62 + (kBucket - 2.1) * 0.20, 0.62, 1.75);
+    var lowP = cl(0.68 - (kat - 2.2) * 0.14, 0.08, 0.65);
     if (Math.random() < lowP) {
-      bx(0.62, 0.34, 0.58, M(rnd([0xEAE5DC, 0xDFDBD3, 0xE6DED2])), 0, 0.17, 0, g);
-      cn(0.54, 0.25, 4, M(rnd([0x8C5A2B, 0x6F675E, 0x526068])), 0, 0.46, 0, g, Math.PI / 4);
+      var lv = Math.floor(Math.random() * 3);
+      var wallCols = [0xEAE5DC, 0xDFDBD3, 0xE6DED2], roofCols = [0x8C5A2B, 0x6F675E, 0x526068];
+      bodyGeo = getCachedGeo("h_low_" + lv, function(){
+        return mergeParts([bxP(0.62, 0.34, 0.58, wallCols[lv], 0, 0.17, 0), cnP(0.54, 0.25, 4, roofCols[lv], 0, 0.46, 0, Math.PI / 4)]);
+      });
+      upGeo = getCachedGeo("up_h_low", function(){ return mergeParts([bxP(0.32, 0.24, 0.32, 0xD8DDD9, 0, 0.42, 0)]); });
     } else {
-      var hLo = kat < 3.6 ? 0.45 : (kat < 5.2 ? 0.70 : 1.05);
-      var hHi = kat < 3.6 ? 0.85 : (kat < 5.2 ? 1.25 : 1.85);
-      var grMul = (S && S.p0pop) ? cl(S.cur.T / S.p0pop, 0.92, 1.22) : 1;
-      var h = (hLo + Math.random() * (hHi - hLo)) * grMul, tx = wtex();
-      tx.repeat.set(1, Math.max(1, Math.ceil(h * 1.5))); tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
-      bx(0.66, h, 0.66, M(0xffffff, tx), 0, h / 2, 0, g);
-      bx(0.71, 0.05, 0.71, M(0x525B60), 0, h, 0, g);
-      if (kat >= 5.2) {
-        bx(0.32, h * 0.68, 0.32, M(0xD8DDD9), -0.18, h * 0.34, 0.18, g);
-      } else {
-        bx(0.18, 0.08, 0.18, M(0x788287), 0.18, h + 0.06, 0.18, g);
-      }
+      var hv = Math.floor(Math.random() * 6);
+      var h = (0.68 + hv * 0.08) * kScale;
+      var ry = Math.max(1, Math.ceil(h * 1.6));
+      var hk = "h_hi_" + kBucket + "_" + hv;
+      bodyGeo = getCachedGeo(hk, function(){
+        var ps = [bxP(0.71, 0.05, 0.71, 0x525B60, 0, h, 0)];
+        if (kBucket >= 5.2) ps.push(bxP(0.32, h * 0.68, 0.32, 0xD8DDD9, -0.18, h * 0.34, 0.18));
+        else ps.push(bxP(0.18, 0.08, 0.18, 0x788287, 0.18, h + 0.06, 0.18));
+        return mergeParts(ps);
+      });
+      facMesh = new THREE.Mesh(getFacGeo("fac_" + hk, 0.66, h, 0.66, 0, h / 2, 0), getWtexMat(0xffffff, 1, ry));
+      facMesh.castShadow = facMesh.receiveShadow = true;
+      upGeo = getCachedGeo("up_" + hk, function(){ return mergeParts([bxP(0.46, 0.30, 0.46, 0x1D4E56, 0, h + 0.17, 0)]); });
     }
-  }
-  if (t === "e") {
-    bx(0.86, 0.38, 0.66, M(0xECE8DE), 0, 0.19, 0, g);
-    bx(0.88, 0.06, 0.68, M(0x1D4E56), 0, 0.41, 0, g);
-    bx(0.28, 0.46, 0.38, M(0xE2DDD2), -0.25, 0.23, 0.08, g);
-    cn(0.27, 0.20, 4, M(0x1D4E56), -0.25, 0.56, 0.08, g, Math.PI / 4);
-    bx(0.18, 0.02, 0.32, M(0xCFD6D4), 0.24, 0.01, 0.26, g);
-  }
-  if (t === "s") {
-    bx(0.82, 0.78, 0.68, M(0xF8F9FA), 0, 0.39, 0, g);
-    bx(0.84, 0.08, 0.70, M(0xCFD6DA), 0, 0.12, 0, g);
-    bx(0.84, 0.05, 0.70, M(0x94A3B8), 0, 0.80, 0, g);
-    bx(0.30, 0.08, 0.02, M(0x991B1B), 0, 0.52, 0.35, g);
-    bx(0.08, 0.30, 0.02, M(0x991B1B), 0, 0.52, 0.35, g);
-  }
-  if (t === "b") {
-    bx(0.84, 0.30, 0.70, M(0xEAE4DC), 0, 0.15, 0, g);
-    bx(0.86, 0.05, 0.72, M(0x6D4C3D), 0, 0.32, 0, g);
-    bx(0.34, 0.04, 0.30, M(0x5F8D6A), 0.18, 0.36, 0.14, g);
-    bx(0.24, 0.12, 0.16, M(0xA8988A), -0.20, 0.06, 0.34, g);
-  }
-  if (t === "k") {
-    bx(0.68, 0.28, 0.58, M(0xEFECE6), -0.05, 0.14, -0.06, g);
-    cn(0.46, 0.22, 4, M(0x0F766E), -0.05, 0.39, -0.06, g, Math.PI / 4);
-    bx(0.82, 0.03, 0.34, M(0x88B392), 0.0, 0.015, 0.28, g);
-    bx(0.82, 0.05, 0.02, M(0x9A8F82), 0.0, 0.04, 0.44, g);
-  }
-  if (t === "j") {
-    bx(0.86, 0.40, 0.68, M(0x94A0AC), 0, 0.20, 0, g);
-    bx(0.88, 0.07, 0.70, M(0x475569), 0, 0.36, 0, g);
-    bx(0.22, 0.16, 0.68, M(0x64748B), -0.28, 0.48, 0, g);
-    var ch = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.86, 10), M(0x7C5A4C));
-    ch.position.set(0.28, 0.62, 0.16); ch.castShadow = true; g.add(ch);
+    g.userData.isH = 1;
+  } else if (t === "e") {
+    bodyGeo = getCachedGeo("e", function(){
+      return mergeParts([
+        bxP(0.88, 0.06, 0.68, 0x1D4E56, 0, 0.41, 0),
+        bxP(0.28, 0.46, 0.38, 0xE2DDD2, -0.25, 0.23, 0.08),
+        cnP(0.27, 0.20, 4, 0x1D4E56, -0.25, 0.56, 0.08, Math.PI / 4),
+        bxP(0.18, 0.02, 0.32, 0xCFD6D4, 0.24, 0.01, 0.26)
+      ]);
+    });
+    facMesh = new THREE.Mesh(getFacGeo("fac_e", 0.86, 0.38, 0.66, 0, 0.19, 0), getWtexMat(0xF1EDE2, 2, 1, 0));
+    facMesh.castShadow = facMesh.receiveShadow = true;
+    upGeo = getCachedGeo("up_e", function(){ return mergeParts([bxP(0.48, 0.22, 0.44, 0x1D4E56, 0.16, 0.53, 0)]); });
+  } else if (t === "s") {
+    bodyGeo = getCachedGeo("s", function(){
+      return mergeParts([
+        bxP(0.84, 0.08, 0.70, 0xCFD6DA, 0, 0.12, 0),
+        bxP(0.84, 0.05, 0.70, 0x94A3B8, 0, 0.80, 0),
+        bxP(0.30, 0.08, 0.02, 0xDC2626, 0, 0.52, 0.35),
+        bxP(0.08, 0.30, 0.02, 0xDC2626, 0, 0.52, 0.354),
+        bxP(0.30, 0.08, 0.02, 0xDC2626, 0, 0.52, -0.35),
+        bxP(0.08, 0.30, 0.02, 0xDC2626, 0, 0.52, -0.354)
+      ]);
+    });
+    facMesh = new THREE.Mesh(getFacGeo("fac_s", 0.82, 0.78, 0.68, 0, 0.39, 0), getWtexMat(0xF8FAFC, 2, 2, 2));
+    facMesh.castShadow = facMesh.receiveShadow = true;
+    upGeo = getCachedGeo("up_s", function(){ return mergeParts([bxP(0.46, 0.28, 0.42, 0xE2E8F0, 0, 0.96, 0)]); });
+  } else if (t === "b") {
+    bodyGeo = getCachedGeo("b", function(){
+      return mergeParts([
+        bxP(0.84, 0.30, 0.70, 0xEAE4DC, 0, 0.15, 0),
+        bxP(0.86, 0.05, 0.72, 0x6D4C3D, 0, 0.32, 0),
+        bxP(0.34, 0.04, 0.30, 0x5F8D6A, 0.18, 0.36, 0.14),
+        bxP(0.24, 0.12, 0.16, 0xA8988A, -0.20, 0.06, 0.34)
+      ]);
+    });
+    upGeo = getCachedGeo("up_b", function(){ return mergeParts([bxP(0.44, 0.20, 0.44, 0xA8988A, -0.12, 0.44, -0.06)]); });
+  } else if (t === "k") {
+    bodyGeo = getCachedGeo("k", function(){
+      return mergeParts([
+        bxP(0.68, 0.28, 0.58, 0xEFECE6, -0.05, 0.14, -0.06),
+        cnP(0.46, 0.22, 4, 0x0F766E, -0.05, 0.39, -0.06, Math.PI / 4),
+        bxP(0.82, 0.024, 0.34, 0x88B392, 0.0, 0.012, 0.28),
+        bxP(0.82, 0.05, 0.02, 0x9A8F82, 0.0, 0.04, 0.44)
+      ]);
+    });
+    upGeo = getCachedGeo("up_k", function(){ return mergeParts([bxP(0.38, 0.16, 0.34, 0x0F766E, 0.16, 0.32, -0.06)]); });
+  } else if (t === "j") {
+    bodyGeo = getCachedGeo("j", function(){
+      return mergeParts([
+        bxP(0.86, 0.40, 0.68, 0x94A0AC, 0, 0.20, 0),
+        bxP(0.88, 0.05, 0.70, 0x475569, 0, 0.425, 0),
+        bxP(0.22, 0.16, 0.68, 0x64748B, -0.28, 0.52, 0),
+        cyP(0.075, 0.095, 0.86, 10, 0x7C5A4C, 0.28, 0.66, 0.16)
+      ]);
+    });
+    upGeo = getCachedGeo("up_j", function(){ return mergeParts([bxP(0.36, 0.26, 0.46, 0x334155, 0.06, 0.58, -0.05)]); });
     g.userData.sm = 1;
+  } else if (t === "u") {
+    bodyGeo = getCachedGeo("u", function(){
+      return mergeParts([
+        bxP(0.68, 0.22, 0.50, 0x334155, -0.02, 0.73, -0.04),
+        bxP(0.86, 0.04, 0.68, 0x1D4E56, -0.02, 0.62, -0.04),
+        bxP(0.32, 0.18, 0.24, 0xE2E8F0, 0.24, 0.09, 0.28)
+      ]);
+    });
+    facMesh = new THREE.Mesh(getFacGeo("fac_u", 0.84, 0.62, 0.66, -0.02, 0.31, -0.04), getWtexMat(0xD6DFEB, 2, 2, 1));
+    facMesh.castShadow = facMesh.receiveShadow = true;
+    upGeo = getCachedGeo("up_u", function(){ return mergeParts([bxP(0.36, 0.28, 0.36, 0x1D4E56, -0.02, 0.98, -0.04)]); });
+  } else if (t === "p") {
+    bodyGeo = getCachedGeo("p", function(){
+      var ps = [
+        bxP(0.90, 0.028, 0.90, 0x6C9A74, 0, 0.014, 0),
+        bxP(0.88, 0.028, 0.10, 0xD8D3C8, 0, 0.019, 0),
+        bxP(0.10, 0.028, 0.88, 0xD8D3C8, 0, 0.021, 0),
+        bxP(0.24, 0.038, 0.24, 0x6FA1A8, 0, 0.028, 0)
+      ];
+      var treeC = [0x2F6F4E, 0x3E7B57, 0x1E6B4B, 0x2F6F4E];
+      for (var i = 0; i < 4; i++) {
+        var txp = i % 2 ? 0.24 : -0.24, tzp = i < 2 ? 0.24 : -0.24;
+        ps.push(cyP(0.028, 0.036, 0.14, 6, 0x6B4F3A, txp, 0.09, tzp));
+        ps.push(cnP(0.14, 0.36, 7, treeC[i], txp, 0.30, tzp));
+      }
+      return mergeParts(ps);
+    });
+    upGeo = getCachedGeo("up_p", function(){ return mergeParts([cyP(0.18, 0.22, 0.08, 12, 0x4E8A8E, 0, 0.06, 0)]); });
   }
-  if (t === "u") {
-    bx(0.84, 0.62, 0.66, M(0xCBD5E1), -0.02, 0.31, -0.04, g);
-    bx(0.68, 0.22, 0.50, M(0x334155), -0.02, 0.73, -0.04, g);
-    bx(0.86, 0.04, 0.68, M(0x1D4E56), -0.02, 0.62, -0.04, g);
-    bx(0.32, 0.18, 0.24, M(0xE2E8F0), 0.24, 0.09, 0.28, g);
+
+  if (bodyGeo) addPartMesh(bodyGeo, VTX_MAT, body);
+  if (facMesh) body.add(facMesh);
+  if (upGeo) {
+    var upMesh = addPartMesh(upGeo, VTX_MAT, body);
+    upMesh.visible = false;
+    g.userData.upMesh = upMesh;
   }
-  if (t === "p") {
-    bx(0.90, 0.035, 0.90, M(0x6C9A74), 0, 0.018, 0, g);
-    bx(0.88, 0.04, 0.10, M(0xD8D3C8), 0, 0.022, 0, g);
-    bx(0.10, 0.04, 0.88, M(0xD8D3C8), 0, 0.022, 0, g);
-    for (var i = 0; i < 4; i++) {
-      cn(0.14, 0.42, 7, M(rnd([0x2F6F4E, 0x3E7B57, 0x1E6B4B])), i % 2 ? 0.24 : -0.24, 0.24, i < 2 ? 0.24 : -0.24, g);
-    }
-    bx(0.24, 0.045, 0.24, M(0x76A1A6), 0, 0.028, 0, g);
-  }
-  var mk = new THREE.Mesh(new THREE.RingGeometry(0.43, 0.49, 28), new THREE.MeshBasicMaterial({color: 0x1E6B4B, side: 2}));
-  mk.rotation.x = -Math.PI / 2; mk.position.y = 0.028; mk.visible = false;
-  g.add(mk); g.userData.mk = mk;
+
+  /* Sabit taban katmanı (body scale.y'den etkilenmez → sıfır z-fighting, sıfır esneme) */
+  var mkOk = new THREE.Mesh(MK_OK_GEO, MK_OK_MAT);
+  mkOk.rotation.x = -Math.PI / 2; mkOk.position.y = 0.080; mkOk.visible = false;
+  var mkBad = new THREE.Mesh(MK_BAD_GEO, MK_BAD_MAT);
+  mkBad.rotation.x = -Math.PI / 2; mkBad.position.y = 0.080; mkBad.visible = false;
+  g.add(mkOk); g.add(mkBad);
+  g.userData.mkOk = mkOk; g.userData.mkBad = mkBad;
+  g.userData.lv = 1;
   if (t !== "p") {
-    var rf = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.045, 0.78), M(0x1D4E56));
+    var rf = new THREE.Mesh(RF_GEO, RF_MAT);
     rf.position.y = 0.032; rf.visible = !!(S && S.retro);
     g.add(rf); g.userData.rf = rf;
   }
@@ -1812,48 +2228,60 @@ function mkB(t){
 }
 
 function ring(x, z, col){
-  var m = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.4, 28), new THREE.MeshBasicMaterial({color: col || 0x1D4E56, transparent: true, side: 2}));
-  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.06, z); SC.add(m);
+  var m = new THREE.Mesh(RING_GEO, new THREE.MeshBasicMaterial({color: col || 0x1D4E56, transparent: true, side: 2}));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.088, z); SC.add(m);
   RG.push({m: m, t: clk.getElapsedTime()});
 }
 function place(t, i, j, delay){
   var g = mkB(t), x = i - OF, z = j - OF;
   g.userData.i = i; g.userData.j = j; g.userData.t = t;
-  g.position.set(x, 0.02, z); g.scale.y = 0.001;
+  g.userData.animDone = false;
+  g.rotation.y = Math.floor(Math.random() * 4) * (Math.PI / 2);
+  g.position.set(x, 0.02, z);
+  g.userData.body.scale.y = 0.001;
   g.userData.t0 = clk.getElapsedTime() + (delay || 0);
-  SC.add(g); BL.push(g); OC[i + "_" + j] = g; S.N[t]++;
-  if (g.userData.sm) {
+  SC.add(g); BL.push(g); OC[i + "_" + j] = g; GRID[i * G + j] = g; S.N[t]++;
+  if (g.userData.sm && SM.length + 3 <= SM_MAX) {
+    var offX = 0.28 * Math.cos(g.rotation.y) + 0.16 * Math.sin(g.rotation.y);
+    var offZ = -0.28 * Math.sin(g.rotation.y) + 0.16 * Math.cos(g.rotation.y);
     for (var k = 0; k < 3; k++) {
-      var s = new THREE.Mesh(new THREE.SphereGeometry(0.10, 7, 7), new THREE.MeshBasicMaterial({color: 0xD1D5DB, transparent: true}));
-      SC.add(s); SM.push({m: s, x: x + 0.28, z: z + 0.16, p: k / 3});
+      SM.push({x: x + offX, z: z + offZ, p: k / 3, own: g});
     }
+    if (SM_IM) SM_IM.count = SM.length;
   }
+  markShadow();
+  pointerDirty = true;
   if (!delay) ring(x, z, 0x1D4E56);
   if (S.layer && S.layer !== "mimari") updateGroundTex();
   return g;
 }
 function kill(g){
   var u = g.userData;
+  if (selB === g) closeBact();
   SC.remove(g);
   var k = BL.indexOf(g); if (k >= 0) BL.splice(k, 1);
   delete OC[u.i + "_" + u.j];
+  GRID[u.i * G + u.j] = null;
   S.N[u.t]--;
-  SM = SM.filter(function(s){
-    if (Math.abs(s.x - (u.i - OF + 0.28)) < 0.01 && Math.abs(s.z - (u.j - OF + 0.16)) < 0.01) {
-      SC.remove(s.m); disposeObj(s.m); return false;
-    }
-    return true;
-  });
+  if (u.sm) {
+    SM = SM.filter(function(s){ return s.own !== g; });
+    if (SM_IM) SM_IM.count = SM.length;
+  }
   disposeObj(g);
+  markShadow();
+  pointerDirty = true;
   ring(u.i - OF, u.j - OF, 0x52525B);
   refresh();
   if (S.layer && S.layer !== "mimari") updateGroundTex();
 }
-function updateGroundTex(){
-  if (!PROV || !GROUND_MAT) return;
-  var px = 20, c = document.createElement("canvas");
-  c.width = c.height = G * px;
-  var x = c.getContext("2d");
+function bakeRoadCanvas(){
+  if (!PROV) return;
+  var px = 20;
+  if (!ROAD_CANVAS) {
+    ROAD_CANVAS = document.createElement("canvas");
+    ROAD_CANVAS.width = ROAD_CANVAS.height = G * px;
+  }
+  var c = ROAD_CANVAS, x = c.getContext("2d");
   x.clearRect(0, 0, c.width, c.height);
   x.save();
   x.beginPath();
@@ -1866,72 +2294,125 @@ function updateGroundTex(){
     x.closePath();
   });
   x.clip();
-  var layer = (S && S.layer) || "mimari";
   for (var i = 0; i < G; i++) for (var j = 0; j < G; j++) {
     var tl = TILE[i + "_" + j];
-    if (!tl) continue;
-    var rd = i % 5 === 4 || j % 5 === 4;
-    var fill = rd ? "#474D54" : ((i + j) % 2 ? "#EAECE6" : "#E3E6DF");
-    if (!rd && layer === "mimari") {
-      if (tl.coast) fill = "#D4E2DF";
-      else if (tl.steep) fill = "#D9DCD2";
-    } else if (!rd && layer === "cevre") {
-      var env = 0;
-      BL.forEach(function(g){
-        var u = g.userData, d = Math.max(Math.abs(u.i - i), Math.abs(u.j - j));
-        if (d > 3) return;
-        if (u.t === "j") env -= (4 - d) * 0.45;
-        if (u.t === "p") env += (4 - d) * 0.35;
-        if (u.t === "u") env += (4 - d) * 0.15;
-      });
-      fill = env < -0.35 ? "#DF8A84" : env > 0.35 ? "#78B894" : "#E7E8E2";
-    } else if (!rd && layer === "erisim") {
-      var hasE = false, hasH = false;
-      BL.forEach(function(g){
-        var u = g.userData, d = Math.max(Math.abs(u.i - i), Math.abs(u.j - j));
-        if (d > 5) return;
-        if (u.t === "e") hasE = true;
-        if (u.t === "s" || u.t === "b") hasH = true;
-      });
-      fill = (hasE && hasH) ? "#7BB4B8" : (hasE || hasH) ? "#E2BE78" : "#DC8B84";
-    }
-    x.fillStyle = fill;
-    x.fillRect(i * px, j * px, px, px);
-    if (!rd && tl.steep && layer === "mimari") {
-      x.strokeStyle = "rgba(82,82,91,.18)";
-      x.lineWidth = 1;
-      x.beginPath();
-      x.moveTo(i * px + 4, j * px + px - 6); x.lineTo(i * px + px - 4, j * px + 6);
-      x.stroke();
-    }
-    if (rd) {
+    if (!tl || !tl.inProv) continue;
+    if (tl.road) {
+      x.fillStyle = "#474D54";
+      x.fillRect(i * px, j * px, px, px);
       x.fillStyle = "#D8DCE0";
       if (i % 5 === 4 && j % 5 !== 4) x.fillRect(i * px + px / 2 - 1, j * px + 6, 2, px - 12);
       if (j % 5 === 4 && i % 5 !== 4) x.fillRect(i * px + 6, j * px + px / 2 - 1, px - 12, 2);
       x.fillStyle = "#6B7280";
       if (i % 5 === 4 && j % 5 !== 4) { x.fillRect(i * px + 2, j * px, 2, px); x.fillRect(i * px + px - 4, j * px, 2, px); }
       if (j % 5 === 4 && i % 5 !== 4) { x.fillRect(i * px, j * px + 2, px, 2); x.fillRect(i * px, j * px + px - 4, px, 2); }
+    } else if (tl.island) {
+      x.fillStyle = "#CFD5CF";
+      x.fillRect(i * px, j * px, px, px);
     }
   }
   x.restore();
-  var nt = new THREE.CanvasTexture(c);
-  nt.anisotropy = 4;
-  if (GROUND_TEX && GROUND_TEX.dispose) GROUND_TEX.dispose();
-  GROUND_TEX = nt;
-  GROUND_MAT.map = nt;
-  GROUND_MAT.needsUpdate = true;
+}
+function updateGroundTex(){
+  if (!PROV || !GROUND_MAT) return;
+  var px = 20;
+  if (!GROUND_CANVAS) {
+    GROUND_CANVAS = document.createElement("canvas");
+    GROUND_CANVAS.width = GROUND_CANVAS.height = G * px;
+  }
+  if (!ROAD_CANVAS) bakeRoadCanvas();
+  var c = GROUND_CANVAS, x = c.getContext("2d");
+  x.clearRect(0, 0, c.width, c.height);
+  x.drawImage(ROAD_CANVAS, 0, 0);
+  var layer = (S && S.layer) || "mimari";
+  var accR = (S && S.transitUp) ? 7 : 5;
+  var list = PROV.inProvBuildTiles || [];
+  x.save();
+  x.beginPath();
+  PROV.geo.polys.forEach(function(pts){
+    pts.forEach(function(pt, idx){
+      var w = PROV.toW(pt[0], pt[1]);
+      var cxp = (w.x + G / 2) * px, cyp = (w.z + G / 2) * px;
+      if (idx === 0) x.moveTo(cxp, cyp); else x.lineTo(cxp, cyp);
+    });
+    x.closePath();
+  });
+  x.clip();
+  for (var idx = 0; idx < list.length; idx++) {
+    var tl = list[idx], i = tl.i, j = tl.j;
+    var fill = (i + j) % 2 ? "#EAECE6" : "#E3E6DF";
+    if (layer === "mimari") {
+      if (tl.coast) fill = "#D4E2DF";
+      else if (tl.steep) fill = "#D9DCD2";
+    } else if (layer === "cevre") {
+      var env = 0;
+      var i0 = Math.max(0, i - 3), i1 = Math.min(G - 1, i + 3);
+      var j0 = Math.max(0, j - 3), j1 = Math.min(G - 1, j + 3);
+      for (var ni = i0; ni <= i1; ni++) {
+        var row = ni * G, di = Math.abs(ni - i);
+        for (var nj = j0; nj <= j1; nj++) {
+          var g = GRID[row + nj];
+          if (!g) continue;
+          var dj = Math.abs(nj - j), d = di > dj ? di : dj;
+          var ut = g.userData.t;
+          if (ut === "j") env -= (4 - d) * 0.45;
+          else if (ut === "p") env += (4 - d) * 0.35;
+          else if (ut === "u") env += (4 - d) * 0.15;
+        }
+      }
+      fill = env < -0.35 ? "#D97A73" : env > 0.35 ? "#4C9C7E" : "#E7E8E2";
+    } else if (layer === "erisim") {
+      var hasE = false, hasH = false;
+      var ei0 = Math.max(0, i - accR), ei1 = Math.min(G - 1, i + accR);
+      var ej0 = Math.max(0, j - accR), ej1 = Math.min(G - 1, j + accR);
+      for (var eni = ei0; eni <= ei1 && !(hasE && hasH); eni++) {
+        var erow = eni * G;
+        for (var enj = ej0; enj <= ej1; enj++) {
+          var eg = GRID[erow + enj];
+          if (!eg) continue;
+          var eut = eg.userData.t;
+          if (eut === "e" || eut === "k") hasE = true;
+          else if (eut === "s" || eut === "b") hasH = true;
+          if (hasE && hasH) break;
+        }
+      }
+      fill = (hasE && hasH) ? "#4F8FA3" : (hasE || hasH) ? "#E6BC63" : "#C96A63";
+    }
+    x.fillStyle = fill;
+    x.fillRect(i * px, j * px, px, px);
+    if (tl.steep && layer === "mimari") {
+      x.strokeStyle = "rgba(82,82,91,.24)";
+      x.lineWidth = 1.2;
+      x.beginPath();
+      x.moveTo(i * px + 4, j * px + px - 5); x.lineTo(i * px + px - 4, j * px + 5);
+      x.stroke();
+    }
+  }
+  x.restore();
+  if (!GROUND_TEX) {
+    GROUND_TEX = new THREE.CanvasTexture(c);
+    GROUND_TEX.anisotropy = 4;
+    GROUND_MAT.map = GROUND_TEX;
+    GROUND_MAT.needsUpdate = true;
+  } else {
+    GROUND_TEX.needsUpdate = true;
+  }
 }
 function setLayer(mode){
   if (!S) return;
   S.layer = mode;
-  document.querySelectorAll("#gis-bar button").forEach(function(b){ b.classList.toggle("on", b.dataset.l === mode); });
+  document.querySelectorAll("#gis-bar button").forEach(function(b){
+    var on = b.dataset.l === mode;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   var leg = $("gis-leg");
   if (mode === "mimari") { leg.classList.add("hid"); }
   else if (mode === "cevre") {
-    leg.innerHTML = '<span><i style="background:#DF8A84"></i>Sanayi baskısı</span><span><i style="background:#E7E8E2"></i>Nötr</span><span><i style="background:#78B894"></i>Yeşil/kampüs etkisi</span>';
+    leg.innerHTML = '<span><i style="background:#D97A73"></i>Sanayi baskısı</span><span><i style="background:#E7E8E2"></i>Nötr</span><span><i style="background:#4C9C7E"></i>Yeşil/kampüs etkisi</span>';
     leg.classList.remove("hid");
   } else {
-    leg.innerHTML = '<span><i style="background:#7BB4B8"></i>Okul + Sağlık erişimli</span><span><i style="background:#E2BE78"></i>Kısmi erişim</span><span><i style="background:#DC8B84"></i>Hizmet açığı</span>';
+    leg.innerHTML = '<span><i style="background:#4F8FA3"></i>Eğitim/Kreş + Sağlık/Bakım</span><span><i style="background:#E6BC63"></i>Kısmi erişim</span><span><i style="background:#C96A63"></i>Hizmet açığı</span>';
     leg.classList.remove("hid");
   }
   updateGroundTex();
@@ -1942,7 +2423,7 @@ function setLayer(mode){
 function buildBridge(pair, offset, isRail){
   if (!pair || !BR_GRP) return;
   var x1 = pair[0].i - OF, z1 = pair[0].j - OF, x2 = pair[1].i - OF, z2 = pair[1].j - OF;
-  var len = Math.hypot(x2 - x1, z2 - z1) + 0.6;
+  var len = Math.hypot(x2 - x1, z2 - z1) + 0.55;
   var mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, angB = Math.atan2(z2 - z1, x2 - x1);
   var bg = new THREE.Group();
   var deck = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, isRail ? 0.24 : 0.36), M(isRail ? 0x1D4E56 : 0x64748B));
@@ -1956,20 +2437,33 @@ function buildBridge(pair, offset, isRail){
   bg.rotation.y = -angB;
   BR_GRP.add(bg);
 }
+function mergeNonIndexed(geos){
+  var total = 0;
+  geos.forEach(function(g){ total += g.attributes.position.count; });
+  var pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), off = 0;
+  geos.forEach(function(g){
+    var pa = g.attributes.position.array, na = g.attributes.normal.array;
+    pos.set(pa, off); nor.set(na, off);
+    off += pa.length;
+    g.dispose();
+  });
+  var out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+  return out;
+}
 function buildProvince3D(kod){
   if (PROV_GRP) { SC.remove(PROV_GRP); disposeObj(PROV_GRP); PROV_GRP = null; }
-  BR_GRP = null;
+  GROUND_TEX = null; GROUND_MAT = null; BR_GRP = null;
   PROV_GRP = new THREE.Group();
   SC.add(PROV_GRP);
   var p = PROV, meta = p.meta;
   /* Zemin düzlemi: kıyı illerinde su, iç kesimlerde Anadolu platosu */
-  var sea = new THREE.Mesh(new THREE.PlaneGeometry(210, 210), new THREE.MeshLambertMaterial({color: meta.kiyi ? 0xBCD2D4 : 0xDDD9CF}));
+  var sea = new THREE.Mesh(new THREE.PlaneGeometry(210, 210), new THREE.MeshLambertMaterial({color: meta.kiyi ? 0xB8CFD3 : 0xDDD9CF}));
   sea.rotation.x = -Math.PI / 2; sea.position.y = -0.24; sea.receiveShadow = true;
   PROV_GRP.add(sea);
-  /* Komşu iller */
-  var neighMat = new THREE.MeshLambertMaterial({color: 0xD8D5CC});
-  var neighLineMat = new THREE.LineBasicMaterial({color: 0xB8B3A6});
-  var extRange = p.span * 1.9;
+  /* Komşu iller — tek merged BufferGeometry + tek LineSegments (134 → 2 draw call) */
+  var extRange = p.span * 1.9, nGeos = [], linePts = [];
   for (var ok in H_GEO) {
     if (ok === kod) continue;
     var o = H_GEO[ok], b = o.bb;
@@ -1978,31 +2472,57 @@ function buildProvince3D(kod){
       var sh = new THREE.Shape();
       pts.forEach(function(pt, idx){ var w = p.toW(pt[0], pt[1]); if (idx === 0) sh.moveTo(w.x, -w.z); else sh.lineTo(w.x, -w.z); });
       var eg = new THREE.ExtrudeGeometry(sh, {depth: 0.15, bevelEnabled: false});
-      var m = new THREE.Mesh(eg, neighMat);
-      m.rotation.x = -Math.PI / 2; m.position.y = -0.23; m.receiveShadow = true;
-      PROV_GRP.add(m);
-      var lp = pts.map(function(pt){ var w = p.toW(pt[0], pt[1]); return new THREE.Vector3(w.x, -0.076, w.z); });
-      PROV_GRP.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(lp), neighLineMat));
+      eg.rotateX(-Math.PI / 2);
+      eg.translate(0, -0.23, 0);
+      var ni = eg.index ? eg.toNonIndexed() : eg;
+      if (ni !== eg) eg.dispose();
+      nGeos.push(ni);
+      for (var pi = 0; pi < pts.length; pi++) {
+        var w1 = p.toW(pts[pi][0], pts[pi][1]);
+        var w2 = p.toW(pts[(pi + 1) % pts.length][0], pts[(pi + 1) % pts.length][1]);
+        linePts.push(w1.x, -0.075, w1.z, w2.x, -0.075, w2.z);
+      }
     });
   }
-  /* Seçili il 3B kabartma kütlesi */
-  var provMat = new THREE.MeshLambertMaterial({color: 0xBCC4BD});
-  var rimMat = new THREE.LineBasicMaterial({color: 0x1D4E56});
+  if (nGeos.length) {
+    var nm = new THREE.Mesh(mergeNonIndexed(nGeos), new THREE.MeshLambertMaterial({color: 0xD8D5CC}));
+    nm.receiveShadow = true;
+    PROV_GRP.add(nm);
+    var lg = new THREE.BufferGeometry();
+    lg.setAttribute("position", new THREE.Float32BufferAttribute(linePts, 3));
+    PROV_GRP.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({color: 0xB8B3A6})));
+  }
+  /* Seçili il 3B kabartma kütlesi — tek merged BufferGeometry + tek LineSegments */
+  var pGeos = [], pLines = [];
   p.geo.polys.forEach(function(pts){
     var sh = new THREE.Shape();
     pts.forEach(function(pt, idx){ var w = p.toW(pt[0], pt[1]); if (idx === 0) sh.moveTo(w.x, -w.z); else sh.lineTo(w.x, -w.z); });
     var eg = new THREE.ExtrudeGeometry(sh, {depth: 0.24, bevelEnabled: false});
-    var m = new THREE.Mesh(eg, provMat);
-    m.rotation.x = -Math.PI / 2; m.position.y = -0.24; m.receiveShadow = true;
-    PROV_GRP.add(m);
-    var lp = pts.map(function(pt){ var w = p.toW(pt[0], pt[1]); return new THREE.Vector3(w.x, 0.015, w.z); });
-    PROV_GRP.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(lp), rimMat));
+    eg.rotateX(-Math.PI / 2);
+    eg.translate(0, -0.24, 0);
+    var ni = eg.index ? eg.toNonIndexed() : eg;
+    if (ni !== eg) eg.dispose();
+    pGeos.push(ni);
+    for (var pi = 0; pi < pts.length; pi++) {
+      var w1 = p.toW(pts[pi][0], pts[pi][1]);
+      var w2 = p.toW(pts[(pi + 1) % pts.length][0], pts[(pi + 1) % pts.length][1]);
+      pLines.push(w1.x, 0.018, w1.z, w2.x, 0.018, w2.z);
+    }
   });
-  /* Kırpılmış üst doku (parseller, yollar ve CBS katmanı) */
+  if (pGeos.length) {
+    var pm = new THREE.Mesh(mergeNonIndexed(pGeos), new THREE.MeshLambertMaterial({color: 0xBCC4BD}));
+    pm.receiveShadow = true;
+    PROV_GRP.add(pm);
+    var plg = new THREE.BufferGeometry();
+    plg.setAttribute("position", new THREE.Float32BufferAttribute(pLines, 3));
+    PROV_GRP.add(new THREE.LineSegments(plg, new THREE.LineBasicMaterial({color: 0x1D4E56})));
+  }
+  /* Kırpılmış üst doku (yollar bir kez ROAD_CANVAS'a çizilir) */
+  bakeRoadCanvas();
   GROUND_MAT = new THREE.MeshLambertMaterial({transparent: true, alphaTest: 0.05});
   updateGroundTex();
   var gm = new THREE.Mesh(new THREE.PlaneGeometry(G, G), GROUND_MAT);
-  gm.rotation.x = -Math.PI / 2; gm.position.y = 0.005; gm.receiveShadow = true;
+  gm.rotation.x = -Math.PI / 2; gm.position.y = 0.012; gm.receiveShadow = true;
   PROV_GRP.add(gm);
   /* Boğaz / iki yakalı illerde bağlantı köprüsü */
   BR_GRP = new THREE.Group();
@@ -2011,13 +2531,14 @@ function buildProvince3D(kod){
   /* Trafiği il içi kesintisiz yol segmentlerine ata */
   var segs = p.roadSegs;
   CARS.forEach(function(c, idx){
-    if (!segs.length) { c.m.visible = false; return; }
+    if (!segs.length) { c.active = false; return; }
     var sg = segs[idx % segs.length];
     c.seg = sg; c.pos = sg.start + Math.random() * (sg.end - sg.start);
     c.dir = idx % 2 ? 1 : -1; c.spd = 0.014 + Math.random() * 0.014;
     c.off = (idx % 4 < 2 ? 0.14 : -0.14);
-    c.m.visible = true;
+    c.active = true;
   });
+  if (CARS_IM) CARS_IM.count = segs.length ? CARS.length : 0;
   PPD.forEach(function(e, idx){
     if (!segs.length) return;
     var sg = segs[idx % segs.length];
@@ -2025,12 +2546,21 @@ function buildProvince3D(kod){
     e.dir = idx % 2 ? 1 : -1; e.spd = 0.006 + Math.random() * 0.006;
     e.off = (Math.random() < 0.5 ? -1 : 1) * 0.36;
   });
+  markShadow();
+  pointerDirty = true;
 }
 
 function disposeObj(obj){
   if (!obj) return;
-  var seen = [];
-  var mark = function(x){ if (!x || seen.indexOf(x) >= 0) return false; seen.push(x); return true; };
+  var seen = typeof Set !== "undefined" ? new Set() : null;
+  var arr = seen ? null : [];
+  var mark = function(x){
+    if (!x) return false;
+    if (SHARED_3D && SHARED_3D.has(x)) return false;
+    if (seen) { if (seen.has(x)) return false; seen.add(x); return true; }
+    if (arr.indexOf(x) >= 0) return false;
+    arr.push(x); return true;
+  };
   obj.traverse(function(c){
     if (c.geometry && c.geometry.dispose && mark(c.geometry)) c.geometry.dispose();
     if (c.material) {
@@ -2038,9 +2568,7 @@ function disposeObj(obj){
       mats.forEach(function(m){
         if (!mark(m)) return;
         if (m.map && m.map.dispose && mark(m.map)) m.map.dispose();
-        var cached = false;
-        for (var k in MC) { if (MC[k] === m) { cached = true; break; } }
-        if (!cached && m.dispose) m.dispose();
+        if (m.dispose) m.dispose();
       });
     }
   });
@@ -2048,29 +2576,51 @@ function disposeObj(obj){
 
 function clearScene(){
   if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  closeBact();
   if (SC) {
     BL.forEach(function(g){ SC.remove(g); disposeObj(g); });
-    SM.forEach(function(s){ SC.remove(s.m); disposeObj(s.m); });
     RG.forEach(function(r){ SC.remove(r.m); disposeObj(r.m); });
     if (PROV_GRP) { SC.remove(PROV_GRP); disposeObj(PROV_GRP); PROV_GRP = null; }
   }
   GROUND_TEX = null; GROUND_MAT = null; BR_GRP = null;
   BL = []; SM = []; RG = []; OC = {};
+  GRID = new Array(G * G);
+  if (SM_IM) SM_IM.count = 0;
+  lastPopGrow = -999;
   if (hov) hov.visible = false;
+  markShadow();
 }
 
 function onKey(e){
-  if (!S || $("oyn").classList.contains("hid") || !$("dc").classList.contains("hid") || !$("intro").classList.contains("hid")) return;
-  var k = e.key, d = 1.2;
-  if (k === "ArrowLeft" || k === "a" || k === "A") TG.x = cl(TG.x - d, -18, 18);
-  if (k === "ArrowRight" || k === "d" || k === "D") TG.x = cl(TG.x + d, -18, 18);
-  if (k === "ArrowUp" || k === "w" || k === "W") TG.z = cl(TG.z - d, -18, 18);
-  if (k === "ArrowDown" || k === "s" || k === "S") TG.z = cl(TG.z + d, -18, 18);
+  if (!S || $("oyn").classList.contains("hid")) return;
+  var k = e.key;
+  if (!$("intro").classList.contains("hid")) {
+    if (k === "Escape" || k === "Enter") $("ia").click();
+    return;
+  }
+  if (!$("dc").classList.contains("hid")) return;
+  if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "Z")) {
+    if (!$("un").classList.contains("hid")) { e.preventDefault(); $("un").click(); }
+    return;
+  }
+  var d = 1.4, fX = -Math.cos(ang), fZ = -Math.sin(ang), rX = Math.sin(ang), rZ = -Math.cos(ang);
+  if (k === "ArrowLeft" || k === "a" || k === "A") { TG.x = cl(TG.x - rX * d, -20, 20); TG.z = cl(TG.z - rZ * d, -20, 20); }
+  if (k === "ArrowRight" || k === "d" || k === "D") { TG.x = cl(TG.x + rX * d, -20, 20); TG.z = cl(TG.z + rZ * d, -20, 20); }
+  if (k === "ArrowUp" || k === "w" || k === "W") { TG.x = cl(TG.x + fX * d, -20, 20); TG.z = cl(TG.z + fZ * d, -20, 20); }
+  if (k === "ArrowDown" || k === "s" || k === "S") { TG.x = cl(TG.x - fX * d, -20, 20); TG.z = cl(TG.z - fZ * d, -20, 20); }
   if (k === "q" || k === "Q") tang -= Math.PI / 2;
   if (k === "e" || k === "E") tang += Math.PI / 2;
   if (k === "+" || k === "=") zm = cl(zm * 1.15, 0.45, 2.6);
   if (k === "-") zm = cl(zm * 0.87, 0.45, 2.6);
-  if (k === "Escape") { cur = null; buildDock(); }
+  var tyKeys = Object.keys(TY);
+  if (k >= "1" && k <= "8") {
+    var tk = tyKeys[+k - 1];
+    if (tk) { cur = tk; pend = null; closeBact(); lk = ""; buildDock(); hint(); }
+  }
+  if (k === "Escape") {
+    if (selB) closeBact();
+    else { cur = null; pend = null; lk = ""; $("tt").classList.add("hid"); if (hov) hov.visible = false; buildDock(); }
+  }
 }
 
 function init3(){
@@ -2081,6 +2631,7 @@ function init3(){
     TG = {x: 0, z: 0};
     zm = 0.85;
     ang = tang = Math.PI / 4;
+    ptrs = {}; pinchUsed = false;
     buildProvince3D(S.kod);
     loop();
     return;
@@ -2090,36 +2641,47 @@ function init3(){
   MS = new THREE.Vector2(9, 9);
   PLN = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   var cv = $("cv");
+  initShared3D();
   R3 = new THREE.WebGLRenderer({canvas: cv, antialias: true});
-  R3.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   R3.shadowMap.enabled = true;
+  R3.shadowMap.autoUpdate = false;
   R3.shadowMap.type = THREE.PCFSoftShadowMap;
   SC = new THREE.Scene();
   SC.background = new THREE.Color(0xE6ECEA);
   SC.fog = new THREE.Fog(0xE6ECEA, 78, 195);
   CM = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 240);
 
-  /* Sabit gün ışığı (yapay gece/gündüz döngüsü yok) */
-  SC.add(new THREE.HemisphereLight(0xF8FAFC, 0xC6CEC9, 0.86));
-  var sunL = new THREE.DirectionalLight(0xFFFBF2, 0.72);
+  /* Dengeli gün ışığı ve gölge kontrastı (2048×2048 isteğe bağlı güncellenen yumuşak gölge) */
+  SC.add(new THREE.HemisphereLight(0xF8FAFC, 0xB8C2BC, 0.68));
+  var sunL = new THREE.DirectionalLight(0xFFFBF2, 0.88);
   sunL.position.set(18, 32, 14);
   sunL.castShadow = true;
   sunL.shadow.mapSize.set(2048, 2048);
+  sunL.shadow.bias = -0.0006;
+  sunL.shadow.normalBias = 0.02;
   var sc = sunL.shadow.camera;
   sc.left = sc.bottom = -32; sc.right = sc.top = 32;
+  sc.near = 10; sc.far = 95;
   SC.add(sunL);
 
-  hov = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.10, 0.96), new THREE.MeshBasicMaterial({color: 0x1D4E56, transparent: true, opacity: 0.50}));
+  hov = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.10, 0.96), new THREE.MeshBasicMaterial({color: 0x1D4E56, transparent: true, opacity: 0.42}));
   hov.visible = false; SC.add(hov);
 
-  /* Sade gerçekçi araç ve yaya havuzu (yollar il poligonuna göre atanır) */
+  /* Instanced araç (36 → 1 DC), yaya (180 → 1 DC), duman (240 → 1 DC) ve bulut (18 → 1 DC) havuzu */
   var VEH = [0x334155, 0x64748B, 0xF8FAFC, 0x1D4E56, 0x78716C, 0x7F1D1D], cc = new THREE.Color();
+  CARS_IM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.13, 0.15), new THREE.MeshLambertMaterial({color: 0xffffff}), 36);
+  CARS_IM.frustumCulled = false;
+  CARS_IM.castShadow = false;
   for (var c = 0; c < 36; c++) {
-    var m2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.13, 0.15), M(rnd(VEH)));
-    m2.castShadow = true; m2.visible = false; SC.add(m2);
-    CARS.push({m: m2, seg: null, pos: 0, dir: 1, spd: 0.02, off: 0.14});
+    CARS.push({seg: null, pos: 0, dir: 1, spd: 0.02, off: 0.14, active: false});
+    cc.setHex(rnd(VEH));
+    CARS_IM.setColorAt(c, cc);
   }
+  SC.add(CARS_IM);
+
   PP = new THREE.InstancedMesh(new THREE.BoxGeometry(0.065, 0.16, 0.065), new THREE.MeshLambertMaterial({color: 0xffffff}), 180);
+  PP.frustumCulled = false;
   for (var n = 0; n < 180; n++) {
     PPD.push({seg: null, pos: 0, dir: 1, spd: 0.008, off: 0.36, ph: Math.random() * 6});
     cc.setHex(rnd(VEH));
@@ -2127,51 +2689,99 @@ function init3(){
   }
   SC.add(PP);
 
-  /* Hafif bulut silüetleri */
+  SM_IM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.10, 7, 7), new THREE.MeshBasicMaterial({color: 0xD8DDE3, transparent: true, opacity: 0.36, depthWrite: false}), SM_MAX);
+  SM_IM.frustumCulled = false;
+  SM_IM.count = 0;
+  SC.add(SM_IM);
+
+  CL_IM = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), new THREE.MeshBasicMaterial({color: 0xFFFFFF, transparent: true, opacity: 0.36, depthWrite: false}), 18);
+  CL_IM.frustumCulled = false;
   for (var k = 0; k < 6; k++) {
-    var cg = new THREE.Group();
+    var cx0 = Math.random() * 60 - 30, cy0 = 14 + Math.random() * 2, cz0 = Math.random() * 50 - 25;
     for (var q = 0; q < 3; q++) {
-      var b = new THREE.Mesh(new THREE.SphereGeometry(1 + Math.random() * 0.5, 8, 6), new THREE.MeshBasicMaterial({color: 0xFFFFFF, transparent: true, opacity: 0.40}));
-      b.position.set(q * 1.2, 0, Math.random() * 0.6); b.scale.y = 0.38; cg.add(b);
+      var cr = 1 + Math.random() * 0.5;
+      CLD.push({x: cx0 + q * 1.2, y: cy0, z: cz0 + Math.random() * 0.6, r: cr});
     }
-    cg.position.set(Math.random() * 60 - 30, 14 + Math.random() * 2, Math.random() * 50 - 25);
-    SC.add(cg); CL.push(cg);
   }
+  SC.add(CL_IM);
 
   zm = 0.85;
   rs();
   buildProvince3D(S.kod);
   addEventListener("resize", rs);
   addEventListener("keydown", onKey);
+  if (document.addEventListener) {
+    document.addEventListener("visibilitychange", function(){
+      if (!document.hidden && clk) clk.getDelta();
+    });
+  }
 
+  var setMS = function(e){
+    var rc = cv.getBoundingClientRect();
+    MS.set(((e.clientX - rc.left) / (rc.width || 1)) * 2 - 1, -((e.clientY - rc.top) / (rc.height || 1)) * 2 + 1);
+    pointerDirty = true;
+    return rc;
+  };
+  var moveTT = function(cx, cy){
+    var t = $("tt");
+    t.style.left = Math.max(8, Math.min(cx + 14, innerWidth - 268)) + "px";
+    t.style.top = Math.max(52, Math.min(cy + 14, innerHeight - 160)) + "px";
+  };
   cv.onpointerdown = function(e){
-    dr = {x: e.clientX, y: e.clientY}; mv = 0;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    ptrs[e.pointerId] = {x: e.clientX, y: e.clientY};
+    var pKeys = Object.keys(ptrs);
+    if (pKeys.length === 1) {
+      dr = {x: e.clientX, y: e.clientY}; mv = 0; pinchUsed = false;
+    } else if (pKeys.length >= 2) {
+      pinchUsed = true; dr = null;
+      var p1 = ptrs[pKeys[0]], p2 = ptrs[pKeys[1]];
+      pinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+    }
     try { cv.setPointerCapture(e.pointerId); } catch(err) {}
   };
   cv.onpointermove = function(e){
-    MS.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    var t = $("tt");
-    t.style.left = Math.min(e.clientX + 16, innerWidth - 256) + "px";
-    t.style.top = Math.min(e.clientY + 16, innerHeight - 130) + "px";
-    if (dr && e.buttons) {
+    var rc = setMS(e);
+    if (!COARSE) moveTT(e.clientX, e.clientY);
+    if (ptrs[e.pointerId]) ptrs[e.pointerId] = {x: e.clientX, y: e.clientY};
+    var pKeys = Object.keys(ptrs);
+    if (pKeys.length >= 2) {
+      var p1 = ptrs[pKeys[0]], p2 = ptrs[pKeys[1]];
+      var nd = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      if (pinchDist > 0) zm = cl(zm * (nd / pinchDist), 0.45, 2.6);
+      pinchDist = nd;
+      return;
+    }
+    if (dr) {
       var dx = e.clientX - dr.x, dy = e.clientY - dr.y;
       mv += Math.abs(dx) + Math.abs(dy);
       dr = {x: e.clientX, y: e.clientY};
-      if (mv > 8) {
-        var kk = (CM.right - CM.left) / CM.zoom / innerWidth;
-        TG.x = cl(TG.x - Math.sin(ang) * dx * kk - Math.cos(ang) * dy * kk, -18, 18);
-        TG.z = cl(TG.z + Math.cos(ang) * dx * kk - Math.sin(ang) * dy * kk, -18, 18);
+      if (mv > (COARSE ? 12 : 8)) {
+        var kk = (CM.right - CM.left) / CM.zoom / (rc.width || innerWidth);
+        var dyc = dy / 0.5913;
+        TG.x = cl(TG.x - Math.sin(ang) * dx * kk - Math.cos(ang) * dyc * kk, -20, 20);
+        TG.z = cl(TG.z + Math.cos(ang) * dx * kk - Math.sin(ang) * dyc * kk, -20, 20);
       }
     }
   };
-  cv.onpointerup = function(e){
-    if (mv <= 8 && S) {
-      MS.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-      hit(true);
+  var endPtr = function(e){
+    var wasMulti = pinchUsed || Object.keys(ptrs).length > 1;
+    delete ptrs[e.pointerId];
+    if (Object.keys(ptrs).length === 0) {
+      if (!wasMulti && (e.pointerType !== "mouse" || e.button === 0) && mv <= (COARSE ? 12 : 8) && S) {
+        setMS(e);
+        if (COARSE) moveTT(e.clientX, e.clientY);
+        hit(true);
+      }
+      dr = null; pinchUsed = false; pinchDist = 0;
+    } else if (Object.keys(ptrs).length === 1) {
+      dr = null;
     }
-    dr = null;
   };
+  cv.onpointerup = endPtr;
+  cv.onpointercancel = function(e){ delete ptrs[e.pointerId]; if (!Object.keys(ptrs).length) { dr = null; pinchUsed = false; pinchDist = 0; } };
   cv.onpointerleave = function(){
+    if (Object.keys(ptrs).length) return;
     MS.set(9, 9);
     if (hov) hov.visible = false;
     $("tt").classList.add("hid");
@@ -2192,6 +2802,7 @@ function rs(){
   if (a < 1) { CM.left = -v; CM.right = v; CM.top = v / a; CM.bottom = -v / a; }
   else { CM.left = -v * a; CM.right = v * a; CM.top = v; CM.bottom = -v; }
   CM.updateProjectionMatrix();
+  R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   R3.setSize(w, h, false);
 }
 function tileAt(){
@@ -2203,15 +2814,63 @@ function tileAt(){
 }
 function pillH(q){ var p = pillOf(q); return '<span class="pill" style="background:' + p[1] + '">' + p[0] + "</span>"; }
 function ttShow(h){ var e = $("tt"); e.innerHTML = h; e.classList.remove("hid"); }
+function closeBact(){
+  selB = null;
+  var el = $("bact");
+  if (el) el.classList.add("hid");
+}
+function openBact(g){
+  selB = g;
+  var o = g.userData, tl = TILE[o.i + "_" + o.j], el = $("bact");
+  var upCost = Math.round(0.65 * tileCost(o.t, tl));
+  var refund = Math.round(0.35 * TY[o.t].c * S.R0 * S.infl);
+  var upkeep = Math.round(0.0068 * S.R0 * S.mf * TY[o.t].m * (o.lv === 2 ? 1.35 : 1));
+  var effPct = Math.round((o.eff || 1) * 100);
+  var canUp = o.lv < 2 && S.money >= upCost;
+  el.innerHTML =
+    '<div class="bact-hd"><b>' + TY[o.t].n + ' · Sv. ' + (o.lv || 1) + pillH(o.q || 0) + '</b><button class="sc" id="bact-x" style="padding:2px 8px;min-height:28px" aria-label="Kapat">×</button></div>' +
+    '<div class="bact-meta">Verim: <b>%' + effPct + '</b> · Bakım: <b>' + F(upkeep) + ' br/yıl</b>' + (S.retro && o.t !== "p" ? ' · <b>Sismik güçlendirmeli</b>' : '') + '<br>' + (o.why || '') + '</div>' +
+    '<div class="bact-btns">' +
+      (o.lv < 2 ? '<button class="pr" id="bact-up"' + (canUp ? '' : ' disabled') + '>Yükselt (+%55 · ' + F(upCost) + ' br)</button>' : '<button class="sc" disabled>Azami Seviye (Sv. 2)</button>') +
+      '<button class="sc bact-del" id="bact-del">Yık (+' + F(refund) + ' br iade)</button>' +
+    '</div>';
+  el.classList.remove("hid");
+  $("bact-x").onclick = closeBact;
+  var upb = $("bact-up");
+  if (upb) upb.onclick = function(){
+    if (o.lv >= 2 || S.money < upCost) return;
+    S.money -= upCost;
+    o.lv = 2;
+    if (o.upMesh) o.upMesh.visible = true;
+    ring(o.i - OF, o.j - OF, 0x15803D);
+    markShadow();
+    refresh(); hud(); snd("u");
+    toast(TY[o.t].n + " Sv. 2'ye yükseltildi (+%55 kapasite)", "#1E6B4B");
+    openBact(g);
+  };
+  $("bact-del").onclick = function(){
+    S.money += refund;
+    kill(g);
+    snd("o"); lk = ""; hud();
+    toast(TY[o.t].n + " kaldırıldı (+" + F(refund) + " br iade)", "#52525B");
+  };
+}
 
 function hit(click){
   var u = tileAt();
-  if (!u || !S) { if (hov) hov.visible = false; $("tt").classList.add("hid"); lk = ""; return; }
+  if (!u || !S) { if (hov) hov.visible = false; if (!COARSE) $("tt").classList.add("hid"); lk = ""; return; }
   var k = u.i + "_" + u.j, tl = TILE[k];
   if (!tl || !tl.inProv) {
     hov.visible = false;
     var okOut = "out|" + k;
     if (okOut !== lk) { lk = okOut; ttShow("<b>İl Sınırı Dışı</b><br>Komşu alan veya deniz yüzeyine inşaat yapılamaz."); }
+    if (click) { pend = null; closeBact(); }
+    return;
+  }
+  if (tl.island) {
+    hov.visible = false;
+    if ("isl|" + k !== lk) { lk = "isl|" + k; ttShow("<b>Kopuk Adacık / Yolsuz Parsel</b><br>Ulaşım ağı bağlantısı olmadığı için yapılaşmaya kapalıdır."); }
+    if (click) { pend = null; closeBact(); }
     return;
   }
   var rd = tl.road, br = tl.bridge, og = OC[k], free = !og && !rd && !br;
@@ -2220,27 +2879,38 @@ function hit(click){
   var ok = free && cur && S.money >= cost;
   hov.visible = true;
   hov.position.set(u.i - OF, 0.08, u.j - OF);
-  hov.material.color.setHex(!free || !cur || !ok ? 0x71717A : rq.q >= 0.25 ? 0x1E6B4B : rq.q > -0.25 ? 0x1D4E56 : 0x991B1B);
+  if (!free || !cur || !ok) { hov.material.color.setHex(0x71717A); hov.material.opacity = 0.35; }
+  else if (rq.q >= 0.25) { hov.material.color.setHex(0x15803D); hov.material.opacity = 0.62; }
+  else if (rq.q > -0.25) { hov.material.color.setHex(0x1D4E56); hov.material.opacity = 0.38; }
+  else { hov.material.color.setHex(0xDC2626); hov.material.opacity = 0.65; }
 
   var tags = (tl.coast ? " · Kıyı" : "") + (tl.steep ? " · Eğimli (+" + Math.round(S.meta.eng * 100) + "%)" : "");
-  var key = k + "|" + cur + "|" + BL.length + "|" + (ok ? 1 : 0) + "|" + (S.retro ? 1 : 0) + "|" + S.y;
+  var upkeep = cur ? TY[cur].m * 0.0068 * S.R0 * S.mf : 0;
+  var key = k + "|" + cur + "|" + BL.length + "|" + (ok ? 1 : 0) + "|" + (S.retro ? 1 : 0) + "|" + S.y + "|" + (pend === k ? 1 : 0);
   if (key !== lk) {
     lk = key;
     if (rd) ttShow("<b>Ulaşım Ağı</b><br>Yol parseline yapı inşa edilemez.");
     else if (br) ttShow("<b>Köprü Bağlantı Noktası</b><br>İki yaka geçiş alanı yapılaşmaya kapalıdır.");
     else if (og) {
       var o = og.userData;
-      ttShow("<b>" + TY[o.t].n + "</b>" + pillH(o.q || 0) + "<br>" + (o.why || "") + (S.retro && o.t !== "p" ? "<br><span style='color:#1D4E56;font-weight:600'>Sismik güçlendirme aktif</span>" : ""));
+      ttShow("<b>" + TY[o.t].n + " · Sv. " + (o.lv || 1) + "</b>" + pillH(o.q || 0) + "<br>" + (o.why || "") + "<br><span class='muted'>Yükseltmek veya yıkmak için tıklayın</span>");
     } else if (cur) {
-      ttShow("<b>" + TY[cur].n + "</b>" + pillH(rq.q) + " <span class='muted'>" + F(cost) + " ₺" + tags + "</span><br>" + rq.why + (ok ? "" : "<br><b style='color:#991B1B'>Bütçe yetersiz</b>"));
+      var tapNote = (COARSE && pend === k) ? "<br><b style='color:#1D4E56'>Kurmak için aynı parsele tekrar dokunun</b>" : "";
+      ttShow("<b>" + TY[cur].n + "</b>" + pillH(rq.q) + " <span class='muted'>" + F(cost) + " br" + tags + " · bakım " + F(upkeep) + " br/yıl</span><br>" + rq.why + (ok ? tapNote : "<br><b style='color:#991B1B'>Bütçe yetersiz</b>"));
     } else {
       ttShow("<b>Boş Parsel" + tags + "</b><br>Soldan bir yapı türü seçin.");
     }
   }
   if (click) {
-    if (rd || br || og || !cur) { pend = null; return; }
-    if (!ok) { snd("b"); toast(ic("alert") + " Bütçe yetersiz (" + F(cost) + " ₺ gerekli)", "#991B1B"); return; }
-    if (COARSE && pend !== k) { pend = k; return; }
+    if (og) { pend = null; openBact(og); return; }
+    closeBact();
+    if (rd || br || !cur) { pend = null; return; }
+    if (!ok) { snd("b"); toast(ic("alert") + " Bütçe yetersiz (" + F(cost) + " br gerekli)", "#991B1B"); return; }
+    if (COARSE && pend !== k) {
+      pend = k; lk = "";
+      ttShow("<b>" + TY[cur].n + "</b>" + pillH(rq.q) + " <span class='muted'>" + F(cost) + " br" + tags + "</span><br>" + rq.why + "<br><b style='color:#1D4E56'>Kurmak için aynı parsele tekrar dokunun</b>");
+      return;
+    }
     pend = null;
     S.money -= cost;
     var g = place(cur, u.i, u.j);
@@ -2277,66 +2947,111 @@ $("un").onclick = function(){
 
 function loop(){
   rafId = requestAnimationFrame(loop);
-  var t = clk.getElapsedTime(), fast = t < ty;
-  ang += (tang - ang) * 0.08;
-  CM.zoom += (zm - CM.zoom) * 0.15;
+  if (document.hidden) return;
+  var dt = Math.min(clk.getDelta(), 0.05), dt60 = dt * 60;
+  var t = clk.elapsedTime, fast = t < ty && !REDUCED_MOTION;
+  var camMoved = Math.abs(tang - ang) > 0.0008 || Math.abs(zm - CM.zoom) > 0.0008;
+  ang += (tang - ang) * (REDUCED_MOTION ? 1 : 1 - Math.pow(1 - 0.08, dt60));
+  CM.zoom += (zm - CM.zoom) * (REDUCED_MOTION ? 1 : 1 - Math.pow(1 - 0.15, dt60));
   CM.updateProjectionMatrix();
-  var r = 30, sk = shake > 0 ? (Math.random() - 0.5) * shake : 0;
-  shake = Math.max(0, shake - 0.018);
+  var r = 30, sk = (!REDUCED_MOTION && shake > 0) ? (Math.random() - 0.5) * shake : 0;
+  shake = Math.max(0, shake - 0.018 * dt60);
   CM.position.set(TG.x + Math.cos(ang) * r + sk, 22 + sk, TG.z + Math.sin(ang) * r + sk);
   CM.lookAt(TG.x, 0, TG.z);
 
-  BL.forEach(function(g){
-    var a = (t - g.userData.t0) / 0.65;
-    if (a < 0) return;
-    a = Math.min(a, 1);
+  var popGrow = (S && S.p0pop) ? cl((S.cur.T / S.p0pop) - 1, -0.06, 0.35) : 0;
+  var popChanged = Math.abs(popGrow - lastPopGrow) > 0.001;
+  if (popChanged) { lastPopGrow = popGrow; markShadow(); }
+  var anyAnim = false;
+  for (var bi = 0; bi < BL.length; bi++) {
+    var bg = BL[bi], bu = bg.userData;
+    if (!popChanged && bu.animDone) continue;
+    var a = REDUCED_MOTION ? 1 : (t - bu.t0) / 0.65;
+    if (a < 0) { anyAnim = true; continue; }
+    if (a >= 1) { a = 1; bu.animDone = true; } else anyAnim = true;
     var ease = 1 - Math.pow(1 - a, 3);
-    g.scale.y = Math.max(0.001, ease);
-  });
-  SM.forEach(function(s){
-    var q = (t * 0.35 + s.p) % 1;
-    s.m.position.set(s.x + q * 0.25, 0.92 + q * 1.0, s.z);
-    s.m.scale.setScalar(0.55 + q * 1.25);
-    s.m.material.opacity = 0.48 * (1 - q);
-  });
-  for (var i = RG.length - 1; i >= 0; i--) {
-    var g = RG[i], a = (t - g.t) / 0.85;
-    if (a > 1) { SC.remove(g.m); disposeObj(g.m); RG.splice(i, 1); continue; }
-    g.m.scale.setScalar(1 + a * 2.6);
-    g.m.material.opacity = 0.85 * (1 - a);
+    var ev = bu.isH ? (1 + 0.18 * popGrow) : 1;
+    var lvH = bu.lv === 2 ? 1.12 : 1;
+    bu.body.scale.y = Math.max(0.001, ease * ev * lvH);
   }
-  CARS.forEach(function(c){
-    if (!c.seg) return;
-    c.pos += c.dir * c.spd * (fast ? 3.5 : 1);
-    if (c.pos > c.seg.end) { c.pos = c.seg.end; c.dir = -1; }
-    if (c.pos < c.seg.start) { c.pos = c.seg.start; c.dir = 1; }
-    var p0 = c.pos - OF, pf = c.seg.fixed - OF + c.off;
-    if (c.seg.ax) { c.m.position.set(p0, 0.12, pf); c.m.rotation.y = 0; }
-    else { c.m.position.set(pf, 0.12, p0); c.m.rotation.y = Math.PI / 2; }
-  });
-  CL.forEach(function(c){
-    c.position.x += 0.003;
-    if (c.position.x > 34) c.position.x = -34;
-  });
+  if (anyAnim) markShadow();
+
+  if (SM_IM && SM.length) {
+    _Q.set(0, 0, 0, 1);
+    for (var si = 0; si < SM.length; si++) {
+      var s = SM[si], sq = (t * 0.32 + s.p) % 1;
+      var sy0 = (s.own && s.own.userData.lv === 2) ? 1.24 : 1.11;
+      var scS = Math.sin(sq * Math.PI) * (0.55 + sq * 0.95);
+      _V3.set(s.x + sq * 0.25, sy0 + sq * 0.95, s.z);
+      _S3.set(scS, scS, scS);
+      _M4.compose(_V3, _Q, _S3);
+      SM_IM.setMatrixAt(si, _M4);
+    }
+    SM_IM.instanceMatrix.needsUpdate = true;
+  }
+
+  for (var i = RG.length - 1; i >= 0; i--) {
+    var g = RG[i], ra = (t - g.t) / 0.85;
+    if (ra > 1) { SC.remove(g.m); disposeObj(g.m); RG.splice(i, 1); continue; }
+    g.m.scale.setScalar(1 + ra * 2.6);
+    g.m.material.opacity = 0.85 * (1 - ra);
+  }
+
+  if (CARS_IM && CARS_IM.count > 0) {
+    _S3.set(1, 1, 1);
+    var s90 = 0.70710678;
+    for (var ci = 0; ci < CARS.length; ci++) {
+      var c = CARS[ci];
+      if (!c.active || !c.seg) continue;
+      c.pos += c.dir * c.spd * (fast ? 3.5 : 1) * dt60;
+      if (c.pos > c.seg.end) { c.pos = c.seg.end; c.dir = -1; }
+      if (c.pos < c.seg.start) { c.pos = c.seg.start; c.dir = 1; }
+      var p0 = c.pos - OF, pf = c.seg.fixed - OF + c.off;
+      if (c.seg.ax) { _V3.set(p0, 0.12, pf); _Q.set(0, 0, 0, 1); }
+      else { _V3.set(pf, 0.12, p0); _Q.set(0, s90, 0, s90); }
+      _M4.compose(_V3, _Q, _S3);
+      CARS_IM.setMatrixAt(ci, _M4);
+    }
+    CARS_IM.instanceMatrix.needsUpdate = true;
+  }
+
+  if (CL_IM) {
+    _Q.set(0, 0, 0, 1);
+    for (var cli = 0; cli < CLD.length; cli++) {
+      var cd = CLD[cli];
+      cd.x += 0.003 * dt60;
+      if (cd.x > 34) cd.x = -34;
+      _V3.set(cd.x, cd.y, cd.z);
+      _S3.set(cd.r, cd.r * 0.38, cd.r);
+      _M4.compose(_V3, _Q, _S3);
+      CL_IM.setMatrixAt(cli, _M4);
+    }
+    CL_IM.instanceMatrix.needsUpdate = true;
+  }
+
   if (S) {
-    var mx = new THREE.Matrix4(), hasSegs = PROV && PROV.roadSegs.length > 0;
+    var hasSegs = PROV && PROV.roadSegs.length > 0;
     var n = hasSegs ? cl(Math.round(Math.log10(Math.max(1000, S.cur.T)) * 26 - 98), 26, 180) : 0;
     PP.count = n;
     for (var k = 0; k < n; k++) {
       var e = PPD[k];
       if (!e.seg) continue;
-      e.pos += e.dir * e.spd * (fast ? 3.5 : 1);
+      e.pos += e.dir * e.spd * (fast ? 3.5 : 1) * dt60;
       if (e.pos > e.seg.end) { e.pos = e.seg.end; e.dir = -1; }
       if (e.pos < e.seg.start) { e.pos = e.seg.start; e.dir = 1; }
       var q = e.pos - OF, qf = e.seg.fixed - OF + e.off;
       var y = 0.09 + Math.abs(Math.sin(t * 7 + e.ph)) * 0.015;
-      if (e.seg.ax) mx.makeTranslation(q, y, qf);
-      else mx.makeTranslation(qf, y, q);
-      PP.setMatrixAt(k, mx);
+      if (e.seg.ax) _M4.makeTranslation(q, y, qf);
+      else _M4.makeTranslation(qf, y, q);
+      PP.setMatrixAt(k, _M4);
     }
     PP.instanceMatrix.needsUpdate = true;
-    if (MS.x < 9 && !dr) hit(false);
+    if (MS.x < 9 && !dr && !COARSE && (pointerDirty || camMoved)) {
+      pointerDirty = false;
+      hit(false);
+    }
   }
+  if (shadowDirty) { R3.shadowMap.needsUpdate = true; shadowDirty = false; }
   R3.render(SC, CM);
 }
 
@@ -2366,17 +3081,18 @@ $("go").onclick = function(){
     k: 2,
     j: 15,
     u: g25.nufus >= 750000 ? 2 : 1,
-    p: 5
+    p: 2
   };
   var ip = pv ? ind(pv.erkek, pv.kadin) : i0;
   var scn = SCN[scnKey];
-  var eqInit = cl(meta.sis * (0.7 + 0.6 * (meta.eski / 50)), 0.45, 1.85) * scn.sismik;
+  var eqInit = cl(meta.sis * (0.7 + 0.6 * (meta.eski / 50)) * scn.sismik, 0.45, 1.95);
   S = {
     cur: i0, sc: 60, kod: sel, scn: scnKey, y: 2025,
     E: E, K: K, E0: E.slice(), K0: K.slice(),
     fr: fr, res: res, n: n, R0: 1, money: 0, prod: 1,
-    meta: meta, hh: meta.hh, ort0: i0.ort, hhCostMul: cl(TR_HH / meta.hh, 0.82, 1.22),
-    layer: "mimari", retro: 0, transitUp: 0, decisions: [],
+    meta: meta, hh: meta.hh, ort0: i0.ort, yas0: i0.yas,
+    hhCostMul: cl(0.85 + 0.15 * (meta.hh / TR_HH), 0.88, 1.18),
+    layer: "mimari", retro: 0, transitUp: 0, decisions: [], accessRatio: 1,
     fx: {ma: 0, fm: 0, mo: 1, once: 0, eq: eqInit},
     sp: 0, Q: [], infl: 1, mf: 1, streak: 0, bd: {},
     nb: 0, good: 0, news: [], right: 0, asked: 0,
@@ -2396,49 +3112,67 @@ $("go").onclick = function(){
   $("oyn").classList.remove("hid");
   $("intro").classList.remove("hid");
   $("gis-leg").classList.add("hid");
-  document.querySelectorAll("#gis-bar button").forEach(function(b){ b.classList.toggle("on", b.dataset.l === "mimari"); });
+  document.querySelectorAll("#gis-bar button").forEach(function(b){
+    var on = b.dataset.l === "mimari";
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (innerWidth <= 860) $("adv").classList.add("hid");
+  else $("adv").classList.remove("hid");
   $("nw").innerHTML = "";
-  hs = 0; cur = "h"; shake = 0; lk = ""; pend = null;
+  hs = 0; cur = "h"; shake = 0; lk = ""; pend = null; selB = null;
 
   init3();
 
-  /* Başlangıç yerleşimini gerçek il poligonunun içine yerleştir */
+  /* Başlangıç yerleşimini gerçek il poligonunun içine ve iki yakaya dengeli yerleştir */
   var frMain = [], frAlt = [], i, j;
   for (i = 0; i < G; i++) for (j = 0; j < G; j++) {
     var tl = TILE[i + "_" + j];
-    if (!tl || !tl.inProv || tl.road || tl.bridge) continue;
+    if (!tl || !tl.inProv || tl.island || tl.road || tl.bridge) continue;
     var dist = Math.hypot(i - PROV.mainCenter.i, j - PROV.mainCenter.j) + Math.random() * 2.2;
     if (PROV.multiZone && tl.zone === PROV.altZ) frAlt.push([i, j, dist]);
     else frMain.push([i, j, dist]);
   }
   frMain.sort(function(a, b){ return a[2] - b[2]; });
   frAlt.sort(function(a, b){ return a[2] - b[2]; });
-  var ty0 = [], tj = [];
-  for (var t in N0) for (var q = 0; q < N0[t]; q++) (t === "j" ? tj : ty0).push(t);
+  var th0 = [], ty0 = [], tj = [];
+  for (var t in N0) for (var q = 0; q < N0[t]; q++) {
+    if (t === "j") tj.push(t);
+    else if (t === "h") th0.push(t);
+    else ty0.push(t);
+  }
   ty0.sort(function(){ return Math.random() - 0.5; });
-  ty0 = ty0.concat(tj);
-  var altCount = PROV.multiZone ? Math.min(frAlt.length, Math.round(ty0.length * 0.30)) : 0;
-  var mainSlots = frMain.slice(0, ty0.length - altCount), altSlots = frAlt.slice(0, altCount);
-  var chosen = mainSlots.concat(altSlots);
-  ty0.forEach(function(t, k){
-    var slot = chosen[k] || frMain[k];
-    if (slot) place(t, slot[0], slot[1], 0.12 + k * 0.02);
+  var assign = function(list, altShare){
+    var aN = PROV.multiZone ? Math.min(frAlt.length, Math.round(list.length * altShare)) : 0;
+    var mN = list.length - aN;
+    var out = [];
+    for (var ix = 0; ix < mN; ix++) if (frMain.length) out.push([list[ix], frMain.shift()]);
+    for (var jx = 0; jx < aN; jx++) if (frAlt.length) out.push([list[mN + jx], frAlt.shift()]);
+    return out;
+  };
+  var paired = assign(th0, 0.30).concat(assign(ty0, 0.30), assign(tj, 0.30));
+  paired.forEach(function(pr, k){
+    var slot = pr[1];
+    if (slot) place(pr[0], slot[0], slot[1], 0.12 + k * 0.02);
   });
 
   refresh();
+  S.NE0 = Object.assign({}, S.NE);
+  S.acc0 = S.accessRatio;
   var LF0 = i0.W * (0.53 + Math.min(0.05, 0.006 * S.NE.k));
   var J0 = LF0 * 0.90;
   S.R0 = J0 * 0.012;
-  S.money = 0.55 * S.R0;
+  S.money = 0.62 * S.R0;
+  var accMul0 = 0.84 + 0.16 * (S.accessRatio || 1);
   var C0 = {
     i: 0.78 * (i0.T / S.hh),
-    e: 0.80 * i0.e5,
-    h: 0.76 * (i0.T - i0.y + 4 * i0.y)
+    e: 0.80 * i0.e5 / accMul0,
+    h: 0.76 * (i0.T - i0.y + 4 * i0.y) / accMul0
   };
   S.u = {
     h: C0.i / Math.max(0.5, S.NE.h),
     e: C0.e / Math.max(0.5, S.NE.e),
-    s: C0.h / Math.max(0.5, S.NE.s + 0.65 * S.NE.b),
+    s: C0.h / Math.max(0.5, S.NE.s + 0.85 * S.NE.b),
     j: J0 / Math.max(0.5, S.NE.j + 0.75 * S.NE.u)
   };
 
@@ -2450,7 +3184,7 @@ $("go").onclick = function(){
   tipTimer = setInterval(tipPick, 36000);
 };
 
-$("to-bas").onclick = function(){
+function resetToBas(){
   clearInterval(tipTimer);
   clearTimeout(decTimer);
   clearTimeout(utm);
@@ -2458,16 +3192,30 @@ $("to-bas").onclick = function(){
   clearScene();
   S = null;
   LP = null;
-  cur = "h"; shake = 0; lk = ""; pend = null;
+  cur = "h"; shake = 0; lk = ""; pend = null; selB = null;
   $("un").classList.add("hid");
   $("dc").classList.add("hid");
   $("adv").classList.remove("hid");
   $("ov").style.opacity = 0;
   $("ts").innerHTML = "";
   $("oyn").classList.add("hid");
+  $("son").classList.add("hid");
   $("bas").classList.remove("hid");
   colorMap();
   pick(sel);
+}
+$("to-bas").onclick = function(){
+  if (S && !S.over && (S.y > 2025 || S.nb > 0) && typeof confirm === "function") {
+    if (!confirm("Aktif simülasyon kaybolacak. İl seçimine dönmek istiyor musunuz?")) return;
+  }
+  resetToBas();
+};
+$("son-reset").onclick = resetToBas;
+var oynAtlas = $("oyn-atlas");
+if (oynAtlas) oynAtlas.onclick = function(e){
+  if (S && !S.over && (S.y > 2025 || S.nb > 0) && typeof confirm === "function") {
+    if (!confirm("Aktif simülasyon kaybolacak. Nüfus Atlasına dönmek istiyor musunuz?")) e.preventDefault();
+  }
 };
 
 $("ia").onclick = function(){
@@ -2479,16 +3227,21 @@ $("ia").onclick = function(){
 
 function buildDock(){
   var t = $("tb"); t.innerHTML = "";
-  Object.keys(TY).forEach(function(k){
+  var keys = Object.keys(TY);
+  keys.forEach(function(k, idx){
     var b = document.createElement("button");
     b.className = "bt" + (k === cur ? " on" : "");
     b.dataset.k = k;
+    b.setAttribute("aria-pressed", k === cur ? "true" : "false");
     b.style.setProperty("--c", BC[k]);
-    b.title = TY[k].d + (S.meta.eng > 0 ? " (Eğimli parselde +%" + Math.round(S.meta.eng * 100) + ")" : "");
-    b.innerHTML = "<i>" + ic(TY[k].ic) + "</i>" + TY[k].n + "<em>" + F(TY[k].c * S.R0 * S.infl * (k === "h" ? S.hhCostMul : 1)) + " ₺</em><span>" + TY[k].d + "</span>";
+    var baseC = TY[k].c * S.R0 * S.infl * (k === "h" ? S.hhCostMul : 1);
+    var upC = TY[k].m * 0.0068 * S.R0 * S.mf;
+    b.title = TY[k].d + " · Bakım: " + F(upC) + " br/yıl · Kısayol: " + (idx + 1) + (S.meta.eng > 0 ? " (Eğimli parselde +%" + Math.round(S.meta.eng * 100) + ")" : "");
+    b.innerHTML = "<i>" + ic(TY[k].ic) + "</i>" + TY[k].n + "<em>" + F(baseC) + " br</em><span>" + TY[k].d + " · Bakım " + F(upC) + "/yıl</span>";
     b.onclick = function(){
       cur = cur === k ? null : k;
       pend = null;
+      closeBact();
       if (hs === 1 && cur) hs = 2;
       snd("o"); lk = "";
       buildDock(); hint();
@@ -2548,14 +3301,16 @@ function markMilestone(id, label){
   toast("Hedef tamamlandı: " + label, "#1E6B4B");
 }
 
-/* Kapasite, iş gücü ve yaşam kalitesi endeksi (hanehalkı büyüklüğü ve iki yaka dengesi dahil) */
+/* Kapasite, iş gücü ve yaşam kalitesi endeksi (hanehalkı büyüklüğü, mekânsal erişim, eskime ve iki yaka dengesi dahil) */
 function cap(i){
   var u = S.u, N = S.NE;
   var hhNow = Math.max(2.1, S.hh * (1 - 0.0035 * Math.max(0, i.ort - S.ort0)));
   var reqH = i.T / hhNow;
+  var accMul = 0.84 + 0.16 * (S.accessRatio != null ? S.accessRatio : 1);
+  var gerW = 4 + Math.max(0, (i.yas - (S.yas0 || i.yas)) * 0.25);
   return {
-    e: N.e * u.e / Math.max(1, i.e5),
-    h: (N.s + 0.65 * N.b) * u.s / Math.max(1, i.T - i.y + 4 * i.y),
+    e: N.e * u.e * accMul / Math.max(1, i.e5),
+    h: (N.s + 0.85 * N.b) * u.s * accMul / Math.max(1, i.T - i.y + gerW * i.y),
     i: N.h * u.h / Math.max(1, reqH),
     hh: hhNow
   };
@@ -2567,7 +3322,7 @@ function lab(i){
 }
 function satis(i){
   var c = cap(i), l = lab(i), com = shoreBalance();
-  return cl(100 * (0.20 * cl(c.e, 0, 1) + 0.25 * cl(c.h, 0, 1) + 0.20 * cl(c.i, 0, 1) + 0.35 * cl(1 - l.u / 0.30, 0, 1)) + Math.min(8, S.NE.p * 2) - S.sp - com, 0, 100);
+  return cl(100 * (0.20 * cl(c.e, 0, 1) + 0.25 * cl(c.h, 0, 1) + 0.20 * cl(c.i, 0, 1) + 0.35 * cl(1 - l.u / 0.30, 0, 1)) + Math.min(10, S.NE.p * 1.35) - S.sp - com, 0, 100);
 }
 function chip(icn, col, val, lb, st, pct, title){
   return '<div class="ch' + (st === "b" ? " bad" : st === "w" ? " warn" : "") + '" style="--c:' + col + '" title="' + title + '"><i>' + ic(icn) + '</i><div><b>' + val + '</b><span>' + lb + '</span>' + (pct != null ? '<div class="bar"><u style="width:' + cl(pct, 0, 100) + '%;background:' + (st === "b" ? "#991B1B" : st === "w" ? "#A16207" : col) + '"></u></div>' : "") + '</div></div>';
@@ -2576,23 +3331,63 @@ function chip(icn, col, val, lb, st, pct, title){
 function hud(){
   var i = ind(S.E, S.K), c = cap(i), l = lab(i), s = satis(i);
   var st = function(v, a, b){ return v < a ? "b" : v < b ? "w" : "ok"; };
-  var h = [
-    chip("cal", "#334155", S.y, "Yıl", "ok", null, "Simülasyon 2045 yılında tamamlanır"),
-    chip("wallet", "#1D4E56", F(S.money) + " ₺", "Belediye Bütçesi", S.money < 0 ? "b" : "ok", null, "Sabit fiyatlı göreli model birimi; eksi bakiyede faiz yükü oluşur"),
-    chip("users", "#1D4E56", F(i.T), "Toplam Nüfus", "ok", null, "Güncel il toplam nüfusu"),
-    chip("scale", "#52525B", F(i.bag, 1), "Bağımlılık Oranı", i.bag > 50 ? "b" : i.bag > 38 ? "w" : "ok", Math.min(100, i.bag), "Çalışma çağındaki her 100 kişiye düşen çocuk ve yaşlı (38 üzeri bütçe yükü oluşturur)"),
-    chip("home", BC.h, "%" + F(c.i * 100), "Konut Karşılama", st(c.i, 0.7, 0.9), c.i * 100, "Hanehalkı büyüklüğüne (" + F(c.hh, 2) + " kişi) göre konut karşılama oranı"),
-    chip("school", BC.e, "%" + F(c.e * 100), "Eğitim Karşılama", st(c.e, 0.7, 0.9), c.e * 100, "Temel eğitim kapasitesi / 5–19 yaş nüfus"),
-    chip("hospital", BC.s, "%" + F(c.h * 100), "Sağlık & Bakım", st(c.h, 0.7, 0.9), c.h * 100, "Hastane ve yaşlı bakım merkezi ortak kapasitesi"),
-    chip("brief", BC.j, "%" + F(l.u * 100, 1), "İşsizlik Oranı", l.u > 0.15 ? "b" : l.u > 0.10 ? "w" : "ok", 100 - l.u * 350, "İş gücü katılımı kreş sayısıyla artar")
+  var items = [
+    ["cal", "#334155", S.y, "Yıl" + (S.low ? " · Kriz " + S.low + "/3" : ""), S.low ? "b" : "ok", null, "Simülasyon 2045 yılında tamamlanır; Yaşam Kalitesi 3 yıl üst üste 30 altı kalırsa krizle sonlanır"],
+    ["wallet", "#1D4E56", F(S.money) + " br", "Belediye Bütçesi", S.money < 0 ? "b" : "ok", null, "Sabit fiyatlı göreli bütçe birimi (br); eksi bakiyede faiz yükü oluşur"],
+    ["users", "#1D4E56", F(i.T), "Toplam Nüfus", "ok", null, "Güncel il toplam nüfusu"],
+    ["scale", "#52525B", F(i.bag, 1), "Bağımlılık Oranı", i.bag > 50 ? "b" : i.bag > 38 ? "w" : "ok", Math.min(100, i.bag), "Çalışma çağındaki her 100 kişiye düşen çocuk ve yaşlı (38 üzeri bütçe yükü oluşturur)"],
+    ["home", BC.h, "%" + F(c.i * 100), "Konut Karşılama", st(c.i, 0.7, 0.9), c.i * 100, "Hanehalkı büyüklüğüne (" + F(c.hh, 2) + " kişi) göre konut karşılama oranı"],
+    ["school", BC.e, "%" + F(c.e * 100), "Eğitim Karşılama", st(c.e, 0.7, 0.9), c.e * 100, "Temel eğitim kapasitesi ve mekânsal erişim oranı (%" + F((S.accessRatio || 0) * 100) + ")"],
+    ["hospital", BC.s, "%" + F(c.h * 100), "Sağlık & Bakım", st(c.h, 0.7, 0.9), c.h * 100, "Hastane ve yaşlı bakım merkezi ortak kapasitesi"],
+    ["brief", BC.j, "%" + F(l.u * 100, 1), "İşsizlik Oranı", l.u > 0.15 ? "b" : l.u > 0.10 ? "w" : "ok", 100 - l.u * 350, "İş gücü katılımı kreş sayısıyla artar"]
   ];
-  $("hud").innerHTML = h.join("");
-  S.cur = i; S.sc = s;
-  S.red = h.filter(function(x){ return x.indexOf("ch bad") >= 0; }).length;
+  var hudEl = $("hud");
+  if (!HUD_NODES || HUD_NODES.length !== items.length) {
+    hudEl.innerHTML = items.map(function(it){
+      return chip(it[0], it[1], it[2], it[3], it[4], it[5], it[6]);
+    }).join("");
+    HUD_NODES = [];
+    var chs = hudEl.children || [];
+    for (var hi = 0; hi < chs.length; hi++) {
+      var el = chs[hi];
+      HUD_NODES.push({
+        root: el,
+        val: el.querySelector ? el.querySelector("b") : null,
+        lbl: el.querySelector ? el.querySelector("span") : null,
+        bar: el.querySelector ? el.querySelector(".bar u") : null
+      });
+    }
+  } else {
+    for (var hj = 0; hj < items.length; hj++) {
+      var it = items[hj], nd = HUD_NODES[hj];
+      if (!nd || !nd.root) continue;
+      var cls = "ch" + (it[4] === "b" ? " bad" : it[4] === "w" ? " warn" : "");
+      if (nd.root.className !== cls) nd.root.className = cls;
+      if (nd.root.title !== it[6]) nd.root.title = it[6];
+      if (nd.val && nd.val.textContent !== String(it[2])) nd.val.textContent = String(it[2]);
+      if (nd.lbl && nd.lbl.textContent !== it[3]) nd.lbl.textContent = it[3];
+      if (nd.bar && it[5] != null) {
+        nd.bar.style.width = cl(it[5], 0, 100) + "%";
+        nd.bar.style.background = it[4] === "b" ? "#991B1B" : it[4] === "w" ? "#A16207" : it[1];
+      }
+    }
+  }
+  var redCnt = 0;
+  if (S.low) redCnt++;
+  if (S.money < 0) redCnt++;
+  if (i.bag > 50) redCnt++;
+  if (c.i < 0.7) redCnt++;
+  if (c.e < 0.7) redCnt++;
+  if (c.h < 0.7) redCnt++;
+  if (l.u > 0.15) redCnt++;
+  S.cur = i; S.sc = s; S.red = redCnt;
   $("tl-title").textContent = D[S.kod].il_adi + " · " + SCN[S.scn].ad + " · " + S.y;
   $("qol-val").textContent = F(s);
+  $("qol-wrap").classList.toggle("crisis", s < 35);
+  $("qol-bar").setAttribute("aria-valuenow", Math.round(s));
   $("qol-fill").style.width = s + "%";
-  $("qol-fill").style.background = s < 40 ? "#991B1B" : s < 65 ? "#A16207" : "#1E6B4B";
+  $("qol-fill").style.background = s < 40 ? "#DC2626" : s < 65 ? "#A16207" : "#15803D";
+  $("tg").classList.toggle("unread", S.ans == null && $("adv").classList.contains("hid"));
   document.querySelectorAll(".bt").forEach(function(b){
     b.classList.toggle("no", S.money < TY[b.dataset.k].c * S.R0 * S.infl * (b.dataset.k === "h" ? S.hhCostMul : 1));
   });
@@ -2617,7 +3412,7 @@ function pir(){
   $("pir").innerHTML = svg;
 }
 
-/* Faz 3: 12 farklı analitik veri okuma sorusu — tekrar yok, parantez içi cevap sızıntısı yok */
+/* Faz 3: 22 benzersiz analitik veri okuma ve politika sorusu — 20 yıllık oyunda tekrar sıfır */
 function soru(i){
   var P = S.pi, i0 = ind(S.E0, S.K0), c = cap(i), l = lab(i);
   function dir(now, prev, eps){ return Math.abs(now - prev) < eps ? 2 : now > prev ? 0 : 1; }
@@ -2632,7 +3427,17 @@ function soru(i){
     {id: "q_max", q: "Güncel nüfusta en büyük pay hangi geniş yaş grubuna aittir?", o: ["0–14 yaş (Çocuk)", "15–64 yaş (Çalışma çağı)", "65+ yaş (Yaşlı)"], c: (i.c >= i.W && i.c >= i.y) ? 0 : (i.W >= i.y ? 1 : 2), x: "Geniş grup dağılımı: 0–14 %" + F(i.c14, 1) + ", 15–64 %" + F(i.wpay, 1) + ", 65+ %" + F(i.yas, 1) + "."},
     {id: "q_emp", q: "Yıl başı göstergelerine göre iş gücü karşılama düzeyi hangi aralıkta?", o: ["Yüksek (işsizlik <%5)", "Orta (işsizlik %5–15)", "Düşük (işsizlik >%15)"], c: l.u < 0.05 ? 0 : l.u <= 0.15 ? 1 : 2, x: "Yıl başı işsizlik oranı %" + F(l.u * 100, 1) + " düzeyindedir."},
     {id: "q_dep", q: "Bağımlılık oranına bağlı bütçe baskısı bu yıl hangi kategoride?", o: ["Yüksek (oran >50)", "Orta (oran 38–50)", "Ek yük yok (oran ≤38)"], c: i.bag > 50 ? 0 : i.bag > 38 ? 1 : 2, x: "38 üzeri her puan bütçede bakım ve sosyal hizmet yükünü artırır. Güncel oran: " + F(i.bag, 1) + "."},
-    {id: "q_pri", q: "Yıl başı göstergelerine göre en düşük karşılama oranına sahip hizmet hangisi?", o: ["Konut Alanı", "Temel Eğitim", "Sağlık & Bakım"], c: (c.i <= c.e && c.i <= c.h) ? 0 : (c.e <= c.h ? 1 : 2), x: "Yıl başı oranları — Konut %" + F(c.i * 100) + ", Eğitim %" + F(c.e * 100) + ", Sağlık & Bakım %" + F(c.h * 100) + "."}
+    {id: "q_pri", q: "Yıl başı göstergelerine göre en düşük karşılama oranına sahip hizmet hangisi?", o: ["Konut Alanı", "Temel Eğitim", "Sağlık & Bakım"], c: (c.i <= c.e && c.i <= c.h) ? 0 : (c.e <= c.h ? 1 : 2), x: "Yıl başı oranları — Konut %" + F(c.i * 100) + ", Eğitim %" + F(c.e * 100) + ", Sağlık & Bakım %" + F(c.h * 100) + "."},
+    {id: "q_hh", q: "Ortalama hanehalkı büyüklüğü düştükçe aynı nüfus için konut ihtiyacı nasıl değişir?", o: ["Artar", "Azalır", "Değişmez"], c: 0, x: "Konut talebi = Nüfus / Ortalama hanehalkı. Hane küçüldükçe daha fazla bağımsız konut gerekir (güncel: " + F(c.hh, 2) + " kişi)."},
+    {id: "q_acc", q: "Mevcut konutların okul/kreş ve sağlık/bakım erişim oranı hangi aralıkta?", o: ["Yüksek (≥%80)", "Orta (%50–79)", "Düşük (<%50)"], c: (S.accessRatio >= 0.8 ? 0 : S.accessRatio >= 0.5 ? 1 : 2), x: "Mekânsal erişim oranı: %" + F((S.accessRatio || 0) * 100) + ". Hizmetleri konut kümelerine yakın planlamak verimi yükseltir."},
+    {id: "q_sis", q: "2001 öncesi yapı stoku oranı arttıkça deprem kırılganlığı nasıl etkilenir?", o: ["Belirgin biçimde artar", "Azalır", "Etkilenmez"], c: 0, x: D[S.kod].il_adi + " ilinde 2001 öncesi yapı oranı %" + F(S.meta.eski, 1) + " düzeyindedir; güçlendirme yatırımı kayıp riskini azaltır."},
+    {id: "q_park", q: "Yeşil alan / park yatırımının kent üzerindeki temel işlevi aşağıdakilerden hangisidir?", o: ["Yaşam kalitesi ve çevresel tampon", "Doğrudan yüksek vergi geliri", "Yalnızca sanayi lojistiği"], c: 0, x: "Parklar çevre baskısını yumuşatır, konut ve sağlık yapılarına komşuluk bonusu sağlar ve düşük bakım maliyetlidir."},
+    {id: "q_ind", q: "Üretim tesislerinin konut, okul ve hastane bitişiğine kurulması neye yol açar?", o: ["Çevresel baskı ve verim kaybı", "Sağlık kapasitesi artışı", "Eğitim kalitesi artışı"], c: 0, x: "Sanayi gürültü ve kirlilik üretir; ancak konutlardan tamamen koparıldığında da iş gücü ulaşım maliyeti artar."},
+    {id: "q_kres", q: "Kreş ve aile merkezlerinin iş gücü piyasasındaki doğrudan etkisi nedir?", o: ["Ebeveyn iş gücü katılımını artırır", "65+ yaşlı sayısını düşürür", "Vergi oranlarını sıfırlar"], c: 0, x: "Kreşler çalışma çağındaki ebeveynlerin özellikle kadınların istihdama katılımını destekler."},
+    {id: "q_demo", q: "Yaşlı nüfus payının çocuk payını aşması uzun vadede hangi politika ihtiyacını öne çıkarır?", o: ["Geriatri, evde bakım ve aktif yaşlanma", "Yalnızca ilkokul inşası", "Barınma kapasitesini kapatma"], c: 0, x: "Yaşlanma eğilimindeki illerde sağlık/bakım talebi ve bağımlılık yükü zamanla büyür."},
+    {id: "q_mig", q: "İç ve dış göç akımları en yoğun olarak hangi yaş kesimini etkiler?", o: ["15–34 yaş (genç yetişkin)", "0–4 yaş (bebek)", "85+ yaş"], c: 0, x: "Ekonomik ve eğitim kaynaklı göç çoğunlukla genç çalışma çağı nüfusunu hareketlendirir."},
+    {id: "q_bal", q: "Bütçede eksi bakiyeye düşülmesi belediye maliyesini nasıl etkiler?", o: ["Faiz yükü ve yaşam kalitesi kaybı yaratır", "Bakım giderlerini siler", "Otomatik hibe sağlar"], c: 0, x: "Sürdürülebilir kent yönetiminde gelir-bakım dengesi korunmalı, gereksiz tesisler dönüştürülmeli veya yıkılmalıdır."},
+    {id: "q_poptr", q: "Bu ilin toplam nüfusu 2025 başlangıcına göre şu an nasıl değişti?", o: ["Arttı", "Azaldı", "Yaklaşık sabit (±%1)"], c: (Math.abs(i.T / S.p0pop - 1) <= 0.01 ? 2 : i.T > S.p0pop ? 0 : 1), x: "2025 nüfusu " + F(S.p0pop) + ", güncel nüfus " + F(i.T) + " (%" + F((i.T / S.p0pop - 1) * 100, 1) + ")."}
   ];
   if (S.lastR) {
     pool.push({id: "q_nat", q: "Bir önceki yılın bilançosuna göre doğal nüfus değişimi nasıldı?", o: ["Doğumlar ölümlerden fazla", "Ölümler doğumlardan fazla", "Doğum ve ölüm eşit"], c: Math.abs(S.lastR.B - S.lastR.D) < 10 ? 2 : S.lastR.B > S.lastR.D ? 0 : 1, x: "Geçen yıl ~" + F(S.lastR.B) + " doğum, ~" + F(S.lastR.D) + " ölüm gerçekleşti."});
@@ -2682,7 +3487,10 @@ function ui(){
   });
 }
 
-$("tg").onclick = function(){ $("adv").classList.toggle("hid"); };
+$("tg").onclick = function(){
+  $("adv").classList.toggle("hid");
+  $("tg").classList.toggle("unread", S.ans == null && $("adv").classList.contains("hid"));
+};
 $("zi").onclick = function(){ zm = cl(zm * 1.25, 0.45, 2.6); };
 $("zo").onclick = function(){ zm = cl(zm * 0.8, 0.45, 2.6); };
 $("rl").onclick = function(){ tang -= Math.PI / 2; };
@@ -2699,7 +3507,7 @@ function addQ(){
 }
 function qbox(){
   $("qb").innerHTML = S.Q.length ? S.Q.map(function(q){
-    return "• " + TY[q.k].n + ": <b>" + S.N[q.k] + "/" + q.n + "</b> (" + q.by + " yılına dek, +" + F(q.r * S.R0) + " ₺)";
+    return "• " + TY[q.k].n + ": <b>" + S.N[q.k] + "/" + q.n + "</b> (" + q.by + " yılına dek, +" + F(q.r * S.R0) + " br)";
   }).join("<br>") : "Aktif yatırım hedefi bulunmuyor.";
 }
 function qres(){
@@ -2707,7 +3515,7 @@ function qres(){
     if (S.N[q.k] >= q.n) {
       S.money += q.r * S.R0;
       snd("u");
-      toast("Hedef tamamlandı: " + TY[q.k].n + " (+" + F(q.r * S.R0) + " ₺)", "#1E6B4B");
+      toast("Hedef tamamlandı: " + TY[q.k].n + " (+" + F(q.r * S.R0) + " br)", "#1E6B4B");
       return false;
     }
     if (S.y >= q.by) {
@@ -2720,11 +3528,14 @@ function qres(){
   });
 }
 
-/* Gerçekçi dış şoklar (EV) ve 8 belediye politika kararı (DC) */
+/* Gerçekçi dış şoklar (EV) ve 14 belediye politika kararı (DC) — 20 yılda tekrar yok */
 function quake(){
   var c = 0, r = 0.12 * S.fx.eq;
   BL.slice().forEach(function(g){
-    if (Math.random() < r && g.userData.t) { kill(g); c++; }
+    var u = g.userData;
+    if (!u.t || u.t === "p") return;
+    var pHit = r * (u.lv === 2 ? 0.65 : 1);
+    if (Math.random() < pHit) { kill(g); c++; }
   });
   return c;
 }
@@ -2792,13 +3603,16 @@ var DC = [
   {
     id: "donusum",
     baslik: "Kentsel Dönüşüm ve Afet Dayanıklılığı",
-    metin: "Eski yapı stokunun güçlendirilmesi olası deprem hasarını ciddi ölçüde azaltabilir.",
+    metin: "Eski yapı stokunun güçlendirilmesi olası deprem hasarını ve can kaybını ciddi ölçüde azaltabilir.",
     sec: [
-      {ad: "Dönüşümü Başlat", m: 0.32, fn: function(){
-        S.fx.eq *= 0.5;
-        S.retro = 1;
-        BL.forEach(function(g){ if (g.userData.rf) g.userData.rf.visible = true; });
-      }, son: "Yapı dayanıklılığı artırıldı; tüm yapılar 3B sahnede güçlendirme yakasıyla işaretlendi ve deprem kayıp riski yarıya indi."},
+      {ad: "Dönüşümü Başlat", m: 0.30, fn: function(){
+        if (!S.retro) {
+          S.fx.eq *= 0.5;
+          S.retro = 1;
+          BL.forEach(function(g){ if (g.userData.rf) g.userData.rf.visible = true; });
+          refresh();
+        }
+      }, son: "Yapı dayanıklılığı artırıldı; tüm yapılar güçlendirme yakasıyla işaretlendi ve deprem hasar/can kaybı riski belirgin düştü."},
       {ad: "Bekle", m: 0, fn: null, son: "Mevcut yapı stoku risk düzeyini koruyor."}
     ],
     analiz: "Afet öncesi güçlendirme yatırımı, afet sonrası hem nüfus kaybını hem bütçe şokunu önemli ölçüde sınırlar."
@@ -2806,16 +3620,17 @@ var DC = [
   {
     id: "rayli",
     baslik: "Toplu Taşıma ve Raylı Sistem Yatırımı",
-    metin: "Kent içi erişilebilirliği artıran toplu taşıma hattı iş gücünün verimli dağılımını destekler.",
+    metin: "Kent içi erişilebilirliği artıran toplu taşıma hattı iş gücünün ve hizmetlerin verimli dağılımını destekler.",
     sec: [
-      {ad: "Projeyi Onayla", m: 0.42, fn: function(){
-        S.prod *= 1.02;
-        S.fx.ma += 0.0018;
+      {ad: "Projeyi Onayla", m: 0.38, fn: function(){
         if (!S.transitUp) {
           S.transitUp = 1;
-          if (PROV && PROV.multiZone && PROV.bridgePair) buildBridge(PROV.bridgePair, 0.56, true);
+          S.prod *= 1.025;
+          S.fx.ma += 0.0018;
+          if (PROV && PROV.multiZone && PROV.railPair) buildBridge(PROV.railPair, 0, true);
+          refresh();
         }
-      }, son: "Raylı sistem devreye alındı; ulaşım süresi kısaldı" + (PROV && PROV.multiZone ? " ve ikinci yaka geçiş hattı eklendi." : ".")},
+      }, son: "Raylı sistem devreye alındı; erişim menzili genişledi" + (PROV && PROV.multiZone ? " ve ikinci yaka geçiş hattı açıldı." : ".")},
       {ad: "Ertele", m: 0, fn: null, son: "Yüksek sermaye maliyeti nedeniyle proje ertelendi."}
     ],
     analiz: "Ulaşım erişimi, konut ve istihdam alanları arasındaki kopukluğu azaltarak kent ekonomisinin verimini yükseltir."
@@ -2829,13 +3644,78 @@ var DC = [
       {ad: "Uygulama", m: 0, fn: function(){ S.sp += 2; }, son: "Genç istihdam açığı sürüyor."}
     ],
     analiz: "Demografik fırsat penceresi yalnızca çalışma çağındaki nüfus nitelikli istihdamla buluştuğunda avantaja dönüşür."
+  },
+  {
+    id: "tahvil",
+    baslik: "Altyapı Tahvili ve Likidite Paketi",
+    metin: "Acil yatırım ihtiyacını karşılamak için uzun vadeli tahvil ihracı yapılabilir; karşılığında yıllık bakım yükü yükselir.",
+    sec: [
+      {ad: "Tahvil Çıkar (+0,32 R0)", m: 0, fn: function(){ S.money += 0.32 * S.R0; S.mf *= 1.07; }, son: "Acil yatırım likiditesi sağlandı; uzun vadeli işletme maliyeti %7 arttı."},
+      {ad: "Borçlanma", m: 0, fn: null, son: "Mevcut nakit disiplini korundu."}
+    ],
+    analiz: "Altyapı finansmanı bugünkü yatırımı hızlandırır ancak sonraki yıllarda sabit gider baskısını büyütür."
+  },
+  {
+    id: "tarim",
+    baslik: "İklim Uyumu ve Su Verimliliği",
+    metin: "Kuraklık riskine karşı şebeke yenileme yatırımı gelir dalgalanmasını azaltabilir.",
+    sec: [
+      {ad: "Yatırım Yap", m: 0.16, fn: function(){ S.prod *= 1.012; S.sp = Math.max(0, S.sp - 1.5); }, son: "Su verimliliği arttı ve çevresel direnç güçlendi."},
+      {ad: "Ertele", m: 0, fn: null, son: "Kuraklık hassasiyeti devam ediyor."}
+    ],
+    analiz: "İklim şoklarına uyum sağlayan kentler kırsal-kentsel göç ve gelir kaybına karşı daha dayanıklıdır."
+  },
+  {
+    id: "dijital",
+    baslik: "Dijital Altyapı ve Uzaktan Çalışma",
+    metin: "Fiber ağ ve girişim merkezi yatırımı hizmet verimliliğini artırıp küçük illerde genç nüfusu tutabilir.",
+    sec: [
+      {ad: "Ağı Kur", m: 0.20, fn: function(){ S.prod *= 1.022; S.fx.ma += 0.0012; }, son: "Nitelikli hizmet istihdamı ve genç nüfus tutma gücü arttı."},
+      {ad: "Sınırlı Tut", m: 0, fn: null, son: "Mevcut iletişim altyapısı korundu."}
+    ],
+    analiz: "Dijital bağlantısallık mekânsal dezavantajları kısmen azaltarak göç dengesini iyileştirir."
+  },
+  {
+    id: "vergi",
+    baslik: "Yerel İşletme Vergi İndirimi",
+    metin: "Geçici mali teşvik yeni üretim ve istihdam çekebilir; ancak kısa vadede kamu nakdini daraltır.",
+    sec: [
+      {ad: "İndirimi Uygula", m: 0.14, fn: function(){ S.prod *= 1.028; }, son: "Özel sektör yatırımları canlandı; belediye bütçesi geçici olarak daraldı."},
+      {ad: "Tarifeyi Koru", m: 0, fn: function(){ S.money += 0.09 * S.R0; }, son: "Kısa vadeli vergi geliri korundu."}
+    ],
+    analiz: "Vergi teşvikleri istihdam tabanını büyütebilir ama kamu hizmetlerinin finansman dengesini gözetmek gerekir."
+  },
+  {
+    id: "aktif",
+    baslik: "Aktif Yaşlanma ve Yaşam Merkezleri",
+    metin: "65+ nüfusun sosyal yaşama katılımı sağlık ve bakım maliyetlerini aşağı çekebilir.",
+    sec: [
+      {ad: "Merkezleri Aç", m: 0.15, fn: function(){ S.fx.mo *= 0.96; S.sp = Math.max(0, S.sp - 2); }, son: "Yaşlı nüfus memnuniyeti yükseldi ve bakım yükü hafifledi."},
+      {ad: "Uygulama", m: 0, fn: null, son: "Ek sosyal program açılmadı."}
+    ],
+    analiz: "Yaşlanan kentlerde önleyici bakım politikaları hastane yoğunluğunu sürdürülebilir düzeyde tutar."
+  },
+  {
+    id: "kira",
+    baslik: "Sosyal Konut ve Kira Desteği",
+    metin: "Düşük gelirli haneler için destek programı barınma memnuniyetini yükseltir ancak yıllık bütçeye yük bindirir.",
+    sec: [
+      {ad: "Desteği Başlat", m: 0.12, fn: function(){ S.fx.fm += 0.015; S.fx.ma += 0.0010; S.mf *= 1.03; }, son: "Barınma baskısı hafifledi; yıllık bakım yükü %3 arttı."},
+      {ad: "Ertele", m: 0, fn: function(){ S.sp += 2; }, son: "Konut erişim baskısı devam ediyor."}
+    ],
+    analiz: "Sosyal konut politikası genç hanelerin kentte kalmasını destekler ancak sürdürülebilir finansman gerektirir."
   }
 ];
 
 function dec(){
   if (!S || S.over || $("oyn").classList.contains("hid")) return;
-  var avail = DC.filter(function(d){ return !S.usedDC[d.id]; });
-  if (!avail.length) { S.usedDC = {}; avail = DC; }
+  var avail = DC.filter(function(d){
+    if (S.usedDC[d.id]) return false;
+    if (d.id === "donusum" && S.retro) return false;
+    if (d.id === "rayli" && S.transitUp) return false;
+    return true;
+  });
+  if (!avail.length) return;
   var d = rnd(avail);
   S.usedDC[d.id] = 1;
   var o = $("do");
@@ -2848,7 +3728,7 @@ function dec(){
   d.sec.forEach(function(op, idx){
     var c = op.m * S.R0 * S.infl, b = document.createElement("button");
     b.className = idx === 0 ? "pr" : "sc";
-    b.textContent = op.ad + (c ? " (−" + F(c) + " ₺)" : "");
+    b.textContent = op.ad + (c ? " (−" + F(c) + " br)" : "");
     if (c > 0 && c > S.money) { b.disabled = true; b.textContent += " · bütçe yetersiz"; }
     b.onclick = function(){
       S.money -= c;
@@ -2860,6 +3740,7 @@ function dec(){
       kb.textContent = "Kararı Kaydet ve Devam Et";
       kb.onclick = function(){ $("dc").classList.add("hid"); hud(); };
       o.appendChild(kb);
+      kb.focus();
       $("dl").innerHTML = "<b>" + op.son + "</b><div class='dea'><b>Demografik Etki Analizi:</b> " + d.analiz + "</div>";
     };
     o.appendChild(b);
@@ -2869,61 +3750,82 @@ function dec(){
 /* Yıl ilerletme */
 $("ok").onclick = function(){
   if (!S || S.over) return;
+  closeBact();
   var i = S.cur, c = cap(i), l = lab(i), ek = null, ev = "";
   var scn = SCN[S.scn];
   var fm = 1 + Math.min(0.08, 0.012 * S.NE.k) + S.fx.fm;
   var mm = {
-    all: 1,
+    all: cl(1 + (0.78 - c.h) * 0.10, 0.92, 1.12),
     old: (1 - cl((c.h - 0.85) * 0.45 + 0.015 * S.NE.b, 0, 0.14)) * S.fx.mo
   };
   var ma = cl(0.004 * ((c.i - 1) * 0.5 + (0.10 - l.u)) + 0.0004 * S.NE.p + 0.0007 * Math.min(4, S.NE.u), -0.006, 0.009) + S.fx.ma + S.fx.once;
   var gj = cl(0.004 + 0.005 * (c.e - 1) + 0.0015 * Math.max(0, S.NE.u - 1), -0.04, 0.03);
   var mul = 1;
 
-  for (var ei = 0; ei < EV_BASE.length; ei++) {
-    var name = EV_BASE[ei][0], prob = EV_BASE[ei][1];
-    if (name === "Deprem") prob = 0.038 * S.meta.sis * scn.sismik;
-    if (name === "Göç dalgası") prob *= scn.gocMul;
-    if (!ek && Math.random() < prob) ek = name;
+  /* Sıralama bağımsız ağırlıklı olay seçimi */
+  var evProbs = EV_BASE.map(function(row){
+    var p = row[1];
+    if (row[0] === "Deprem") p = 0.038 * S.meta.sis * scn.sismik;
+    if (row[0] === "Göç dalgası") p *= scn.gocMul;
+    return [row[0], p];
+  });
+  var pSum = evProbs.reduce(function(a, b){ return a + b[1]; }, 0);
+  var pAny = 1 - evProbs.reduce(function(acc, r){ return acc * (1 - r[1]); }, 1);
+  if (Math.random() < pAny && pSum > 0) {
+    var roll = Math.random() * pSum, accP = 0;
+    for (var ei = 0; ei < evProbs.length; ei++) {
+      accP += evProbs[ei][1];
+      if (roll <= accP) { ek = evProbs[ei][0]; break; }
+    }
   }
 
-  /* Doğru veri okuma için planlama bonusu */
-  S.bon = (S.ans != null && S.ok) ? (S.streak >= 3 ? 0.06 : 0.04) : 0;
+  /* Doğru veri okuma için dengeli planlama bonusu */
+  S.bon = (S.ans != null && S.ok) ? (S.streak >= 3 ? 0.04 : 0.025) : 0;
   if (hs < 4) { hs = 4; $("hint").style.display = "none"; }
 
   if (ek === "Ekonomik daralma") { gj -= 0.065; ev = "Ekonomik daralma: iş gücü talebi geriledi."; $("ov").style.background = "rgba(153,27,27,.16)"; $("ov").style.opacity = 1; }
   if (ek === "Kuraklık") { mul *= 0.92; ev = "Kuraklık: bölgesel vergi geliri %8 düştü."; }
   if (ek === "Üretim aksaması") { mul *= 0.85; ev = "Üretim aksaması: yıllık gelir %15 geriledi."; }
-  if (ek === "Sel") { S.money -= 0.18 * S.R0 * S.infl; ev = "Sel olayı: altyapı onarım harcaması bütçeden düşüldü."; }
-  if (ek === "Salgın") { mm.old *= 1.5; ev = "Salgın: ileri yaş ölümlülük riski geçici olarak yükseldi."; $("ov").style.background = "rgba(29,78,86,.16)"; $("ov").style.opacity = 1; }
+  if (ek === "Sel") { S.money -= 0.16 * S.R0 * S.infl; ev = "Sel olayı: altyapı onarım harcaması bütçeden düşüldü."; }
+  if (ek === "Salgın") { mm.old *= 1.5; mm.all *= 1.08; ev = "Salgın: ölümlülük riski geçici olarak yükseldi."; $("ov").style.background = "rgba(29,78,86,.16)"; $("ov").style.opacity = 1; }
   if (ek === "Göç dalgası") { ma += 0.018; ev = "Göç dalgası: genç yetişkin girişi konut ve eğitim talebini yükseltti."; }
 
   S.fx.once = 0;
   S.prod *= 1 + gj;
   var r = step(S.E, S.K, S.fr, fm, mm, ma, S.res);
   if (ek === "Deprem") {
-    r.E = r.E.map(function(v){ return v * 0.985; });
-    r.K = r.K.map(function(v){ return v * 0.985; });
-    shake = 0.8; snd("q"); S.prod *= 0.96;
+    var dRate = S.retro ? 0.005 : 0.015;
+    var pLoss = S.retro ? 0.985 : 0.96;
+    r.E = r.E.map(function(v){ return v * (1 - dRate); });
+    r.K = r.K.map(function(v){ return v * (1 - dRate); });
+    if (!REDUCED_MOTION) shake = 0.8;
+    snd("q"); S.prod *= pLoss;
     var nd = quake();
-    ev = "Deprem: " + nd + " yapı hasar aldı, nüfus %1,5 kayba uğradı.";
+    ev = "Deprem: " + nd + " yapı hasar aldı, nüfus %" + F(dRate * 100, 1) + " kayba uğradı" + (S.retro ? " (güçlendirme devrede)." : ".");
     markMilestone("dp", "Afet Sonrası Süreklilik");
   }
   setTimeout(function(){ $("ov").style.opacity = 0; }, 650);
 
-  var ln = i.T, n = BL.length;
+  var ln = i.T;
   S.pi = {bag: i.bag, cbag: i.cbag, ort: i.ort, p0: i.p0, yas: i.yas};
   S.lastR = r;
   S.E = r.E; S.K = r.K; S.y++;
+  refresh();
   var ni = ind(S.E, S.K), s = satis(ni), dn = ni.T - ln;
-  var emp = Math.min(l.J, l.LF);
-  var inc = emp * 0.012 * (0.75 + 0.25 * S.sc / 100) * (1 + S.bon) * mul;
-  var maint = 0.0085 * S.R0 * S.mf * n;
-  var depLoad = 0.0022 * S.R0 * S.infl * Math.max(0, (ni.bag - 38) / 10) * Math.max(0.7, 1 - 0.03 * S.NE.b);
+  var effEmp = Math.min(l.J, l.LF) + 0.16 * Math.max(0, Math.min(l.J - l.LF, l.LF * 0.25));
+  var inc = effEmp * 0.012 * Math.pow(S.infl, 0.75) * (0.75 + 0.25 * S.sc / 100) * (1 + S.bon) * mul;
+  var maintSum = 0;
+  BL.forEach(function(g){
+    var u = g.userData;
+    maintSum += (TY[u.t] ? TY[u.t].m : 1) * (u.lv === 2 ? 1.35 : 1);
+  });
+  var maint = 0.0068 * S.R0 * S.mf * maintSum;
+  var depLoad = 0.0028 * S.R0 * S.infl * Math.max(0, (ni.bag - 38) / 10) * Math.max(0.65, 1 - 0.04 * S.NE.b);
   S.depLoad = depLoad;
-  S.money += inc - maint - depLoad;
+  var net = inc - maint - depLoad;
+  S.money += net;
   if (S.money < 0) {
-    S.money *= 1.07;
+    S.money -= Math.min(Math.abs(S.money) * 0.06, 0.22 * S.R0);
     S.sp += 3;
     toast(ic("alert") + " Bütçe açığı: faiz yükü işliyor", "#991B1B");
   }
@@ -2933,7 +3835,7 @@ $("ok").onclick = function(){
   var comPen = shoreBalance();
   S.rp = "<b>" + (S.y - 1) + " → " + S.y + ":</b> nüfus " + (dn >= 0 ? "+" : "") + F(dn) + " (%" + F(dn / (ln || 1) * 100, 2) + "). " +
     "Doğum ~" + F(r.B) + ", ölüm ~" + F(r.D) + ", net göç ~" + F(r.M) + ".<br>" +
-    "Gelir " + F(inc) + " · bakım " + F(maint) + " · bağımlılık yükü " + F(depLoad) + " ₺." +
+    "Gelir " + F(inc) + " · bakım " + F(maint) + " · bağımlılık " + F(depLoad) + " · <b>net " + (net >= 0 ? "+" : "") + F(net) + " br</b>." +
     (comPen > 0 ? "<br><span style='color:#A16207'>Yakalar arası ulaşım yükü: −" + comPen + " yaşam kalitesi puanı</span>" : "");
 
   S.hist.push({y: S.y, T: ni.T, ort: ni.ort, bag: ni.bag, c14: ni.c14, p65: ni.yas});
@@ -2952,15 +3854,16 @@ $("ok").onclick = function(){
 
   S.sat.push(s);
   S.low = s < 30 ? S.low + 1 : 0;
+  if (S.low > 0 && S.low < 3) toast(ic("alert") + " Kriz uyarısı (" + S.low + "/3): Yaşam Kalitesi 30 altında!", "#991B1B");
   if (S.red === 0) markMilestone("ks", "Dengeli Hizmet Yılı");
   if (S.y >= 2035) markMilestone("on", "10 Yıllık Sürdürülebilirlik");
   if (S.good >= 5) markMilestone("ak", "Uyumlu Mekânsal Planlama");
   if (ni.T > S.p0pop * 1.1) markMilestone("bg", "Büyüyen Kent Kapasitesi");
 
   S.ans = null; S.ok = false; S.sel = null; S.q = null;
-  S.infl *= 1.02; S.mf *= 1.012; S.sp *= 0.5;
+  S.infl *= 1.016; S.mf *= 1.012; S.sp *= 0.5;
   qres();
-  ty = clk.getElapsedTime() + 1.4;
+  ty = clk.elapsedTime + 1.4;
   snd("o");
   hint();
 
@@ -2975,13 +3878,26 @@ $("ok").onclick = function(){
 /* Faz 4: Müdahalesiz baz projeksiyon ve karşılaştırmalı dönem sonu raporu */
 function computeBaseline(targetY){
   var E = S.E0.slice(), K = S.K0.slice(), y = 2025;
-  var hist = [{y: 2025, T: ind(E, K).T}];
+  var hist = [{y: 2025, T: ind(E, K).T}], qSum = 0, qN = 0;
+  var ne0 = S.NE0 || S.NE, accMul0 = 0.84 + 0.16 * (S.acc0 != null ? S.acc0 : 1);
   while (y < targetY) {
     var r = step(E, K, S.fr, 1, {all: 1, old: 1}, 0, S.res);
     E = r.E; K = r.K; y++;
-    hist.push({y: y, T: ind(E, K).T});
+    var ii = ind(E, K);
+    var wear = Math.max(0.78, 1 - 0.011 * (y - 2025));
+    var hhNow = Math.max(2.1, S.hh * (1 - 0.0035 * Math.max(0, ii.ort - S.ort0)));
+    var gerW = 4 + Math.max(0, (ii.yas - (S.yas0 || ii.yas)) * 0.25);
+    var ce = (ne0.e * wear) * S.u.e * accMul0 / Math.max(1, ii.e5);
+    var ch = ((ne0.s + 0.85 * ne0.b) * wear) * S.u.s * accMul0 / Math.max(1, ii.T - ii.y + gerW * ii.y);
+    var ci = (ne0.h * wear) * S.u.h / Math.max(1, ii.T / hhNow);
+    var LFb = ii.W * (0.53 + Math.min(0.05, 0.006 * ne0.k * wear));
+    var Jb = ((ne0.j + 0.75 * ne0.u) * wear) * S.u.j;
+    var ub = LFb > 0 ? Math.max(0, 1 - Jb / LFb) : 0;
+    qSum += cl(100 * (0.20 * cl(ce, 0, 1) + 0.25 * cl(ch, 0, 1) + 0.20 * cl(ci, 0, 1) + 0.35 * cl(1 - ub / 0.30, 0, 1)) + Math.min(10, ne0.p * wear * 1.35), 0, 100);
+    qN++;
+    hist.push({y: y, T: ii.T});
   }
-  return {E: E, K: K, ind: ind(E, K), hist: hist};
+  return {E: E, K: K, ind: ind(E, K), hist: hist, avgQoL: qN ? qSum / qN : 60};
 }
 
 function drawCmpPir(Epol, Kpol, Ebas, Kbas){
@@ -3045,13 +3961,18 @@ function son(i){
 
   var avg = S.sat.length ? S.sat.reduce(function(x, y){ return x + y; }, 0) / S.sat.length : S.sc;
   var d = D[S.kod], i0 = ind(S.E0, S.K0), baz = computeBaseline(S.y), bi = baz.ind;
-  var gr = (i.T / (S.p0pop || 1) - 1) * 100;
+  /* Gerçek müdahalesiz baz ortalama QoL (aynı eskime ve yaşlanma koşulları) */
+  var bazAvg = baz.avgQoL;
   var bk = Object.keys(S.bd);
   var acc = S.asked ? Math.round(S.right / S.asked * 100) : 0;
-  var sc = Math.round(avg * 12 + Math.max(0, gr) * 8 + S.right * 35 + bk.length * 45 + (S.y - 2025) * 20);
-  var rk = getScores();
-  var yeni = !rk[S.kod] || sc > rk[S.kod];
-  if (yeni) { rk[S.kod] = sc; LS.s("nuSkor", JSON.stringify(rk)); }
+  var polDelta = cl(Math.round((avg - bazAvg) * 10 + (bi.bag - i.bag) * 16 + (S.accessRatio || 0) * 100 + (S.retro ? 50 : 0)), -100, 380);
+  var solv = cl(Math.round((S.money / (S.R0 || 1)) * 55), -140, 110);
+  var sc = Math.max(0, Math.round(avg * 14 + polDelta + solv + S.right * 15 + bk.length * 40 + (S.y - 2025) * 15));
+  var grade = sc >= 2150 ? "A+" : sc >= 1950 ? "A" : sc >= 1750 ? "B+" : sc >= 1550 ? "B" : sc >= 1300 ? "C" : "D";
+  var rk = getScores(), rkKey = S.kod + "__" + S.scn;
+  var prevBest = rk[rkKey] || rk[S.kod] || 0;
+  var yeni = sc > prevBest;
+  if (yeni) { rk[rkKey] = sc; LS.s("nuSkor", JSON.stringify(rk)); }
 
   S.skor = sc; S.avg = avg; S.cur = i;
   if (BAGLAN.hazir) $("gn").classList.remove("hid");
@@ -3078,7 +3999,7 @@ function son(i){
     '<div class="son-hd">' +
       '<div><h3 style="margin-bottom:4px">' + SCN[S.scn].ad + ' · Dönem Sonu Analiz Raporu</h3>' +
       '<h2>' + d.il_adi + ' (2025 → ' + S.y + '): ' + (S.low >= 3 ? "Yönetim Krizi ile Sonlandı" : "Dönem Tamamlandı") + '</h2></div>' +
-      '<div class="muted">' + (yeni ? "Bu ilde yeni en yüksek politika puanı kaydedildi." : "Kayıtlı en yüksek puan: " + F(rk[S.kod])) + '</div>' +
+      '<div style="display:flex;align-items:center;gap:10px"><div class="grade-badge" title="Politika Performans Derecesi">' + grade + '</div><div class="muted">' + (yeni ? "Yeni en yüksek skor!" : "Kayıtlı en yüksek: " + F(prevBest)) + '</div></div>' +
     '</div>' +
     '<div class="son-geo">' +
       '<div class="sil-box">' + silSvg + '</div>' +
@@ -3090,10 +4011,10 @@ function son(i){
       '</div>' +
     '</div>' +
     '<div class="k4">' +
-      '<div><b>' + F(sc) + '</b><span>Politika Puanı</span></div>' +
+      '<div><b>' + F(sc) + '</b><span>Politika Puanı (' + grade + ')</span></div>' +
       '<div><b>' + F(avg, 1) + '/100</b><span>Ort. Yaşam Kalitesi</span></div>' +
       '<div><b>' + S.right + '/' + S.asked + (S.asked ? " (%" + acc + ")" : "") + '</b><span>Veri Okuma Doğruluğu</span></div>' +
-      '<div><b>' + F(S.money) + ' ₺</b><span>Dönem Sonu Bütçe (model birimi)</span></div>' +
+      '<div><b>' + F(S.money) + ' br</b><span>Dönem Sonu Bütçe (erişim %' + F((S.accessRatio || 0) * 100) + ')</span></div>' +
     '</div>' +
     '<h3>Karşılaştırmalı Demografik Göstergeler (2025 Başlangıç vs. Müdahalesiz Baz vs. Politika Sonucu)</h3>' +
     '<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Gösterge</th><th>2025 TÜİK</th><th>' + S.y + ' Baz Trend</th><th>' + S.y + ' Politika Sonucu</th><th>Politika Farkı</th></tr></thead><tbody>' +
@@ -3112,11 +4033,11 @@ function son(i){
     '<h3>Kentsel Altyapı Envanteri (Dönem Sonu · Yeni İnşa)</h3><div class="inv-grid">' + invHtml + '</div>' +
     decHtml +
     (bk.length ? '<p class="sec" style="margin:0 0 8px"><b>Erişilen Kalkınma Eşikleri:</b> ' + bk.map(function(k){ return S.bd[k]; }).join(" · ") + '</p>' : "") +
-    '<p class="muted" style="margin:0;line-height:1.5"><b>Değerlendirme Notu:</b> Yaş yapısı yüksek atalete sahip olduğundan doğum ve bakım politikalarının etkileri 10–20 yıllık gecikmeyle görünür. Konut talebi ilin gerçek 2025 TÜİK hanehalkı büyüklüğüne göre hesaplanmıştır. Baz projeksiyon sabit 2025 katsayılarıyla (müdahalesiz) üretilmiştir; tüm mali değerler sabit fiyatlı göreli model birimleridir.</p>';
+    '<p class="muted" style="margin:0;line-height:1.5"><b>Değerlendirme Notu:</b> Yaş yapısı yüksek atalete sahip olduğundan doğum ve bakım politikalarının etkileri 10–20 yıllık gecikmeyle görünür. Konut talebi ilin gerçek 2025 TÜİK hanehalkı büyüklüğüne göre hesaplanmıştır. Baz projeksiyon sabit 2025 katsayılarıyla (müdahalesiz) üretilmiştir; tüm mali değerler sabit fiyatlı göreli bütçe birimleridir (br).</p>';
 }
 $("prt").onclick = function(){ window.print(); };
 
-/* Firestore kayıt: güvenlik kurallarındaki 13 izinli alan ile birebir uyumlu */
+/* Firestore kayıt: güvenlik kurallarındaki 13 izinli alan ile birebir uyumlu (senaryo surum alanına kodlanır) */
 $("gn").onclick = function(){
   var b = this;
   b.disabled = true;
@@ -3132,7 +4053,7 @@ $("gn").onclick = function(){
     nufus_bas: cl(Math.round(S.p0pop), 1, 500000000),
     nufus_son: cl(Math.round(S.cur.T), 0, 500000000),
     rozet: cl(Object.keys(S.bd).length, 0, 50),
-    surum: "v6",
+    surum: ("v7-" + S.scn).slice(0, 16),
     tarih: new Date().toISOString().slice(0, 40),
     kayit: S.log.slice(-25).map(function(x){
       return {y: x.yil, d: x.dogru === "" ? -1 : x.dogru, m: x.yasam_kalitesi, n: x.nufus};
@@ -3140,10 +4061,10 @@ $("gn").onclick = function(){
   };
   if (payload.dogru > payload.sorulan) payload.dogru = payload.sorulan;
   BAGLAN.kaydet("oyun_kayitlari", payload).then(function(){
-    b.textContent = "Kaydedildi";
+    b.textContent = "Anonim kayıt gönderildi (" + S.kod + " · " + SCN[S.scn].ad + ")";
   }, function(){
     b.disabled = false;
-    b.textContent = "Kaydedilemedi, tekrar dene";
+    b.textContent = "Kaydedilemedi, tekrar deneyin";
   });
 };
 
@@ -3160,6 +4081,6 @@ $("csv").onclick = function(){
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
 };
 </script>
-<script>BAGLAN.baslat("ana", ["harita", "veri"]);</script>
+<script>BAGLAN.baslat("ana", (window.HARITA_YENI || window.HARITA) ? ["veri"] : ["harita", "veri"]);</script>
 </body>
 </html>
